@@ -1,0 +1,12 @@
+command: python -X utf8 e2e.py 70 4 B 13
+folder: verification/
+python: 3.12.10
+started: 2026-12-16 10:12:22 UTC
+----- output -----
+case A (l<=T) colourings of K_{S+m-2} built and verified, by m: {5: 88, 6: 104, 7: 95, 8: 95, 9: 69, 10: 50, 11: 16}
+case B (l>T) colourings of K_{S+m-3} built and verified, by m: {5: 15, 6: 13, 7: 9}
+failures: 0
+time 47.0s
+----- end -----
+exit code: 0
+wall time: 47 s

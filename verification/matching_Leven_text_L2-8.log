@@ -1,0 +1,18 @@
+command: python -X utf8 matching_sweep.py 1 2,4,6,8 1:22:2 1:22
+folder: verification/
+python: 3.12.10
+started: 2026-12-16 10:11:48 UTC
+----- output -----
+seed 1; L in [2, 4, 6, 8]; a in [1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21]; b in [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21]; only N = a(L+1)+bL odd
+  L=2: done in 3.2s
+  L=4: done in 13.1s
+  L=6: done in 46.2s
+  L=8: done in 97.0s
+triples run: 924
+verified outputs by case: {'even-1': 44, 'even-2': 304, 'even-3-alpha': 510, 'even-3-beta': 66}
+by (L, case): {(2, 'even-1'): 11, (2, 'even-2'): 63, (2, 'even-3-alpha'): 143, (2, 'even-3-beta'): 14, (4, 'even-1'): 11, (4, 'even-2'): 76, (4, 'even-3-alpha'): 128, (4, 'even-3-beta'): 16, (6, 'even-1'): 11, (6, 'even-2'): 81, (6, 'even-3-alpha'): 121, (6, 'even-3-beta'): 18, (8, 'even-1'): 11, (8, 'even-2'): 84, (8, 'even-3-alpha'): 118, (8, 'even-3-beta'): 18}
+failures: 0
+time 159.6s
+----- end -----
+exit code: 0
+wall time: 160 s

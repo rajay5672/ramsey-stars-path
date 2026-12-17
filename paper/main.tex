@@ -1,0 +1,1935 @@
+\documentclass[11pt]{amsart}
+
+\usepackage{amsmath,amssymb}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{conjectureW}{Conjecture W}
+\newtheorem*{conjectureM}{Conjecture M}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\TODO}[1]{\textcolor{red}{\normalfont\textbf{[TODO:} #1\textbf{]}}}
+\newcommand{\bn}{\mathbf{n}}
+\newcommand{\Rn}{R(\bn;P_m)}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\defi}{\operatorname{def}}
+
+\begin{document}
+
+\title[Stars versus a path]{Multicolour Ramsey numbers of stars versus a path}
+
+\author{Rahul Iyengar}
+\thanks{Draft of December 2026, not peer reviewed. The results were found with an AI-assisted
+pipeline and the text was drafted largely by an AI model (Claude); no human expert has yet verified
+the proofs. See Section~\ref{sec:ai}. Data, code and the Lean proof:
+\url{https://github.com/rajay5672/ramsey-stars-path}.}
+
+\begin{abstract}
+For positive integers $n_1,\dots,n_c$ and $m$ let $\Sigma=\sum_{i=1}^{c}(n_i-1)$, write
+$\Sigma=s(m-1)+k$ with $0\le k\le m-2$, and let $\ell$ be the number of even $n_i$. We study the
+multicolour Ramsey number $R(K_{1,n_1},\dots,K_{1,n_c},P_m)$ for $m\ge 5$, $m\le\Sigma$ and
+$2\le k\le m-2$. First, in the case largely left open by Zhang and Hou, $m+\Sigma$ odd and $s+k\ge m-2$, we show
+that the Ramsey number is $\Sigma+m-1$ if $\ell\le(s+k+2-m)(m-1)$ and $\Sigma+m-2$ otherwise; with a
+theorem of Zhang and Hou this settles the case $s+k\ge m-2$. The main ingredient is a lemma on
+edge-disjoint near-perfect matchings in complete multipartite graphs whose parts have two consecutive
+sizes. Second, in the remaining range $s+k<m-2$, for either parity of $m+\Sigma$, we give an explicit
+formula in $m$, $\Sigma$ and $\ell$ that is always an upper bound and is the exact value except on a
+small explicit set $W$ of parameters (about $1\%$ of the parameter triples with $m\le 40$). On $W$ the Ramsey number is one of two consecutive integers, and the
+larger one would follow from a conjecture on near-perfect matchings in complete multipartite graphs
+that generalises the lemma above and that we have checked by computer in many cases. As $W$ contains no
+case with $m\le 8$, together with earlier results this determines the Ramsey number for $5\le m\le 8$ and
+all $n_1,\dots,n_c$. In the remaining range the value can lie well below $\Sigma+m-2$, down to
+$\Sigma+\lfloor 2m/3\rfloor$, and the lower bound $\Sigma+s+k$ of Zhang and Hou is attained; for
+example, for $m=7$ and $\Sigma=9$ the value is $13$ if $\ell\in\{7,9\}$ and $14$ if $\ell\le 5$. A
+secondary consequence concerns a conjecture of L.~Wang, in the form restated by Zhang and Hou: within its
+range, for $m\ge 5$, $m\le\Sigma$, $k\ge 2$ and $m+\Sigma$ odd, the predicted value $\Sigma+m-1$ is
+correct exactly when $\ell\le(s+k+2-m)(m-1)$. The smallest case in which it is not correct,
+$R(K_{1,4},K_{1,4},P_5)=9$, already follows from a theorem of Zhang and Hou.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Let $H_1,\dots,H_r$ be graphs. The \emph{multicolour Ramsey number} $R(H_1,\dots,H_r)$ is the
+smallest integer $N$ such that every colouring of the edges of the complete graph $K_N$ with
+colours $1,\dots,r$ contains, for some $i$, a copy of $H_i$ all of whose edges have colour $i$.
+We write $K_{1,n}$ for the star with $n$ edges and $P_m$ for the path with $m$ vertices.
+Throughout, $c\ge 1$, $n_1,\dots,n_c\ge 1$ and $m$ are integers, $\bn=(n_1,\dots,n_c)$,
+\[
+  \Sigma:=\sum_{i=1}^{c}(n_i-1),\qquad \ell:=\bigl|\{i:\ n_i \text{ is even}\}\bigr|,
+  \qquad \Rn:=R(K_{1,n_1},\dots,K_{1,n_c},P_m).
+\]
+Since $n_i-1$ is odd exactly when $n_i$ is even,
+\begin{equation}\label{eq:ellparity}
+  \ell\equiv\Sigma \pmod 2 .
+\end{equation}
+
+Ramsey numbers of stars are classical: Burr and Roberts~\cite{BR73} proved that
+$R(K_{1,n_1},\dots,K_{1,n_c})=\Sigma+1$ if $\Sigma$ is even and some $n_i$ is even, and
+$\Sigma+2$ otherwise. For stars versus a path, K.~M. Zhang and S.~S. Zhang~\cite{ZZ95} showed (see
+the summaries in~\cite{W20,ZH}) that $\Rn=\Sigma+m$ when $\Sigma\equiv 0\pmod{m-1}$ and
+$m+\Sigma$ is odd. L.~Wang~\cite{W20} extended this considerably. In particular, Wang's results
+determine $\Rn$ for $m\ge\Sigma+1$ (see the summary in~\cite{ZH}), and together with~\cite{ZZ95} they determine $\Rn$ for $m\le\Sigma$
+whenever $\Sigma\equiv 0$ or $1\pmod{m-1}$; moreover Wang proved that
+\begin{equation}\label{eq:wangupper}
+  \Rn\le \Sigma+m-1 \qquad\text{whenever } m\le\Sigma \text{ and } \Sigma\not\equiv 0\pmod{m-1}.
+\end{equation}
+For background on small Ramsey numbers we refer to Radziszowski's survey~\cite{Rad26}.
+For $c=1$ the number $R(K_{1,n},P_m)$ was determined by Parsons~\cite{Par74}; Li and Ning~\cite{LN14}
+showed that $R(P_m,K_{1,n})$ is the least $t$ such that $t$ is not a sum of integers from
+$[t-n+1,\,m-1]$. Our results are new only for $c\ge 2$. For $c=1$ they agree with Parsons' theorem:
+then $\ell\le 1$, so $\ell\le T$ in Theorem~\ref{thm:main}, and the set $W$ of Section~\ref{sec:gap}
+contains no triple with $\ell\le 1$, so the value given by Theorem~\ref{thm:gapmain} is
+$\Sigma+\max\{j_1,j_2\}+1$ (with $j_1,j_2$ as in Definition~\ref{def:F}), which by
+Lemma~\ref{lem:gaparith}(a) is Li and Ning's form.
+Remark~\ref{rem:criterion} extends their description to $c\ge 2$. We also compared the two
+formulas numerically for all $5\le m\le 300$ and $n\le 3000$ and found no disagreement
+(\nolinkurl{verification/parsons_c1/compare_c1.py}, log \nolinkurl{verification/parsons_c1/compare_c1.log}).
+
+\medskip
+Write $\Sigma=s(m-1)+k$ with $0\le k\le m-2$, that is, $s=\lfloor\Sigma/(m-1)\rfloor$. For
+$m\le\Sigma$ the cases $k\in\{0,1\}$ are settled by~\cite{ZZ95,W20}. For $2\le k\le m-2$ Zhang and Hou
+proved the following.
+
+\begin{theorem}[Zhang and Hou {\cite[Theorem~1.2]{ZH}}]\label{thm:ZH}
+Let $m\le\Sigma$ and $2\le k\le m-2$.
+\begin{enumerate}
+  \item[(1)] If $s+k\ge m-2$ and $m+\Sigma$ is even, then $\Rn=\Sigma+m-1$.
+  \item[(2)] If $\Sigma\equiv 0\pmod{m-2}$, $m+\Sigma$ is odd and all $n_i$ are odd, then
+    $\Rn=\Sigma+m-1$.
+  \item[(3)] If $\Sigma\equiv 0\pmod{m-2}$, $m+\Sigma$ is odd, $\Sigma<(m-2)^2$ and some $n_i$ is
+    even, then $\Rn=\Sigma+m-2$.
+  \item[(4)] $\Rn\ge\Sigma+\min\{s+k,\,m-2\}$.
+\end{enumerate}
+\end{theorem}
+
+Parts (2) and (3) apply only when $\Sigma\equiv 0\pmod{m-2}$, and part (4) is a lower bound. In this
+note we determine $\Rn$ in the case that Theorem~\ref{thm:ZH} leaves open: $m+\Sigma$ odd and
+$s+k\ge m-2$. Put
+\[
+  T:=(s+k+2-m)(m-1).
+\]
+
+\begin{theorem}\label{thm:main}
+Let $m\ge 5$ and $n_1,\dots,n_c\ge 1$, and write $\Sigma=s(m-1)+k$ with $2\le k\le m-2$. Assume
+that $s+k\ge m-2$ and that $m+\Sigma$ is odd. Then
+\[
+  \Rn=\begin{cases}
+    \Sigma+m-1 & \text{if } \ell\le T,\\
+    \Sigma+m-2 & \text{if } \ell> T.
+  \end{cases}
+\]
+\end{theorem}
+
+By Lemma~\ref{lem:arith} below, under these hypotheses $T\ge 0$, $T\equiv\ell\pmod 2$ and $T<\Sigma$;
+moreover $s\ge 1$ and $\Sigma\ge m+1$, so the standing hypothesis $m\le\Sigma$ of Theorem~\ref{thm:ZH}
+holds automatically and is not assumed. Theorem~\ref{thm:main} and Theorem~\ref{thm:ZH}(1) together
+give the following.
+
+\begin{corollary}\label{cor:all}
+Let $m\ge 5$, $m\le\Sigma$, $2\le k\le m-2$ and $s+k\ge m-2$. Then $\Rn=\Sigma+m-2$ if
+$m+\Sigma$ is odd and $\ell>T$, and $\Rn=\Sigma+m-1$ otherwise.
+\end{corollary}
+
+\subsection*{The remaining range}
+For $m\ge 5$, the results quoted above and Corollary~\ref{cor:all} determine $\Rn$ except when
+$m\le\Sigma$, $2\le k\le m-2$ and $s+k<m-2$, that is, $T<0$. These pairs $(m,\Sigma)$ have $s\ge 1$ and
+$2\le k\le m-3-s$, so $m\ge 6$; for each $m$ there are $(m-4)(m-5)/2$ of them, and the smallest is
+$(m,\Sigma)=(6,7)$. In this range the counting in the proof of our upper bound gives
+$\Rn\le\Sigma+m-2$ for either parity of $m+\Sigma$ (Proposition~\ref{prop:gap}), and with
+Theorem~\ref{thm:ZH}(4) this gives
+\[
+  \Sigma+s+k\ \le\ \Rn\ \le\ \Sigma+m-2 .
+\]
+In Section~\ref{sec:gap} we determine $\Rn$ in this range except on a small set of parameters.
+Theorem~\ref{thm:gapmain} gives an explicit function $F(m,\Sigma,\ell)$ such that $\Rn\le F(m,\Sigma,\ell)$
+always and $\Rn=F(m,\Sigma,\ell)$ unless the triple $(m,\Sigma,\ell)$ lies in an explicit set $W$; for
+the triples in $W$ we show $\Rn\in\{F-1,F\}$, and $\Rn=F$ would follow from Conjecture~M
+(Section~\ref{sec:gapW}), a statement on edge-disjoint near-perfect matchings in complete multipartite
+graphs that generalises Theorem~\ref{thm:matching} and that we have verified by computer in many
+cases. The set $W$ contains no triple with $m\le 8$; it has $77$ triples with $m\le 16$, for each of
+which $\Rn=F$ was verified by computer, and $2{,}580$ of the $261{,}638$ triples $(m,\Sigma,\ell)$ of
+this range with $m\le 30$. Consequently, for every $m\ge 5$
+and every $\bn$ whose parameters do not lie in $W$, $\Rn$ is now known (by~\cite{ZZ95,W20},
+Theorem~\ref{thm:ZH}(1), Theorem~\ref{thm:main} and Theorem~\ref{thm:gapmain}); in particular $\Rn$ is
+known for $5\le m\le 8$ and all $\bn$.
+
+The values in this range behave differently from those for $s+k\ge m-2$ (Corollaries~\ref{cor:gapk2}
+and~\ref{cor:gaprange}). If $k=2$, then $\Rn=\Sigma+m-2$. In general
+$\Sigma+\max\{s+k,\lfloor 2m/3\rfloor\}\le\Rn\le\Sigma+m-2$, and for every $m\ge 6$ both
+$\Sigma+\lfloor 2m/3\rfloor$ and $\Sigma+m-2$ occur, so $\Rn$ can lie about $m/3$ below the upper bound
+of Proposition~\ref{prop:gap}; also the lower bound $\Sigma+s+k$ of Theorem~\ref{thm:ZH}(4) is attained.
+For example, for $m=7$ and $\Sigma=9$, $\Rn=14=\Sigma+m-2$ if $\ell\le 5$ and $\Rn=13=\Sigma+s+k$ if
+$\ell\in\{7,9\}$; so $R(K_{1,2},\dots,K_{1,2},P_7)=13$ with nine colours $K_{1,2}$. For $m=10$ and
+$\Sigma=13$, $\Rn=19=\Sigma+m-4$ if $\ell\ge 9$. For $m=3t$ and $\Sigma=4t-1$ with $t\ge 2$,
+$\Rn=\Sigma+2t$ for every $\bn$, which is $t-2$ less than $\Sigma+m-2$. Appendix~\ref{app:gap} lists the
+values for $m\le 11$.
+
+\subsection*{Wang's conjecture}
+Wang~\cite{W20} also proposed a conjecture, which Zhang and Hou restate as follows.
+
+\begin{conjectureW}[Wang~\cite{W20}, as restated in {\cite[Conjecture~1.1]{ZH}}]
+If $\Sigma\not\equiv 0\pmod{m-1}$ and $\Sigma+1\ge(m-3)^2$, then $\Rn=\Sigma+m-1$.
+\end{conjectureW}
+
+\noindent We have not been able to consult the statement of this conjecture in~\cite{W20} itself:
+we could read only the first two pages of that paper, which do not contain it. The abstract
+of~\cite{ZH} uses the same wording as~\cite[Conjecture~1.1]{ZH}. Throughout, ``the conjecture''
+and Conjecture~W mean the restated form above; if Wang's original formulation has
+further hypotheses (for instance $m\le\Sigma$, a lower bound on $m$, or a parity condition), our
+statements about the conjecture apply to the restated form only.
+
+Zhang and Hou note that Theorem~\ref{thm:ZH}(1) and~(2) confirm special cases of Conjecture~W,
+and write that~(3) ``also supports the conjecture''~\cite[Section~4]{ZH}. By
+Lemma~\ref{lem:arith}(a), every pair $(m,\Sigma)$ in the range of Conjecture~W with $m\ge 5$ and
+$2\le k\le m-2$ has $s+k\ge m-2$, so Corollary~\ref{cor:all} applies to it. This gives the following
+consequence for the conjecture.
+
+\begin{corollary}\label{cor:conj}
+Let $m\ge 5$ and $m\le \Sigma$, and assume that $\Sigma\not\equiv 0\pmod{m-1}$ and
+$\Sigma+1\ge(m-3)^2$. Then $\Rn=\Sigma+m-1$, the value predicted by Conjecture~W, if and only if
+$m+\Sigma$ is even, or $k=1$, or $\ell\le T$. In particular:
+\begin{enumerate}
+  \item[(a)] for every such pair $(m,\Sigma)$ with $2\le k\le m-2$ and $m+\Sigma$ odd, the predicted
+    value is correct for some $\bn$ (for instance any $\bn$ with $\ell\le 1$) and not for others
+    (for instance $n_1=\dots=n_c=2$, $c=\Sigma$);
+  \item[(b)] the smallest case in which it is not correct has $m=5$ and $\Sigma=6$:
+    $R(K_{1,4},K_{1,4},P_5)=9$, while Conjecture~W predicts $10$. This value already follows from
+    Theorem~\ref{thm:ZH}(3) (Remark~\ref{rem:prior}(a)).
+\end{enumerate}
+\end{corollary}
+
+Here ``smallest'' means that $(m,\Sigma)=(5,6)$ is the pair with the smallest $m$, the smallest
+$\Sigma$ and the smallest Ramsey number among all cases in the range of Conjecture~W with $m\ge 5$
+and $m\le\Sigma$ in which the predicted value is not correct. With $\Sigma=6$ at least two colours are
+needed, and $\bn=(4,4)$ and $\bn=(2,6)$ are the two-colour cases. The value
+$R(K_{1,4},K_{1,4},P_5)=9$ has also been verified formally in Lean~4 (Section~\ref{sec:comp}).
+
+\begin{remark}[Relation to earlier work]\label{rem:prior}
+\leavevmode
+\begin{enumerate}
+  \item[(a)] The value $R(K_{1,4},K_{1,4},P_5)=9$ is not new: it follows from
+    Theorem~\ref{thm:ZH}(3) with $m=5$, $\Sigma=6\equiv 0\pmod 3$ and $\Sigma<9$. Hence
+    Theorem~\ref{thm:ZH}(3) is already incompatible with Conjecture~W as restated in~\cite{ZH},
+    although~\cite{ZH} describe it as supporting the conjecture. We do not know whether this
+    reflects a difference between Wang's original formulation and the restatement (see the comment
+    after Conjecture~W).
+  \item[(b)] When $T=0$, that is $s+k=m-2$, Theorem~\ref{thm:main} says exactly what
+    Theorem~\ref{thm:ZH}(2),(3) say. Indeed, in the range of Theorem~\ref{thm:main} one has
+    $m\le\Sigma$ (Lemma~\ref{lem:arith}(d)), and $T=0$ if and only if $\Sigma\equiv 0\pmod{m-2}$ and
+    $\Sigma<(m-2)^2$: if $s+k=m-2$ then $\Sigma=s(m-2)+(s+k)=(s+1)(m-2)$ with $s+1=m-1-k\le m-3$;
+    conversely, if $\Sigma=u(m-2)$ with $1\le u\le m-3$, then $\Sigma=(u-1)(m-1)+(m-1-u)$, so $s=u-1$
+    and $k=m-1-u$.
+  \item[(c)] The upper bound $\Sigma+m-1$ is Wang's bound~\eqref{eq:wangupper}, and the lower
+    bound $\Sigma+m-2$ is contained in Theorem~\ref{thm:ZH}(4); we include short proofs
+    (Propositions~\ref{prop:upper1} and~\ref{prop:lower2}; Proposition~\ref{prop:upper1} does
+    not assume $m\le\Sigma$). What is new, for $T>0$, is the
+    upper bound $\Sigma+m-2$ when $\ell>T$ (Proposition~\ref{prop:upper2}) and the lower bound
+    $\Sigma+m-1$ when $\ell\le T$ (Proposition~\ref{prop:lower1}); some of these cases were
+    already covered by Theorem~\ref{thm:ZH}(2). The lower bound rests on a statement about
+    complete multipartite graphs (Theorem~\ref{thm:matching}).
+  \item[(d)] By Lemma~\ref{lem:arith}(a), Theorem~\ref{thm:main} contains every case of the range of
+    Conjecture~W with $m\ge 5$, $2\le k\le m-2$ and $m+\Sigma$ odd. It also covers pairs outside that
+    range, such as $(m,\Sigma)=(7,10)$ and $(10,17)$, where $(m-3)^2>\Sigma+1$; an earlier, unpublished
+    version of this paper assumed $(m-3)^2\le\Sigma+1$ and $m\le\Sigma$.
+\end{enumerate}
+\end{remark}
+
+\begin{remark}[The case $m=4$]\label{rem:m4}
+The hypothesis $m\ge 5$ is essential in Proposition~\ref{prop:upper2}, where it guarantees
+$2(m-3)+1\ge m$, and it cannot simply be dropped from Theorem~\ref{thm:main}. For $m=4$ (where
+necessarily $k=2$) and $\bn=(2,2,2,2,2)$ we have $\Sigma=5$, $s=1$, $s+k=3\ge m-2$, $T=3<\ell=5$, yet
+$R(\bn;P_4)=8=\Sigma+m-1$; so this does not contradict Conjecture~W, but the formula of
+Theorem~\ref{thm:main} fails. The upper bound is Proposition~\ref{prop:upper1},
+which holds for $m\ge 4$. For the lower bound, take vertices $x_1,x_2,x_3,y,z_1,z_2,z_3$ of $K_7$,
+give colour $0$ to the triangle $x_1x_2x_3$ and to the star $yz_1,yz_2,yz_3$ (this graph contains
+no $P_4$), and colour $1,\dots,5$ with the matchings
+\begin{gather*}
+\{x_1z_2,x_2z_3,x_3z_1\},\quad \{x_1z_3,x_2z_1,x_3z_2\},\quad \{yx_2,x_3z_3,z_1z_2\},\\
+\{yx_3,x_1z_1,z_2z_3\},\quad \{yx_1,x_2z_2,z_1z_3\}.
+\end{gather*}
+These five matchings partition the remaining $15$ edges, so this is a colouring of $K_7$ with no
+monochromatic $K_{1,2}$ in colours $1,\dots,5$ and no $P_4$ in colour~$0$. The case $m=4$ with
+$m+\Sigma$ odd, that is $\Sigma\equiv 5\pmod 6$, is covered neither by Theorem~\ref{thm:main}
+nor by~\cite{ZH}, and for $c\ge 2$ we leave it open (for $c=1$ it is covered by Parsons'
+theorem~\cite{Par74}; for $m\le 3$ the path is a star and~\cite{BR73} applies). Our statements about the conjecture are restricted to
+$m\ge 5$.
+\end{remark}
+
+\subsection*{Organisation}
+Section~\ref{sec:prelim} collects tools. Section~\ref{sec:arith} records the arithmetic of the
+parameters. Section~\ref{sec:upper} proves the upper bounds, including the bound in the remaining
+range, and Section~\ref{sec:lower} the lower bounds, the latter modulo Theorem~\ref{thm:matching} on
+near-perfect matchings, which is proved in Section~\ref{sec:matching}. Section~\ref{sec:proofs}
+assembles the proofs of Theorem~\ref{thm:main} and its corollaries. Section~\ref{sec:gap} treats the
+remaining range $s+k<m-2$, and Section~\ref{sec:concl} lists open questions. Section~\ref{sec:comp}
+describes computer checks, Section~\ref{sec:ai} states how AI tools were used, and
+Appendix~\ref{app:table} lists small exact values.
+
+\section{Preliminaries}\label{sec:prelim}
+
+All graphs are finite and simple. For a graph $G$ we write $d_G(v)$, $\delta(G)$, $\Delta(G)$
+and $\chi'(G)$ for the degree of $v$, the minimum and maximum degree, and the chromatic index.
+A matching $M$ \emph{covers} the set $V(M)$ of its endpoints. If $v\in V(G)$, a matching of $G$
+that covers exactly $V(G)\setminus\{v\}$ is a \emph{near-perfect matching missing $v$}. A
+\emph{$2$-factor} is a $2$-regular spanning subgraph. For a positive integer $q$ we write
+$\Z_q$ for the integers modulo $q$.
+
+\begin{definition}\label{def:good}
+A \emph{good colouring} of $K_N$ (for $\bn$ and $m$) is a colouring of $E(K_N)$ with colours
+$0,1,\dots,c$ such that, writing $G_i$ for the spanning subgraph formed by the edges of colour
+$i$,
+\begin{enumerate}
+  \item[(i)] $\Delta(G_i)\le n_i-1$ for $1\le i\le c$, and
+  \item[(ii)] $G_0$ contains no $P_m$.
+\end{enumerate}
+\end{definition}
+
+Since $G_i$ contains $K_{1,n_i}$ if and only if $\Delta(G_i)\ge n_i$, and since the restriction
+of a good colouring of $K_N$ to any $N'\le N$ vertices is a good colouring of $K_{N'}$,
+\begin{equation}\label{eq:good}
+  \Rn>N \iff K_N \text{ has a good colouring.}
+\end{equation}
+In a good colouring of $K_N$ every vertex $v$ satisfies
+$\sum_{i=1}^{c}d_{G_i}(v)=N-1-d_{G_0}(v)$ and $d_{G_i}(v)\le n_i-1$, hence
+\begin{equation}\label{eq:mindeg}
+  d_{G_0}(v)\ \ge\ N-1-\Sigma \qquad\text{for every vertex } v.
+\end{equation}
+
+\subsection{Long paths}
+
+\begin{lemma}[Dirac~\cite{D52}]\label{lem:dirac}
+Let $F$ be a connected graph with $\delta(F)\ge 2$. Then $F$ contains a path with at least
+$\min\{|V(F)|,2\delta(F)+1\}$ vertices.
+\end{lemma}
+
+\begin{proof}
+We include the standard argument. Write $\delta=\delta(F)$. Let $P=v_1v_2\cdots v_p$ be a longest
+path in $F$. By maximality all neighbours of $v_1$ and of $v_p$ lie on $P$; in particular
+$p\ge\delta+1\ge 3$. Suppose that $p\le 2\delta$; we show that $p=|V(F)|$. Let
+$I=\{i\in\{1,\dots,p-1\}: v_1v_{i+1}\in E(F)\}$ and $J=\{i\in\{1,\dots,p-1\}: v_iv_p\in E(F)\}$.
+Then $|I|,|J|\ge\delta$ and $|I|+|J|\ge 2\delta\ge p>p-1$, so there is some $i\in I\cap J$, and
+$v_1v_2\cdots v_iv_pv_{p-1}\cdots v_{i+1}v_1$ is a cycle $C$ through all $p$ vertices of $P$.
+If $p<|V(F)|$, then since $F$ is connected some vertex $u\notin V(C)$ is adjacent to a vertex
+$v_j$ of $C$. Deleting one of the two edges of $C$ at $v_j$ leaves a path on $p$ vertices ending
+at $v_j$, and appending $u$ gives a path on $p+1$ vertices, a contradiction. Hence $p=|V(F)|$.
+\end{proof}
+
+\begin{corollary}\label{cor:components}
+Let $G$ be a graph with $\delta(G)\ge 2$ and $2\delta(G)+1\ge m$. If $G$ contains no $P_m$, then
+every component of $G$ has at most $m-1$ vertices.
+\end{corollary}
+
+\begin{proof}
+A component $F$ with $|V(F)|\ge m$ has $\delta(F)\ge\delta(G)$, so by Lemma~\ref{lem:dirac} it
+contains a path on at least $\min\{|V(F)|,2\delta(G)+1\}\ge m$ vertices, and hence a $P_m$.
+\end{proof}
+
+\subsection{Edge colourings and factors}
+
+A graph $G$ is \emph{overfull} if $|E(G)|>\Delta(G)\lfloor |V(G)|/2\rfloor$. A graph of even
+order is never overfull, since $|E(G)|=\frac12\sum_v d_G(v)\le\Delta(G)|V(G)|/2$.
+
+\begin{theorem}[Hoffman and Rodger~\cite{HR92}]\label{thm:HR}
+If a complete multipartite graph $G$ is not overfull, then $\chi'(G)=\Delta(G)$. In particular
+every complete multipartite graph of even order has $\chi'(G)=\Delta(G)$.
+\end{theorem}
+
+\begin{theorem}[Vizing~\cite{V64}]\label{thm:vizing}
+Every graph $G$ satisfies $\chi'(G)\le\Delta(G)+1$.
+\end{theorem}
+
+\begin{theorem}[K\H{o}nig~\cite{K16}]\label{thm:konig}
+Every bipartite graph $G$ has a proper edge colouring with $\Delta(G)$ colours.
+\end{theorem}
+
+\begin{lemma}[Regular bipartite graphs]\label{lem:K}
+Let $G$ be a regular bipartite graph with $\Delta(G)\ge 1$. Then $G$ is the union of $\Delta(G)$
+pairwise edge-disjoint perfect matchings.
+\end{lemma}
+
+\begin{proof}
+By Theorem~\ref{thm:konig} there is a proper edge colouring with $\Delta(G)$ colours. Each vertex
+is incident with $\Delta(G)$ edges, which receive $\Delta(G)$ distinct colours, so each vertex
+meets every colour exactly once. Hence each colour class is a perfect matching.
+\end{proof}
+
+\begin{theorem}[Petersen~\cite{P1891}]\label{thm:petersen}
+Let $t\ge 1$. Every $2t$-regular graph is the union of $t$ pairwise edge-disjoint $2$-factors.
+\end{theorem}
+
+\begin{proof}
+For completeness we recall the standard proof. Let $G$ be $2t$-regular. Every component of $G$
+is connected with all degrees even, so it has an Euler circuit; orienting each edge along it
+gives every vertex in-degree and out-degree $t$. Let $G'$ be the bipartite graph with vertex
+classes $\{v^+:v\in V(G)\}$ and $\{v^-:v\in V(G)\}$ in which $x^+y^-$ is an edge for each arc
+$(x,y)$. As $G$ is simple and each edge received one orientation, $G'$ is simple, and it is
+$t$-regular. By Lemma~\ref{lem:K}, $G'$ is the union of $t$ disjoint perfect matchings. A
+perfect matching of $G'$ is a set of arcs in which every vertex has exactly one outgoing and one
+incoming arc. These two arcs come from distinct edges of $G$, because each edge carries only one
+orientation. So the matching corresponds to a $2$-factor of $G$, and the $t$ matchings give
+$t$ edge-disjoint $2$-factors covering $E(G)$.
+\end{proof}
+
+\begin{lemma}[Equalising colour classes]\label{lem:E}
+Let $\mathcal C$ be a non-empty finite set of colours, let $q\ge 0$, and let $F$ be a graph with
+exactly $|\mathcal C|\,q$ edges that has a proper edge colouring with colours from $\mathcal C$
+(some colour classes may be empty). Then $F$ has a proper edge colouring with colour set
+$\mathcal C$ in which every colour class has exactly $q$ edges.
+\end{lemma}
+
+\begin{proof}
+This is a special case of McDiarmid's theorem on equitable edge colourings~\cite{McD72}; we give
+the short Kempe-chain argument. Let $e_\gamma$ denote the number of edges of colour $\gamma$.
+If not all $e_\gamma$ equal $q$, then, as $\sum_\gamma e_\gamma=|\mathcal C|\,q$, there are
+colours $\gamma$, $\gamma'$ with $e_\gamma>q>e_{\gamma'}$. The subgraph formed by the edges of
+colours $\gamma$ and $\gamma'$ has maximum degree at most $2$, and its components are paths and
+even cycles whose edges alternate between the two colours. Cycles and even paths contain equally
+many edges of each colour, so, since $e_\gamma>e_{\gamma'}$, some component is a path with one
+more $\gamma$-edge than $\gamma'$-edges. Swap the colours $\gamma$ and $\gamma'$ on this path. The
+colouring remains proper: every $\gamma$- or $\gamma'$-edge at a vertex of the path belongs to the
+path, since the path is a whole component. Now $e_\gamma$ decreases by one and $e_{\gamma'}$
+increases by one, so $\sum_{\gamma''\in\mathcal C}(e_{\gamma''}-q)^2$ changes by
+$2(e_{\gamma'}-e_\gamma)+2\le -2$, because $e_\gamma-e_{\gamma'}\ge 2$. Hence the process stops,
+and it stops only when every class has exactly $q$ edges.
+\end{proof}
+
+\begin{lemma}\label{lem:ore}
+Let $G$ be a graph on an even number $n'$ of vertices such that $d_G(u)+d_G(v)\ge n'-1$ for all
+distinct non-adjacent vertices $u,v$. Then $G$ has a perfect matching.
+\end{lemma}
+
+\begin{proof}
+This is standard; we include a short proof. Let $M$ be a maximum matching and suppose that it is
+not perfect. As $n'$ is even, at least two vertices $u,v$ are not covered by $M$. They are not
+adjacent, and every neighbour of $u$ or of $v$ is covered by $M$, since otherwise $M$ could be
+enlarged. Let $xy\in M$. If $u$ and $v$ sent three or more edges to $\{x,y\}$, then one of them,
+say $u$, would be adjacent to both $x$ and $y$, and $v$ would be adjacent to $x$ or to $y$. If
+$v\sim y$, then $(M\setminus\{xy\})\cup\{ux,vy\}$ is a larger matching; if $v\sim x$, then
+$(M\setminus\{xy\})\cup\{uy,vx\}$ is. So $u,v$ send at most two edges to each edge of $M$, and
+$d_G(u)+d_G(v)\le 2|M|\le n'-2$, a contradiction.
+\end{proof}
+
+\section{Arithmetic of the parameters}\label{sec:arith}
+
+\begin{lemma}\label{lem:arith}
+Let $m\ge 5$ and $\Sigma=s(m-1)+k$ with $s\ge 0$ and $2\le k\le m-2$, and let
+$T=(s+k+2-m)(m-1)$.
+\begin{enumerate}
+  \item[(a)] If $(m-3)^2\le\Sigma+1$, then $s+k\ge m-2$, so $T\ge 0$.
+  \item[(b)] $\Sigma-T=(m-2)(m-1-k)>0$.
+  \item[(c)] If $m+\Sigma$ is odd, then $\Sigma-T$ is even, so $\ell\equiv\Sigma\equiv T\pmod 2$.
+  \item[(d)] If $s+k\ge m-2$ and $m+\Sigma$ is odd, then $s\ge 1$ and $\Sigma\ge m+1$; in particular
+    $m\le\Sigma$.
+  \item[(e)] $m\le\Sigma$ if and only if $s\ge 1$; in that case $\Sigma\ge m+1$.
+\end{enumerate}
+Moreover, for all $m,s,k$,
+\begin{equation}\label{eq:Ndecomp}
+  (s+k+2-m)(m-1)+(m-k)(m-2)=\Sigma+m-2 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+(a) Suppose that $s+k\le m-3$. Since $k\ge 2$ we get $s\le m-5$, and so
+$\Sigma=s(m-2)+(s+k)\le(m-5)(m-2)+(m-3)=m^2-6m+7=(m-3)^2-2$, contradicting
+$(m-3)^2\le\Sigma+1$.
+
+(b) $\Sigma-T=k-(k+2-m)(m-1)=(m-1)(m-2)-k(m-2)=(m-2)(m-1-k)$, which is positive as
+$k\le m-2$.
+
+(c) If $m$ is even, then $m-2$ is even. If $m$ is odd, then $\Sigma$ is even (as $m+\Sigma$ is
+odd) and $m-1$ is even, so $k=\Sigma-s(m-1)$ is even and $m-1-k$ is even. In both cases
+$\Sigma-T$ is even by (b), and $\ell\equiv\Sigma$ by~\eqref{eq:ellparity}.
+
+(e) If $s\ge 1$, then $\Sigma\ge(m-1)+k\ge m+1$. If $s=0$, then $\Sigma=k\le m-2<m$.
+
+(d) If $s=0$, then $k=s+k\ge m-2$, so $k=m-2$ and $\Sigma=m-2$; but then $m+\Sigma=2(m-1)$ is even,
+contrary to the hypothesis. Hence $s\ge 1$, and $\Sigma\ge m+1$ by (e).
+
+Finally,~\eqref{eq:Ndecomp} follows from $(m-k)(m-2)=(m-k)(m-1)-(m-k)$:
+the left-hand side equals $(s+k+2-m)(m-1)+(m-k)(m-1)-(m-k)=(s+2)(m-1)-m+k=s(m-1)+k+m-2$.
+\end{proof}
+
+Part (a) is used only to relate Theorem~\ref{thm:main} to Conjecture~W; the proof of
+Theorem~\ref{thm:main} uses (b) and (c) and the identity~\eqref{eq:Ndecomp}.
+
+\section{Upper bounds}\label{sec:upper}
+
+\begin{proposition}[cf.\ Wang~\cite{W20}]\label{prop:upper1}
+Let $m\ge 4$ and $\Sigma\equiv k\pmod{m-1}$ with $1\le k\le m-2$. Then $\Rn\le\Sigma+m-1$.
+\end{proposition}
+
+\begin{proof}
+Let $N=\Sigma+m-1$ and suppose that $K_N$ has a good colouring. By~\eqref{eq:mindeg},
+$\delta(G_0)\ge m-2\ge 2$, and $2(m-2)+1\ge m$. By Corollary~\ref{cor:components} every
+component of $G_0$ has at most $m-1$ vertices. As its minimum degree is at least $m-2$, every
+component is a $K_{m-1}$, so $(m-1)\mid N$. But $N\equiv\Sigma\equiv k\not\equiv 0\pmod{m-1}$, a
+contradiction. By~\eqref{eq:good}, $\Rn\le N$.
+\end{proof}
+
+\begin{proposition}\label{prop:upper2}
+Let $m\ge 5$, $\Sigma=s(m-1)+k$ with $2\le k\le m-2$, let $m+\Sigma$ be odd, and suppose that
+$\ell>T$. Then $\Rn\le\Sigma+m-2$.
+\end{proposition}
+
+\begin{proof}
+Let $N=\Sigma+m-2$; it is odd. Suppose that $K_N$ has a good colouring with colour classes
+$G_0,\dots,G_c$. By~\eqref{eq:mindeg}, $\delta(G_0)\ge N-1-\Sigma=m-3\ge 2$, and
+$2(m-3)+1\ge m$ because $m\ge 5$. By Corollary~\ref{cor:components} every component of $G_0$
+has at most $m-1$ vertices, and it has at least $m-2$ vertices because $\delta(G_0)\ge m-3$.
+Let $\alpha$ and $\beta$ be the numbers of components with $m-2$ and with $m-1$ vertices. Then
+\[
+  \alpha(m-2)+\beta(m-1)=N=s(m-1)+k+m-2 .
+\]
+Reducing modulo $m-1$ gives $-\alpha\equiv k-1$, that is, $\alpha\equiv m-k\pmod{m-1}$. Since
+$2\le m-k\le m-2$ and $\alpha\ge 0$, we get $\alpha\ge m-k$. Using~\eqref{eq:Ndecomp},
+\[
+  \beta(m-1)=N-\alpha(m-2)\le N-(m-k)(m-2)=T .
+\]
+
+Let $D:=\sum_{v}\bigl(d_{G_0}(v)-(m-3)\bigr)$; every term is non-negative by~\eqref{eq:mindeg}.
+A vertex in a component with $m-2$ vertices has $d_{G_0}(v)\le m-3$ and contributes $0$; a
+vertex in a component with $m-1$ vertices contributes at most $1$. Hence $D\le\beta(m-1)\le T$.
+
+For $1\le i\le c$ let $\defi_i:=\sum_v\bigl(n_i-1-d_{G_i}(v)\bigr)\ge 0$. Since
+$\sum_{i=1}^c d_{G_i}(v)=N-1-d_{G_0}(v)$ and $N-1-\Sigma=m-3$,
+\[
+  \sum_{i=1}^{c}\defi_i=\sum_v\Bigl(\Sigma-\bigl(N-1-d_{G_0}(v)\bigr)\Bigr)
+  =\sum_v\bigl(d_{G_0}(v)-(m-3)\bigr)=D .
+\]
+On the other hand $\defi_i=(n_i-1)N-2|E(G_i)|\equiv(n_i-1)N\pmod 2$. As $N$ is odd, $\defi_i$
+is odd, and so at least $1$, whenever $n_i$ is even. Therefore $\ell\le\sum_i\defi_i=D\le T$,
+contradicting $\ell>T$. By~\eqref{eq:good}, $\Rn\le N$.
+\end{proof}
+
+\begin{proposition}\label{prop:gap}
+Let $m\ge 5$ and $\Sigma=s(m-1)+k$ with $2\le k\le m-2$ and $s+k<m-2$, so that $T<0$. Then
+$\Rn\le\Sigma+m-2$, whatever the parity of $m+\Sigma$. If moreover $s\ge 1$ (equivalently
+$m\le\Sigma$, by Lemma~\ref{lem:arith}(e)), then
+\[
+  \Sigma+s+k\ \le\ \Rn\ \le\ \Sigma+m-2 .
+\]
+\end{proposition}
+
+\begin{proof}
+Let $N=\Sigma+m-2$ and suppose that $K_N$ has a good colouring. The first paragraph of the proof of
+Proposition~\ref{prop:upper2} uses neither the parity of $N$ (which is used only from the definition
+of $D$ on) nor the hypotheses on $m+\Sigma$ and $\ell$; it needs only $m\ge 5$ and $2\le k\le m-2$.
+It shows that every component of $G_0$ has $m-2$ or $m-1$ vertices, and that the numbers $\alpha$ and $\beta$
+of components of these two sizes satisfy $\alpha\ge m-k$ and $\beta(m-1)\le T$. Since $\beta\ge 0$ and
+$T<0$, this is impossible. Hence $K_N$ has no good colouring, and $\Rn\le N$ by~\eqref{eq:good}. The
+parity argument of the second paragraph of that proof is not needed. If $s\ge 1$, then $m\le\Sigma$ by
+Lemma~\ref{lem:arith}(e), and Theorem~\ref{thm:ZH}(4) gives $\Rn\ge\Sigma+\min\{s+k,m-2\}=\Sigma+s+k$.
+\end{proof}
+
+\begin{remark}\label{rem:gap}
+In this range Proposition~\ref{prop:gap} improves Wang's bound~\eqref{eq:wangupper} by one. We do
+not claim that it is new: we could read only the first two pages of~\cite{W20}, and we do not know
+whether this bound, or a better one, appears in the rest of that paper. Since $s+k\le m-3$, the
+interval $[\Sigma+s+k,\ \Sigma+m-2]$ contains at least two values, so Proposition~\ref{prop:gap} does not
+determine $\Rn$. Section~\ref{sec:gap} sharpens both bounds and determines $\Rn$ in this range except for
+the parameters in a small set $W$ (Theorem~\ref{thm:gapmain}). Both ends of the interval occur:
+$\Rn=\Sigma+m-2$ whenever $k=2$ (Corollary~\ref{cor:gapk2}), and $\Rn=\Sigma+s+k$ for instance when
+$m=7$, $\Sigma=9$ and $\ell\in\{7,9\}$ (Example~\ref{ex:gap}).
+\end{remark}
+
+\section{Lower bounds}\label{sec:lower}
+
+\begin{proposition}\label{prop:lower2}
+Let $m\ge 4$ and $\Sigma=s(m-1)+k$ with $0\le k\le m-2$ and $s+k\ge m-2$, and let $m+\Sigma$ be
+odd. Then $K_{\Sigma+m-3}$ has a good colouring, so $\Rn\ge\Sigma+m-2$.
+\end{proposition}
+
+\begin{proof}
+Let $N=\Sigma+m-3$; it is even. Put $a=s+k+2-m\ge 0$. By~\eqref{eq:Ndecomp},
+\[
+  a(m-1)+(m-k-1)(m-2)+(m-3)=\bigl(a(m-1)+(m-k)(m-2)\bigr)-1=N,
+\]
+so we may partition $V(K_N)$ into $a$ parts of size $m-1$, $m-k-1\ge 1$ parts of size $m-2$ and
+one part of size $m-3\ge 1$. Give colour $0$ to every edge inside a part. Then $G_0$ is a
+disjoint union of cliques with at most $m-1$ vertices; since a path is connected, $G_0$ contains
+no $P_m$. The remaining edges form a complete multipartite graph $H$ of even order with
+$\Delta(H)=N-(m-3)=\Sigma$, attained on the part of size $m-3$. By Theorem~\ref{thm:HR},
+$E(H)$ is the union of $\Sigma$ matchings $M_1,\dots,M_\Sigma$. For $1\le i\le c$ give colour $i$
+to the matchings $M_j$ with $\sum_{i'<i}(n_{i'}-1)<j\le\sum_{i'\le i}(n_{i'}-1)$. Then $G_i$ is a
+union of $n_i-1$ matchings, so $\Delta(G_i)\le n_i-1$. This is a good colouring, and the bound
+follows from~\eqref{eq:good}.
+\end{proof}
+
+The lower bound $\Sigma+m-1$ for $\ell\le T$ needs a finer construction. It relies on the
+following statement, proved in Section~\ref{sec:matching}.
+
+\begin{theorem}[Near-perfect matchings]\label{thm:matching}
+Let $L\ge 1$, $a\ge 0$ and $b\ge 1$ be integers such that $N:=a(L+1)+bL$ is odd. Let $K$ be the
+complete multipartite graph with $a$ parts of size $L+1$, whose union we call $A$, and $b$
+parts of size $L$, whose union we call $B$. Then $K$ contains pairwise edge-disjoint matchings
+$M_v$ $(v\in A)$ such that $M_v$ is a near-perfect matching missing $v$.
+\end{theorem}
+
+\begin{proposition}\label{prop:lower1}
+Let $m\ge 5$ and $\Sigma=s(m-1)+k$ with $2\le k\le m-2$ and $s+k\ge m-2$, let $m+\Sigma$ be odd,
+and suppose that $\ell\le T$. Then $K_{\Sigma+m-2}$ has a good colouring, so
+$\Rn\ge\Sigma+m-1$.
+\end{proposition}
+
+\begin{proof}
+Let $N=\Sigma+m-2$; it is odd. Put $L=m-2$, $a=s+k+2-m\ge 0$ and $b=m-k\ge 2$. By
+\eqref{eq:Ndecomp}, $a(L+1)+bL=N$. Partition $V(K_N)$ into $a$ parts of size $m-1$, with union
+$A$, and $b$ parts of size $m-2$, with union $B$; thus $|A|=a(m-1)=T$. Give colour $0$ to every
+edge inside a part. As before, $G_0$ is a disjoint union of cliques with at most $m-1$ vertices
+and contains no $P_m$. Let $K$ be the complete multipartite graph formed by the remaining edges.
+Then
+\[
+  d_K(x)=N-(m-1)=\Sigma-1\quad (x\in A),\qquad d_K(x)=N-(m-2)=\Sigma\quad (x\in B).
+\]
+It remains to colour $E(K)$ with colours $1,\dots,c$ so that $\Delta(G_i)\le n_i-1$.
+
+\emph{Step 1 (budgets).} By Lemma~\ref{lem:arith}(b),(c), $T\le\Sigma$ and $T\equiv\ell\pmod 2$;
+also $\ell\le T$ by assumption. If we choose $\rho_i\in\{(n_i-1)\bmod 2,\ (n_i-1)\bmod 2+2,\ \dots,\
+n_i-1\}$ for each $i$, then $\sum_i \rho_i$ takes the value $\ell$ when every $\rho_i$ is minimal, the
+value $\Sigma$ when every $\rho_i$ is maximal, and, raising one $\rho_i$ by $2$ at a time, every
+value in between that is congruent to $\ell$ modulo $2$. Hence we can choose integers $\rho_i$
+with
+\[
+  0\le \rho_i\le n_i-1,\qquad \rho_i\equiv n_i-1\pmod 2,\qquad \sum_{i=1}^{c}\rho_i=T .
+\]
+Put $t_i=(n_i-1-\rho_i)/2$, a non-negative integer, and $t:=\sum_i t_i=(\Sigma-T)/2$.
+
+\emph{Step 2 (matchings).} By Theorem~\ref{thm:matching} (with $L=m-2$, $a$, $b$ as above),
+$K$ contains pairwise edge-disjoint matchings $M_v$ $(v\in A)$, where $M_v$ is a near-perfect
+matching missing $v$. (If $a=0$ there are none.)
+
+\emph{Step 3 ($2$-factors).} Let $\Gamma$ be the spanning subgraph of $K$ with edge set
+$E(K)\setminus\bigcup_{v\in A}E(M_v)$. A vertex $x\in A$ lies in $M_v$ for each of the $T-1$
+vertices $v\in A\setminus\{x\}$, and not in $M_x$; a vertex $x\in B$ lies in all $T$ matchings.
+Hence $d_\Gamma(x)=(\Sigma-1)-(T-1)=\Sigma-T$ for $x\in A$ and $d_\Gamma(x)=\Sigma-T$ for
+$x\in B$, so $\Gamma$ is $2t$-regular. If $t\ge 1$, Theorem~\ref{thm:petersen} splits $\Gamma$
+into $t$ edge-disjoint $2$-factors $\Gamma_1,\dots,\Gamma_t$; if $t=0$ then $\Gamma$ has no edges.
+
+\emph{Step 4 (assembly).} Distribute the $T$ matchings $M_v$ among the colours so that colour
+$i$ receives $\rho_i$ of them, and the $t$ two-factors so that colour $i$ receives $t_i$ of them;
+this is possible because $\sum_i \rho_i=T$ and $\sum_i t_i=t$. Every edge of $K$ receives exactly
+one colour. For $x\in B$ we get $d_{G_i}(x)=\rho_i+2t_i=n_i-1$. For $x\in A$ we get
+$d_{G_i}(x)=\rho_i+2t_i-1=n_i-2$ if $M_x$ was given to colour $i$, and $d_{G_i}(x)=n_i-1$
+otherwise. Thus $\Delta(G_i)\le n_i-1$ for every $i$, the colouring is good, and the bound
+follows from~\eqref{eq:good}.
+\end{proof}
+
+\begin{remark}
+The counting in Proposition~\ref{prop:upper2} explains the threshold. In the colourings of
+Proposition~\ref{prop:lower1}, every vertex $x\in A$ has $n_i-1-d_{G_i}(x)=1$ for exactly one
+star colour $i$ and $0$ for the others, and every vertex of $B$ has $n_i-1-d_{G_i}(x)=0$ for all
+$i$. Since $N$ is odd, each colour $i$ with $n_i$ even needs an odd, hence positive, number of
+such deficient vertices, which forces $\ell\le|A|=T$.
+\end{remark}
+
+\section{Proof of \texorpdfstring{Theorem~\ref{thm:matching}}{the near-perfect matchings theorem}}\label{sec:matching}
+
+Throughout this section $L\ge 1$, $a\ge 0$, $b\ge 1$, $N=a(L+1)+bL$ is odd, and $K$, $A$, $B$
+are as in Theorem~\ref{thm:matching}. Put
+\[
+  g:=L+1\qquad\text{and}\qquad \nu:=|A|=ag .
+\]
+If $a=0$ there is nothing to prove, so we assume $a\ge 1$. Let $K^+$ be the graph obtained from
+$K$ by adding a new vertex $\infty$ adjacent to every vertex of $A$ (and to nothing else). It has
+$N+1$ vertices, an even number.
+
+\begin{lemma}[Reformulation]\label{lem:reform}
+If $K^+$ contains $\nu$ pairwise edge-disjoint perfect matchings, then the conclusion of
+Theorem~\ref{thm:matching} holds.
+\end{lemma}
+
+\begin{proof}
+Let $M^+_1,\dots,M^+_\nu$ be such matchings. Each $M^+_j$ contains exactly one edge at $\infty$,
+say $\infty v_j$, and $v_j\in A$ because $\infty$ has no other neighbours. The edges $\infty v_j$
+are distinct, so $v_1,\dots,v_\nu$ are distinct, and as $|A|=\nu$ they are all of $A$. Put
+$M_{v_j}:=M^+_j\setminus\{\infty v_j\}$. This is a matching of $K$ covering exactly
+$V(K)\setminus\{v_j\}$, and the $M_v$ are pairwise edge-disjoint because the $M^+_j$ are.
+\end{proof}
+
+\begin{lemma}[Parity]\label{lem:parity}
+If $L$ is odd, then $\nu$ is even and $b$ is odd. If $L$ is even, then $a$ is odd, so $a+1$ is
+even.
+\end{lemma}
+
+\begin{proof}
+If $L$ is odd, then $g=L+1$ is even, so $\nu=ag$ is even and $bL=N-\nu$ is odd; hence $b$ is
+odd. If $L$ is even, then $bL$ is even, so $\nu=ag=N-bL$ is odd; hence $a$ is odd.
+\end{proof}
+
+\subsection{\texorpdfstring{The case $L$ odd}{The case L odd}}\label{sec:Lodd}
+
+Here $b$ and $L$ are odd, and $g$ and $\nu$ are even. Write the vertices of $A$ as
+$(x,\sigma)$ with $x\in\{0,\dots,a-1\}$ and $\sigma\in\Z_g$, the parts of size $L+1$ being
+$A_x=\{x\}\times\Z_g$. Write the vertices of $B$ as $(j,\kappa)$ with $j\in\Z_b$ and
+$\kappa\in\Z_L$, the parts of size $L$ being $S_j=\{j\}\times\Z_L$. Let $K_A:=K[A]$, the
+complete $a$-partite graph on $A$; it is $(\nu-g)$-regular. Since $\nu$ is even and $bL$ is odd,
+either $\nu<bL$ or $\nu>bL$.
+
+\begin{lemma}[Holey factors]\label{lem:HF}
+Let $b$ be odd. For $i\in\Z_b$ let
+$\Pi_i:=\bigl\{\{j,j'\}: j,j'\in\Z_b,\ j\ne j',\ j+j'=2i\bigr\}$, and for $i\in\Z_b$ and
+$u\in\Z_L$ let
+\[
+  \mu_{i,u}:=\bigl\{\{(j,\kappa),(j',\kappa+u)\}:\ \{j,j'\}\in \Pi_i,\ j<j',\ \kappa\in\Z_L\bigr\},
+\]
+where $j<j'$ compares the representatives in $\{0,\dots,b-1\}$. Then:
+\begin{enumerate}
+  \item[(i)] $\mu_{i,u}$ is a perfect matching of $K[B\setminus S_i]$;
+  \item[(ii)] the $bL$ matchings $\mu_{i,u}$ $(i\in\Z_b,\ u\in\Z_L)$ are pairwise edge-disjoint.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+As $b$ is odd, $2$ is invertible in $\Z_b$. (i) The index $i$ lies in no pair of $\Pi_i$, since
+$i+j'=2i$ forces $j'=i$. For $j\ne i$ put $j'=2i-j$; then $j'\ne j$, so $\{j,j'\}$ is the unique
+pair of $\Pi_i$ containing $j$. Hence the vertex $(j,\kappa)$, $j\ne i$, has exactly one partner
+in $\mu_{i,u}$, namely $(j',\kappa+u)$ if $j<j'$ and $(j',\kappa-u)$ if $j>j'$; and no vertex
+of $S_i$ is covered. Every edge joins two different parts $S_j$, $S_{j'}$. (ii) An edge
+$\{(j,\kappa),(j',\kappa')\}$ with $j<j'$ of some $\mu_{i,u}$ determines $i$ by $2i=j+j'$ and
+$u$ by $u=\kappa'-\kappa$.
+\end{proof}
+
+\subsubsection*{Case 1: $\nu<bL$}
+
+\emph{(a) Colouring $K_A$.} Colour each edge $\{(x,\sigma),(y,\tau)\}$ of $K_A$ with $x<y$ by
+the pair $(x+y \bmod a,\ \tau-\sigma \bmod g)\in\Z_a\times\Z_g$; this set of colours has
+$ag=\nu$ elements. The colouring is proper: if two edges at $(x,\sigma)$, going to $(y,\tau)$
+and $(y',\tau')$, have the same colour, then $x+y\equiv x+y'\pmod a$ gives $y=y'$; then both
+edges have the same orientation, and the second coordinate gives $\tau=\tau'$. Since $K_A$ has
+$\nu(\nu-g)/2$ edges and $\nu-g=(a-1)g$ is even, Lemma~\ref{lem:E} (with the colour set
+$\mathcal C:=\Z_a\times\Z_g$, of size $\nu$, and $q=(\nu-g)/2$) gives a proper colouring with
+colour set $\mathcal C$ in which every class $F_\gamma$ has exactly $(\nu-g)/2$ edges.
+
+\emph{(b)} Each $F_\gamma$ is a matching covering $\nu-g$ vertices, so it misses a set
+$C_\gamma\subseteq A$ of exactly $g$ vertices. Each $x\in A$ has degree $\nu-g$ in $K_A$, so it
+lies in exactly $\nu-g$ classes and is missed by exactly $g$ of them.
+
+\emph{(c)} Let $\Lambda$ be the bipartite graph with classes $\mathcal C$ and $A$ in which
+$\gamma\sim x$ if and only if $x\in C_\gamma$. By (b) it is $g$-regular, so by
+Lemma~\ref{lem:K} it is the union of $g=L+1$ perfect matchings. We view them as bijections
+$\pi_0,\dots,\pi_L:\mathcal C\to A$; then $C_\gamma=\{\pi_0(\gamma),\dots,\pi_L(\gamma)\}$ for
+every $\gamma$, since the $g$ edges of $\Lambda$ at $\gamma$ lie in distinct matchings.
+
+\emph{(d)} Since $\nu\le bL$, choose an injection
+$\gamma\mapsto(f(\gamma),u(\gamma))\in\Z_b\times\Z_L$ and put
+$\mu_\gamma:=\mu_{f(\gamma),u(\gamma)}$ (Lemma~\ref{lem:HF}).
+
+\emph{(e)} For $\gamma\in\mathcal C$ let
+\[
+  M^+_\gamma:=F_\gamma\ \cup\ \{\infty\,\pi_0(\gamma)\}\ \cup\
+  \bigl\{\pi_\kappa(\gamma)\,(f(\gamma),\kappa-1):\ 1\le\kappa\le L\bigr\}\ \cup\ \mu_\gamma .
+\]
+
+\emph{Verification.} All these edges belong to $K^+$: $F_\gamma\subseteq E(K_A)$, $\infty$ is
+joined to $A$, every pair in $A\times B$ is an edge of $K$, and $\mu_\gamma$ uses edges
+between different parts of $B$. $M^+_\gamma$ is a perfect matching of $K^+$: $F_\gamma$ covers
+$A\setminus C_\gamma$; each of the $g$ distinct vertices $\pi_0(\gamma),\dots,\pi_L(\gamma)$ of
+$C_\gamma$ is covered once, by the edge to $\infty$ or to $S_{f(\gamma)}$; the vertex $\infty$
+and each vertex $(f(\gamma),\kappa-1)$ of $S_{f(\gamma)}$ are covered once; and $\mu_\gamma$
+covers $B\setminus S_{f(\gamma)}$ by Lemma~\ref{lem:HF}(i). The $M^+_\gamma$ are pairwise
+edge-disjoint: the classes $F_\gamma$ are disjoint; $\infty\pi_0(\gamma)=\infty\pi_0(\gamma')$
+forces $\gamma=\gamma'$ as $\pi_0$ is a bijection; an edge $\{x,(j,\kappa-1)\}$ between $A$ and
+$B$ lying in $M^+_\gamma$ and $M^+_{\gamma'}$ forces $\pi_\kappa(\gamma)=x=\pi_\kappa(\gamma')$,
+and hence $\gamma=\gamma'$; and distinct $\gamma$ give distinct pairs $(f(\gamma),u(\gamma))$, so
+the $\mu_\gamma$ are disjoint by Lemma~\ref{lem:HF}(ii). Edges of different kinds (inside $A$,
+at $\infty$, between $A$ and $B$, inside $B$) are trivially distinct.
+
+\subsubsection*{Case 2: $\nu>bL$}
+
+Let $\omega:=bL+1\le\nu$ and $\eta:=\nu-\omega$. Then $\eta$ is even (as $\nu$ is even and $bL$
+is odd), and $0\le\eta\le\nu-g$ because $\omega\ge L+1=g$.
+
+\emph{(a)} Identify $A$ with $\Z_\nu$ via $\phi(x):=\bigl(x\bmod a,\ \lfloor x/a\rfloor\bigr)$
+for $x\in\{0,\dots,\nu-1\}$, that is, $\phi(x)$ is the vertex in position $\lfloor x/a\rfloor$ of
+the part $A_{x\bmod a}$. Each $x\in\{0,\dots,\nu-1\}$ is determined by the pair
+$(x\bmod a,\lfloor x/a\rfloor)\in\{0,\dots,a-1\}\times\{0,\dots,g-1\}$, and both sets have $\nu$
+elements, so $\phi$ is a bijection onto $A$, and the part of $\phi(x)$ is $x\bmod a$. As
+$a\mid\nu$, residues modulo $a$ are well defined on $\Z_\nu$, and $\phi(x),\phi(y)$ lie in
+different parts if and only if $x\not\equiv y\pmod a$.
+
+\emph{(b)} Since $\nu/2=a\cdot(g/2)$, the multiples of $a$ in $\{1,\dots,\nu/2-1\}$ are
+$a,2a,\dots,(g/2-1)a$, so this interval contains exactly $(\nu/2-1)-(g/2-1)=(\nu-g)/2$ integers
+not divisible by $a$. As $\eta/2\le(\nu-g)/2$, choose $\eta/2$ of them,
+$\xi_1,\dots,\xi_{\eta/2}$, and let $X:=\{\pm\xi_1,\dots,\pm\xi_{\eta/2}\}\subseteq\Z_\nu$. Since
+$1\le\xi_\iota\le\nu/2-1$, these $\eta$ residues are distinct, and none is divisible by $a$.
+
+\emph{(c)} Let $F_A$ be the Cayley graph on $\Z_\nu$ with connection set $X$: $x\sim y$ if and
+only if $y-x\in X$. It is $\eta$-regular, and by (a) and (b) each edge corresponds under $\phi$
+to an edge of $K_A$.
+
+\emph{(d)} Colour the edge $\{x,y\}$ of $F_A$ by $x+y\in\Z_\nu$. This is proper (two edges
+$\{x,y\},\{x,y'\}$ with $x+y=x+y'$ coincide) and uses the colour set $\mathcal C:=\Z_\nu$ of size
+$\nu$. As $F_A$ has $\nu\eta/2$ edges, Lemma~\ref{lem:E} (with $q=\eta/2$) gives a proper
+colouring in which every class $F_\gamma$ has exactly $\eta/2$ edges. Each $F_\gamma$ misses a
+set $C_\gamma$ of $\nu-\eta=\omega$ vertices, and each vertex lies in $\eta$ classes and is
+missed by $\omega$ of them.
+
+\emph{(e)} The bipartite graph $\Lambda$ on $\mathcal C$ and $\Z_\nu$, with $\gamma\sim x$ if and
+only if $x\in C_\gamma$, is $\omega$-regular. By Lemma~\ref{lem:K} it is the union of $\omega$
+perfect matchings, which we view as bijections $\pi_0,\dots,\pi_{bL}:\mathcal C\to\Z_\nu$. List
+$B=\{y_1,\dots,y_{bL}\}$.
+
+\emph{(f)} For $\gamma\in\mathcal C$ let
+\[
+  M^+_\gamma:=\phi(F_\gamma)\ \cup\ \{\infty\,\phi(\pi_0(\gamma))\}\ \cup\
+  \bigl\{\phi(\pi_\kappa(\gamma))\,y_\kappa:\ 1\le\kappa\le bL\bigr\}.
+\]
+Exactly as in Case~1, $M^+_\gamma$ is a perfect matching of $K^+$ (it covers
+$\phi(\Z_\nu\setminus C_\gamma)$ by $\phi(F_\gamma)$, each of the $\omega$ vertices of
+$\phi(C_\gamma)$ once, and $\infty$ and every $y_\kappa$ once), and the $M^+_\gamma$ are pairwise
+edge-disjoint (the classes are disjoint, $\pi_0$ is a bijection, and an edge $\{x,y_\kappa\}$
+determines $\gamma$ through $\pi_\kappa$). No edge inside $B$ is used.
+
+In both cases we have found $\nu$ pairwise edge-disjoint perfect matchings of $K^+$, so
+Lemma~\ref{lem:reform} proves Theorem~\ref{thm:matching} for $L$ odd.
+
+\subsection{\texorpdfstring{The case $L$ even}{The case L even}}\label{sec:Leven}
+
+Here $a$ is odd by Lemma~\ref{lem:parity}, so $a+1$ is even, and $g=L+1$ is odd. We first
+describe a $1$-factorisation of a complete multipartite graph with $a+1$ parts of size $g$.
+
+\begin{lemma}[Lifted $1$-factorisation]\label{lem:lifted}
+Let $a$ be odd and $g\ge 1$. Let $p_0\notin\Z_a$, and let $Q$ be the complete multipartite graph
+on $(\Z_a\cup\{p_0\})\times\Z_g$ whose parts are the sets $\{y\}\times\Z_g$. For $\theta\in\Z_a$
+let $\Phi_\theta$ be the set of ordered pairs consisting of $(p_0,\theta)$ and
+$(\theta-\lambda,\theta+\lambda)$ for $1\le\lambda\le(a-1)/2$. For $\theta\in\Z_a$ and
+$\sigma\in\Z_g$ let
+\[
+  F_{\theta,\sigma}:=\bigl\{(y,i)\,(y',i+\sigma):\ (y,y')\in\Phi_\theta,\ i\in\Z_g\bigr\}.
+\]
+Then the $ag$ sets $F_{\theta,\sigma}$ are perfect matchings of $Q$ which partition $E(Q)$.
+\end{lemma}
+
+\begin{proof}
+First, every unordered pair of distinct elements of $\Z_a\cup\{p_0\}$ occurs, with exactly one
+orientation, in exactly one $\Phi_\theta$, and each $\Phi_\theta$ covers every element exactly
+once. For $\{p_0,x\}$ this holds with $\theta=x$. For distinct $x,x'\in\Z_a$, the element $2$ is
+invertible in $\Z_a$, $\theta=(x+x')/2$ is forced, and exactly one of the two nonzero residues
+$\pm(x'-x)/2$ lies in $\{1,\dots,(a-1)/2\}$; calling it $\lambda$, we have
+$\{x,x'\}=\{\theta-\lambda,\theta+\lambda\}$. Every $x\ne\theta$ is of the form
+$\theta\pm\lambda$ for a unique $\lambda$ and sign, and $p_0$, $\theta$ are covered by
+$(p_0,\theta)$.
+
+Now fix $(\theta,\sigma)$. A vertex $(y,i)$ lies in exactly one pair of $\Phi_\theta$. If
+$(y,y')\in\Phi_\theta$ it is matched in $F_{\theta,\sigma}$ to $(y',i+\sigma)$, and if
+$(y',y)\in\Phi_\theta$ to $(y',i-\sigma)$. So $F_{\theta,\sigma}$ is a perfect matching, and its
+edges join different parts. Conversely, an edge $(y,i)(y',i')$ of $Q$ with $(y,y')\in\Phi_\theta$
+lies in $F_{\theta,\sigma}$ exactly for $\sigma=i'-i$. Hence the $F_{\theta,\sigma}$ partition
+$E(Q)$.
+\end{proof}
+
+We apply Lemma~\ref{lem:lifted} with $g=L+1$. Name the parts of $K$ so that the parts of size
+$L+1$ are $A_x$ $(x\in\Z_a)$ and the parts of size $L$ are $S_0,\dots,S_{b-1}$. Identify
+$\{x\}\times\Z_g$ with $A_x$, the vertex $(p_0,0)$ with $\infty$, and
+$\{(p_0,i):1\le i\le g-1\}$ with $S_0$. Then $Q$ is exactly the subgraph of $K^+$ induced by
+$A\cup S_0\cup\{\infty\}$: in both graphs two vertices of $A\cup S_0$ are adjacent if and only
+if they lie in different parts, $\infty$ is adjacent to all of $A$, and $\infty$ is not adjacent
+to $S_0$. Each vertex of $A\cup S_0\cup\{\infty\}$ has degree $ag=\nu$ in $Q$, and we write
+$\mathcal J:=\Z_a\times\Z_g$ for the index set of the $\nu$ factors $F_j$.
+
+\subsubsection*{Case 1: $b=1$}
+Then $K^+=Q$, and the $\nu$ factors $F_j$ are the required perfect matchings.
+
+\subsubsection*{Case 2: $b\ge 2$ and $bL\ge \nu+2L$}
+We construct $M_v$ directly. Order $A=\{v_1,\dots,v_\nu\}$ and suppose that
+$M_{v_1},\dots,M_{v_j}$ have been constructed for some $0\le j<\nu$. Let $H_j$ be the graph
+obtained from $K-v_{j+1}$ by deleting the edges of $M_{v_1},\dots,M_{v_j}$. It has $N-1$
+vertices, an even number. A vertex $x\ne v_{j+1}$ has $d_K(x)\ge N-(L+1)$; it loses at most one
+edge to $v_{j+1}$ and at most one edge to each earlier matching. Hence
+\[
+  d_{H_j}(x)\ \ge\ N-L-1-1-j\ \ge\ N-L-1-\nu=(b-1)L-1 .
+\]
+Now $2\bigl((b-1)L-1\bigr)\ge(N-1)-1$ is equivalent to $bL\ge \nu+2L$, so Lemma~\ref{lem:ore}
+gives a perfect matching of $H_j$, which we take as $M_{v_{j+1}}$. It is a near-perfect matching
+of $K$ missing $v_{j+1}$, edge-disjoint from the earlier ones. (This case does not use the parity
+of $L$.)
+
+\subsubsection*{Case 3: $b\ge 2$ and $bL\le \nu+2L-1$}
+Let $Y:=S_1\cup\dots\cup S_{b-1}$ and $h:=(b-1)L/2$, an integer as $L$ is even, so $|Y|=2h$ and
+$h\ge 1$. The condition $bL\le \nu+2L-1$ is equivalent to $2h\le(a+1)g-2$, that is,
+\begin{equation}\label{eq:hbound}
+  1\le h\le \tfrac{(a+1)g}{2}-1 .
+\end{equation}
+
+\begin{lemma}[Rerouting]\label{lem:reroute}
+Suppose that for every $j\in\mathcal J$ we are given a set $E_j\subseteq F_j$ of exactly $h$
+edges, none of them incident with $\infty$, such that every vertex $z\ne\infty$ of $Q$ belongs to
+$V(E_j)$ for at most $2h$ indices $j$. Then $K^+$ contains $\nu$ pairwise edge-disjoint perfect
+matchings.
+\end{lemma}
+
+\begin{proof}
+Let $\Lambda$ be the bipartite graph with classes $\mathcal J$ and $V(Q)\setminus\{\infty\}$, in
+which $j\sim z$ if and only if $z\in V(E_j)$. It is simple, every $j$ has degree exactly $2h$
+(the $h$ edges of $E_j$ are disjoint), and every $z$ has degree at most $2h$. By
+Theorem~\ref{thm:konig}, $\Lambda$ has a proper edge colouring with $2h$ colours, which we take
+to be the elements of $Y$. For $j\in\mathcal J$ and $z\in V(E_j)$ let $f_j(z)\in Y$ be the colour
+of the edge $jz$. Since $j$ has degree $2h=|Y|$, the map $f_j:V(E_j)\to Y$ is a bijection. Put
+\[
+  M^+_j:=(F_j\setminus E_j)\ \cup\ \bigl\{z\,f_j(z):\ z\in V(E_j)\bigr\}.
+\]
+Every edge $zf_j(z)$ is an edge of $K$, since $z\in A\cup S_0$ and $f_j(z)\in Y$ lie in different
+parts. $M^+_j$ is a perfect matching of $K^+$: vertices of $Q$ outside $V(E_j)$ are covered once
+by $F_j\setminus E_j$, vertices in $V(E_j)$ are covered once by their edge to $Y$, and every
+vertex of $Y$ is covered once because $f_j$ is a bijection. For $j\ne j'$, $M^+_j$ and
+$M^+_{j'}$ share no edge of $Q$, because the $F_j$ are disjoint, and no edge $zy$ with $y\in Y$,
+because that would give the edges $jz$ and $j'z$ of $\Lambda$ the same colour $y$. No edge inside
+$Y$ is used.
+\end{proof}
+
+\emph{Choice of the sets $E_j$.} For $j=(\theta,\sigma)$ the edges of $F_j$ are of two kinds:
+\begin{itemize}
+  \item the \emph{$p_0$-edges} $e^0_{j,i}:=(p_0,i)\,(\theta,i+\sigma)$, $i\in\Z_g$; the edge
+    $e^0_{j,0}$ is the one at $\infty$;
+  \item for each \emph{length} $\lambda\in\{1,\dots,(a-1)/2\}$, the edges
+    $e^\lambda_{j,i}:=(\theta-\lambda,i)\,(\theta+\lambda,i+\sigma)$, $i\in\Z_g$.
+\end{itemize}
+We choose integers $w_\lambda\in\{0,\dots,g\}$ for $1\le\lambda\le(a-1)/2$, an integer $r\ge 0$
+with $\sum_\lambda w_\lambda+r=h$, and sets $Y_\sigma\subseteq\Z_g\setminus\{0\}$ with
+$|Y_\sigma|=r$ $(\sigma\in\Z_g)$, and we let
+\[
+  E_{(\theta,\sigma)}:=\bigl\{e^\lambda_{(\theta,\sigma),i}:\ 1\le\lambda\le\tfrac{a-1}{2},\
+  i-\sigma\in\{0,\dots,w_\lambda-1\}\bigr\}\ \cup\ \bigl\{e^0_{(\theta,\sigma),i}:\ i\in Y_\sigma\bigr\}.
+\]
+Then $|E_j|=h$, and no edge of $E_j$ meets $\infty=(p_0,0)$ because $0\notin Y_\sigma$.
+
+\emph{Loads.} For a vertex $z\ne\infty$ of $Q$ let $\operatorname{load}(z)$ be the number of
+$j$ with $z\in V(E_j)$. Let $z=(x,i)$ with $x\in\Z_a$. In $F_{\theta,\sigma}$, the vertex $z$
+lies in exactly one edge, determined as follows (by the proof of Lemma~\ref{lem:lifted}):
+\begin{itemize}
+  \item if $\theta=x+\lambda$, it is $e^\lambda_{(\theta,\sigma),i}$, which is chosen if and only
+    if $i-\sigma\in\{0,\dots,w_\lambda-1\}$;
+  \item if $\theta=x-\lambda$, it is $e^\lambda_{(\theta,\sigma),i-\sigma}$, which is chosen if
+    and only if $i-2\sigma\in\{0,\dots,w_\lambda-1\}$;
+  \item if $\theta=x$, it is $e^0_{(\theta,\sigma),i-\sigma}$, which is chosen if and only if
+    $i-\sigma\in Y_\sigma$.
+\end{itemize}
+For fixed $\lambda$, as $\sigma$ runs over $\Z_g$ both $i-\sigma$ and $i-2\sigma$ run over $\Z_g$
+bijectively; for $i-2\sigma$ this uses that $g$ is odd. Hence
+\[
+  \operatorname{load}(x,i)=2\sum_\lambda w_\lambda+\varepsilon_i=2(h-r)+\varepsilon_i,\qquad
+  \varepsilon_i:=\bigl|\{\sigma\in\Z_g:\ i-\sigma\in Y_\sigma\}\bigr| .
+\]
+A vertex $z=(p_0,i)$ with $i\ne 0$ lies in $F_{\theta,\sigma}$ in the edge
+$e^0_{(\theta,\sigma),i}$, which is chosen if and only if $i\in Y_\sigma$. Hence
+\[
+  \operatorname{load}(p_0,i)=a\zeta_i,\qquad \zeta_i:=\bigl|\{\sigma\in\Z_g:\ i\in Y_\sigma\}\bigr| .
+\]
+So the hypothesis of Lemma~\ref{lem:reroute} holds provided
+\begin{equation}\label{eq:loadcond}
+  \varepsilon_i\le 2r\quad\text{and}\quad a\zeta_i\le 2h\qquad\text{for all } i .
+\end{equation}
+
+\emph{Case 3a: $h\le(a-1)g/2$.} Take $r=0$, $Y_\sigma=\emptyset$, and any
+$w_\lambda\in\{0,\dots,g\}$ with $\sum_\lambda w_\lambda=h$, which exist because there are
+$(a-1)/2$ lengths. Then $\varepsilon_i=\zeta_i=0$ and~\eqref{eq:loadcond} holds.
+
+\emph{Case 3b: $h>(a-1)g/2$.} Take $w_\lambda=g$ for every $\lambda$ and $r:=h-(a-1)g/2$; this
+is an integer because $a-1$ is even, and $1\le r\le g-1$ by~\eqref{eq:hbound}. Define, with
+indices in $\Z_g$,
+\[
+  Y_\sigma:=\begin{cases}
+    \{\sigma+1,\dots,\sigma+r\} & \text{if } 0\notin\{\sigma+1,\dots,\sigma+r\},\\
+    \{\sigma+1,\dots,\sigma+r+1\}\setminus\{0\} & \text{otherwise.}
+  \end{cases}
+\]
+Since $r+1\le g$, the listed elements are distinct, so $|Y_\sigma|=r$, $0\notin Y_\sigma$, and
+always $Y_\sigma\subseteq\{\sigma+1,\dots,\sigma+r+1\}$. If $i\in Y_\sigma$, then
+$i-\sigma\in\{1,\dots,r+1\}$, so $\zeta_i\le r+1$. If $i-\sigma\in Y_\sigma$, then
+$i-2\sigma\in\{1,\dots,r+1\}$; as $g$ is odd, each value of $i-2\sigma$ is attained by exactly one
+$\sigma$, so $\varepsilon_i\le r+1\le 2r$. Finally $2h=(a-1)g+2r$ and
+\[
+  (a-1)g+2r-a(r+1)=(a-1)(g-1-r)+(r-1)\ \ge\ 0,
+\]
+since $a\ge 1$ and $1\le r\le g-1$. Hence $a\zeta_i\le a(r+1)\le 2h$, and~\eqref{eq:loadcond}
+holds.
+
+By Lemma~\ref{lem:reroute}, in Case~3 too $K^+$ has $\nu$ pairwise edge-disjoint perfect
+matchings. Cases~1--3 cover all possibilities for $L$ even, so Lemma~\ref{lem:reform} proves
+Theorem~\ref{thm:matching} for $L$ even. Together with Section~\ref{sec:Lodd} this completes the
+proof of Theorem~\ref{thm:matching}. \qed
+
+\section{Proofs of the main results}\label{sec:proofs}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The hypotheses of Theorem~\ref{thm:main} include $s+k\ge m-2$, which is needed by
+Propositions~\ref{prop:lower2} and~\ref{prop:lower1}. If $\ell\le T$, then
+Proposition~\ref{prop:upper1} gives $\Rn\le\Sigma+m-1$ and Proposition~\ref{prop:lower1} gives
+$\Rn\ge\Sigma+m-1$. If $\ell>T$, then Proposition~\ref{prop:upper2} gives $\Rn\le\Sigma+m-2$ and
+Proposition~\ref{prop:lower2} gives $\Rn\ge\Sigma+m-2$.
+\end{proof}
+
+\begin{proof}[Proof of Corollaries~\ref{cor:all} and~\ref{cor:conj}]
+For Corollary~\ref{cor:all}, if $m+\Sigma$ is odd this is Theorem~\ref{thm:main} (which does not need
+the hypothesis $m\le\Sigma$). If $m+\Sigma$ is even it is Theorem~\ref{thm:ZH}(1), whose hypotheses
+$m\le\Sigma$, $2\le k\le m-2$ and $s+k\ge m-2$ are those of Corollary~\ref{cor:all}.
+
+For Corollary~\ref{cor:conj}, Conjecture~W predicts $\Sigma+m-1$, and $k\ge 1$ as
+$\Sigma\not\equiv 0\pmod{m-1}$. For $k=1$ this value is correct by~\cite{W20}. For $2\le k\le m-2$,
+Lemma~\ref{lem:arith}(a) gives $s+k\ge m-2$, so Corollary~\ref{cor:all} applies and shows that the
+value is correct if and only if $m+\Sigma$ is even or $\ell\le T$. For (a), let $m+\Sigma$ be odd. If
+$n_1=\dots=n_c=2$ with $c=\Sigma$, then $\ell=\Sigma>T$ by Lemma~\ref{lem:arith}(b). If $\ell\le 1$, then
+$\ell\le T$: this is clear if $\ell=0$, and if $\ell=1$ then $T$ is odd by Lemma~\ref{lem:arith}(c),
+and $T\ge 0$ by Lemma~\ref{lem:arith}(a), so $T\ge 1$. For (b), consider the pairs $(m,\Sigma)$ with
+$2\le k\le m-2$, $(m-3)^2\le\Sigma+1$ and $m+\Sigma$ odd. If $m=5$, then $\Sigma$ is even, so
+$k\equiv\Sigma\pmod 4$ is even and $k=2$; thus $\Sigma\equiv 2\pmod 4$, and $\Sigma\ge(5-3)^2-1=3$ gives
+$\Sigma\ge 6$. If $m=6$, then $\Sigma\ge(m-3)^2-1=8$ and $\Sigma$ is odd, so $\Sigma\ge 9$. If
+$m\ge 7$, then $\Sigma\ge(m-3)^2-1\ge 15$. For $(m,\Sigma)=(5,6)$ we have $s=1$, $k=2$ and $T=0$, so
+for every $\bn$ with an even entry the predicted value is not correct, and $\Rn=\Sigma+m-2=9$. Every
+other pair has $m=5$ and $\Sigma\ge 10$, or $m=6$ and $\Sigma\ge 9$, or $m\ge 7$ and $\Sigma\ge 15$, so
+in every other case in which the predicted value is not correct $\Rn=\Sigma+m-2\ge 13$, with equality
+for $(m,\Sigma)=(5,10)$ and $(6,9)$, where such cases exist (for instance $n_1=\dots=n_c=2$). With
+$c=1$ and $\Sigma=6$ we would have $n_1=7$ and $\ell=0$, so at least two colours are needed, and the
+two-colour cases with $\Sigma=6$ in which the predicted value is not correct are $\bn=(4,4)$ and
+$\bn=(2,6)$.
+\end{proof}
+
+For the record, here are the two halves of $R(K_{1,4},K_{1,4},P_5)=9$ made explicit. A good
+colouring of $K_8$: take the vertex set $\{0,1\}^3$ and colour an edge by $1$, $2$ or $0$
+according as the Hamming distance of its ends is $1$, $2$ or $3$. Colours $1$ and $2$ are
+$3$-regular, so they contain no $K_{1,4}$, and colour $0$ is a perfect matching, so it contains
+no $P_5$. That $K_9$ has no good colouring is Proposition~\ref{prop:upper2} with
+$\ell=2>T=0$: the colour-$0$ graph would be a disjoint union of triangles and of $4$-vertex
+graphs of minimum degree $2$, and the counting forces $\ell\le T=0$.
+
+\section{The remaining range}\label{sec:gap}
+
+In this section we treat the range left open by Corollary~\ref{cor:all}. As always
+$\Sigma=s(m-1)+k$ with $0\le k\le m-2$, and we assume
+\begin{equation}\label{eq:gaprange}
+  m\ge 5,\qquad s\ge 1,\qquad 2\le k\le m-2,\qquad s+k\le m-3 .
+\end{equation}
+By Lemma~\ref{lem:arith}(e), $s\ge 1$ means $m\le\Sigma$. Since $k\ge 2$ and $s\ge 1$,
+\eqref{eq:gaprange} implies $k\le m-4$, $s\le m-5$ and $m\ge 6$. We use the following quantities,
+which depend only on $m$ and $\Sigma$:
+\begin{gather*}
+  j_1:=m-1-k,\qquad j_2:=\Bigl\lfloor\frac{\Sigma}{s+1}\Bigr\rfloor,\qquad E:=\Sigma-(s+1)j_2,
+  \qquad u:=m-1-j_2,\\
+  f:=\lfloor E/u\rfloor,\qquad r:=E-fu,\qquad D^*:=j_2E+u^2f+r^2 .
+\end{gather*}
+By Lemma~\ref{lem:gaparith}(b) below, $u\ge 2$. Note that $\Sigma+m-k=\Sigma+j_1+1$.
+
+\subsection{Results}
+
+\begin{definition}\label{def:F}
+Let $(m,\Sigma)$ satisfy~\eqref{eq:gaprange}, and let $0\le\ell\le\Sigma$ with $\ell\equiv\Sigma\pmod 2$.
+Put
+\[
+  F(m,\Sigma,\ell):=\begin{cases}
+    \Sigma+m-k & \text{if } j_1\ge j_2,\\
+    \Sigma+j_2+1 & \text{if } j_1<j_2, \text{ and } \Sigma+j_2 \text{ is even or } \ell\le D^*,\\
+    \Sigma+j_2 & \text{if } j_1<j_2,\ \Sigma+j_2 \text{ is odd and } \ell>D^*.
+  \end{cases}
+\]
+Let $W$ be the set of all such triples $(m,\Sigma,\ell)$ with
+\[
+  j_1<j_2,\qquad \Sigma+j_2\ \text{odd},\qquad E(j_2+1)<\ell\le D^* .
+\]
+\end{definition}
+
+\begin{theorem}\label{thm:gapmain}
+Let $n_1,\dots,n_c\ge 1$ and $m$ be such that~\eqref{eq:gaprange} holds, and let $F$ and $W$ be as in
+Definition~\ref{def:F}. Then $\Rn\le F(m,\Sigma,\ell)$. If $(m,\Sigma,\ell)\notin W$, then $\Rn=F(m,\Sigma,\ell)$. If
+$(m,\Sigma,\ell)\in W$, then $\Rn\in\{F(m,\Sigma,\ell)-1,\ F(m,\Sigma,\ell)\}$, and
+$\Rn=F(m,\Sigma,\ell)$ if Conjecture~M of Section~\ref{sec:gapW} holds.
+\end{theorem}
+
+The set $W$ contains no triple with $m\le 8$ (Lemma~\ref{lem:gaparith}(f)), so for $6\le m\le 8$
+Theorem~\ref{thm:gapmain} determines $\Rn$ in the whole range~\eqref{eq:gaprange}. With the results
+recalled in Section~\ref{sec:intro} and Corollary~\ref{cor:all}, $\Rn$ is therefore known for
+$5\le m\le 8$ and all $\bn$. For $m\le 16$ the set $W$ has $77$ triples, and for each of them
+$\Rn=F(m,\Sigma,\ell)$ has been verified by computer (Remark~\ref{rem:Mevidence}); its size for larger $m$
+is given in Remark~\ref{rem:Wsize}. Part of $W$ is also settled by a direct argument: see the
+paragraph after Proposition~\ref{prop:Mreduce}.
+
+\begin{example}\label{ex:gap}
+\leavevmode
+\begin{enumerate}
+  \item[(a)] $m=6$, $\Sigma=7$: $s=1$, $k=2$, $j_1=j_2=3$, so $\Rn=11=\Sigma+m-2$ for every $\bn$.
+  \item[(b)] $m=7$, $\Sigma=9$: $s=1$, $k=3$, $j_1=3<j_2=4$, $E=1$, $u=2$, $D^*=5$, and $\Sigma+j_2=13$
+    is odd. Hence $\Rn=14=\Sigma+m-2$ if $\ell\le 5$, and $\Rn=13=\Sigma+s+k$ if $\ell\in\{7,9\}$; for
+    instance $R(K_{1,4},K_{1,4},K_{1,4},P_7)=14$, while $\Rn=13$ when $\bn$ consists of nine entries $2$.
+    Here the lower bound of Theorem~\ref{thm:ZH}(4) is attained.
+  \item[(c)] $m=8$, $\Sigma=10$: $j_1=4<j_2=5$, $E=0$, $D^*=0$ and $\Sigma+j_2$ is odd, so $\Rn=16$ if
+    $\ell=0$ and $\Rn=15$ if $\ell\ge 2$.
+  \item[(d)] $m=10$, $\Sigma=13$: $j_1=5<j_2=6$, $E=1$, $u=3$, $D^*=7$, so $\Rn=20$ if $\ell\le 7$ and
+    $\Rn=19=\Sigma+m-4$ if $\ell\ge 9$.
+  \item[(e)] The smallest triple in $W$ is $(9,27,23)$: here $s=3$, $k=3$, $j_1=5<j_2=6$, $E=3$, $u=2$,
+    $f=r=1$, $E(j_2+1)=21$, $D^*=23$ and $\Sigma+j_2=33$. So $\Rn=34$ for $\ell\le 21$, $\Rn=33$ for
+    $\ell\ge 25$, and for $\ell=23$ Theorem~\ref{thm:gapmain} gives $\Rn\in\{33,34\}$; the value $34$
+    was verified by computer.
+\end{enumerate}
+\end{example}
+
+\begin{corollary}\label{cor:gapk2}
+If~\eqref{eq:gaprange} holds and $k=2$, then $\Rn=\Sigma+m-2$.
+\end{corollary}
+
+\begin{corollary}\label{cor:gaprange}
+Assume~\eqref{eq:gaprange} and put $\mu:=\max\{m-k,\ j_2\}$.
+\begin{enumerate}
+  \item[(a)] $\Sigma+\mu\le\Rn\le\min\{\Sigma+\mu+1,\ \Sigma+m-2\}$, and $\Rn=\Sigma+\mu$ if
+    $j_1\ge j_2$. Moreover $\mu\ge\max\{s+k,\ \lfloor 2m/3\rfloor\}$.
+  \item[(b)] The bound $\Rn\ge\Sigma+\lfloor 2m/3\rfloor$ is attained for every $m\ge 6$. Indeed, let
+    $t\ge 2$. Then $\Rn=\Sigma+\lfloor 2m/3\rfloor$ in each of the following cases: $m=3t$ and
+    $\Sigma=4t-1$; $m=3t+1$, $\Sigma=4t+1$ and $\ell\ge 2t+3$; $m=3t+2$, $\Sigma=4t+2$ and $\ell\ge 2$.
+  \item[(c)] If $(m,\Sigma,\ell)\notin W$, then $\Rn=\Sigma+m-2$ if and only if $k=2$, or
+    $2s+k\ge m-3$ and either $m+\Sigma$ is odd or $\ell\le D^*$.
+\end{enumerate}
+\end{corollary}
+
+So in this range $\Rn$ can lie well below the upper bound $\Sigma+m-2$ of Proposition~\ref{prop:gap}:
+for $m=3t$ and $\Sigma=4t-1$ it is smaller by $t-2$ for every $\bn$. For the $259{,}058$ triples
+$(m,\Sigma,\ell)$ in the range~\eqref{eq:gaprange} with $m\le 30$ that are not in $W$, the difference
+$\Sigma+m-2-\Rn$ is $0$, $1$, $2$, $3$, $4$ and at least $5$ for $178{,}250$, $58{,}203$,
+$13{,}842$, $4{,}991$, $2{,}103$ and $1{,}669$ of them, and the lower bound $\Sigma+s+k$ of
+Theorem~\ref{thm:ZH}(4) is attained for $442$ of them, the first being $(7,9,7)$ and $(7,9,9)$.
+
+\subsection{Arithmetic}
+
+\begin{lemma}\label{lem:gaparith}
+Assume~\eqref{eq:gaprange}.
+\begin{enumerate}
+  \item[(a)] Let $1\le j\le m-1$. Then $\Sigma+j$ is a sum of integers from $[j,m-1]$ if and only if
+    $j\le\max\{j_1,j_2\}$.
+  \item[(b)] $s+2\le j_1\le m-3$; $u=\lceil j_1/(s+1)\rceil\ge 2$; $s+k\le j_2\le m-3$;
+    $j_2\ge\lfloor(m-1+k)/2\rfloor$; and $0\le E\le s$.
+  \item[(c)] If $j_1\ge j_2$, then $m\ge 3k$. If $k=2$, then $j_1\ge j_2$. If $j_1<j_2$, then $k\ge 3$
+    and $2j_2\ge m+1$.
+  \item[(d)] Let $j_1<j_2$, and let $\Sigma+j_2=q_1+\dots+q_p$ with $j_2\le q_i\le m-1$ for all $i$. Then
+    $p=s+2$ and $\sum_{i}q_i(q_i-j_2)\le D^*$. Equality holds for the sum $P^*$ consisting of $f$ terms
+    $m-1$, one term $j_2+r$ and $s+1-f\ge 1$ terms $j_2$.
+  \item[(e)] If $j_1<j_2$, then $E(j_2+1)\le D^*<\Sigma$ and $D^*\equiv E(j_2+1)\pmod 2$.
+  \item[(f)] If $(m,\Sigma,\ell)\in W$, then $s\ge 2$, $k\ge 3$ and $m\ge 9$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) If $\Sigma+j$ is a sum of $p$ integers from $[j,m-1]$, then $pj\le\Sigma+j\le p(m-1)$; conversely,
+if $p\ge 1$ satisfies these two inequalities, then $\Sigma+j$ is a sum of $p$ integers from $[j,m-1]$
+(take $p$ integers that differ by at most one). As $\Sigma+j>s(m-1)$, we need $p\ge s+1$. For $p=s+1$,
+the inequality $(s+1)j\le\Sigma+j$ holds because $sj\le s(m-1)\le\Sigma$, and
+$\Sigma+j\le(s+1)(m-1)$ holds if and only if $j\le(s+1)(m-1)-\Sigma=j_1$. For $p\ge s+2$, the
+inequality $\Sigma+j\le p(m-1)$ holds because $\Sigma+j\le s(m-1)+k+m-1<(s+2)(m-1)$, and $pj\le\Sigma+j$,
+that is $(p-1)j\le\Sigma$, holds for some $p\ge s+2$ if and only if it holds for $p=s+2$, that is,
+if and only if $j\le\lfloor\Sigma/(s+1)\rfloor=j_2$.
+
+(b) $j_1\le m-3$ as $k\ge 2$, and $j_1\ge s+2$ as $s+k\le m-3$. Since $\Sigma=(s+1)(m-1)-j_1$, we have
+$j_2=m-1-\lceil j_1/(s+1)\rceil$, that is $u=\lceil j_1/(s+1)\rceil$, and $u\ge 2$ as $j_1>s+1$; hence
+$j_2\le m-3$. As $s\ge 1$, $u\le\lceil j_1/2\rceil$, so $j_2\ge m-1-\lceil(m-1-k)/2\rceil
+=\lfloor(m-1+k)/2\rfloor$. Next, $\Sigma-(s+1)(s+k)=s(m-2-s-k)>0$, so $j_2\ge s+k$. Finally $0\le E\le s$
+by the definition of $j_2$.
+
+(c) If $j_1\ge j_2$, then by (b) $m-1-k\ge\lfloor(m-1+k)/2\rfloor\ge(m-2+k)/2$, that is $m\ge 3k$. If
+$k=2$, then $j_1=m-3\ge j_2$ by (b). If $j_1<j_2$, then $k\ge 3$ by the second statement, and
+$2j_2\ge 2\lfloor(m+2)/2\rfloor\ge m+1$ by (b).
+
+(d) By the proof of (a), $p\ge s+1$; $p=s+1$ is possible only if $j_2\le j_1$, and $p\ge s+3$ only if
+$(s+2)j_2\le\Sigma=(s+1)j_2+E$, that is $j_2\le E$, which is false because $E\le s<s+k\le j_2$ by (b).
+So $p=s+2$. Write $q_i=j_2+e_i$; then $0\le e_i\le u$, $\sum_i e_i=\Sigma+j_2-(s+2)j_2=E$, and
+$\sum_i q_i(q_i-j_2)=j_2E+\sum_i e_i^2$. If two of the $e_i$, say $e_a\le e_b$, satisfy $e_a>0$ and
+$e_b<u$, then replacing them by $e_a-1$ and $e_b+1$ keeps all constraints and increases
+$\sum_i e_i^2$ by $2(e_b-e_a)+2>0$. So $\sum_i e_i^2$ is largest when at most one $e_i$ lies strictly
+between $0$ and $u$; then exactly $f$ of the $e_i$ equal $u$, one equals $r$ and the others are $0$,
+which is possible because $f\le E/u\le s/2$, and gives $\sum_ie_i^2=u^2f+r^2$. This is $P^*$, and
+$s+1-f\ge 1$.
+
+(e) $D^*-E(j_2+1)=u^2f+r^2-(uf+r)=u(u-1)f+r(r-1)$, which is non-negative and even. Since $r\le u$, we
+have $u^2f+r^2\le u(uf+r)=uE$, so
+\[
+  D^*-\Sigma\le j_2E+uE-(s+1)j_2-E=(u-1)E-(s+1-E)j_2\le(u-1)s-j_2 ,
+\]
+using $E\le s$. As $u=\lceil j_1/(s+1)\rceil<j_1/(s+1)+1$, we get $(u-1)s<j_1s/(s+1)<j_1<j_2$, so
+$D^*<\Sigma$.
+
+(f) If $(m,\Sigma,\ell)\in W$, then $D^*>E(j_2+1)$, so by the formula in (e) $f\ge 1$ or $r\ge 2$; in
+both cases $E\ge 2$, as $u\ge 2$. Hence $s\ge E\ge 2$ by (b), and $k\ge 3$ by (c), so
+$m\ge s+k+3\ge 8$. If $m=8$, then $s=2$, $k=3$, $\Sigma=17$, $j_2=5$ and $\Sigma+j_2=22$ is even, so
+$(m,\Sigma,\ell)\notin W$. Thus $m\ge 9$.
+\end{proof}
+
+\subsection{Upper bounds}
+
+The following lemma combines the two steps of the proof of Proposition~\ref{prop:upper2}.
+
+\begin{lemma}\label{lem:clique}
+Let $N$ be an integer, put $d:=N-1-\Sigma$, and assume that $d\ge 2$ and $2d+1\ge m$. Suppose that
+$K_N$ has a good colouring, and let $q_1,\dots,q_p$ be the numbers of vertices of the components of
+$G_0$. Then $q_1+\dots+q_p=N$ and $d+1\le q_i\le m-1$ for every $i$. If $N$ is odd, then moreover
+\[
+  \ell\ \le\ \sum_{i=1}^{p}q_i\,(q_i-d-1) .
+\]
+\end{lemma}
+
+\begin{proof}
+By~\eqref{eq:mindeg}, $\delta(G_0)\ge d\ge 2$, so by Corollary~\ref{cor:components} every component
+of $G_0$ has at most $m-1$ vertices, and it has at least $d+1$ vertices. For $1\le i\le c$ let
+$\defi_i:=\sum_v(n_i-1-d_{G_i}(v))\ge 0$. As in the proof of Proposition~\ref{prop:upper2},
+$\sum_i\defi_i=\sum_v(d_{G_0}(v)-d)$. A vertex $v$ in a component with $q_i$ vertices has
+$d_{G_0}(v)\le q_i-1$, so $\sum_i\defi_i\le\sum_i q_i(q_i-1-d)$. If $N$ is odd, then
+$\defi_i=(n_i-1)N-2|E(G_i)|$ is odd, hence at least $1$, whenever $n_i$ is even, so
+$\ell\le\sum_i\defi_i$.
+\end{proof}
+
+\begin{proposition}\label{prop:gapupper}
+Assume~\eqref{eq:gaprange}. Then $\Rn\le F(m,\Sigma,\ell)$.
+\end{proposition}
+
+\begin{proof}
+Suppose first that $j_1\ge j_2$, and let $N=\Sigma+j_1+1=\Sigma+m-k$. Then $d=j_1\ge 3$ and
+$2d+1=2m-2k-1\ge m$, as $m\ge 3k$ by Lemma~\ref{lem:gaparith}(c). If $K_N$ had a good colouring, then by
+Lemma~\ref{lem:clique} the integer $N=\Sigma+(j_1+1)$ would be a sum of integers from $[j_1+1,m-1]$; as
+$j_1+1=m-k\le m-1$ and $j_1+1>\max\{j_1,j_2\}$, this contradicts Lemma~\ref{lem:gaparith}(a). So $\Rn\le N$.
+
+Now let $j_1<j_2$ and $N=\Sigma+j_2+1$. Then $d=j_2\ge 3$ and $2d+1\ge m$ by
+Lemma~\ref{lem:gaparith}(b),(c), and $j_2+1\le m-1$; the same argument shows $\Rn\le N$. If moreover
+$\Sigma+j_2$ is odd and $\ell>D^*$, let $N=\Sigma+j_2$, which is odd. Then $d=j_2-1\ge 2$ and
+$2d+1=2j_2-1\ge m$. If $K_N$ had a good colouring, Lemma~\ref{lem:clique} would write
+$\Sigma+j_2=q_1+\dots+q_p$ with $j_2\le q_i\le m-1$ and $\ell\le\sum_iq_i(q_i-j_2)$, which is at most
+$D^*$ by Lemma~\ref{lem:gaparith}(d), a contradiction. So $\Rn\le\Sigma+j_2$.
+\end{proof}
+
+\subsection{Lower bounds}
+
+\begin{proposition}\label{prop:gaplower}
+Assume~\eqref{eq:gaprange}.
+\begin{enumerate}
+  \item[(a)] $\Rn\ge\Sigma+m-k$.
+  \item[(b)] If $j_1<j_2$, then $\Rn\ge\Sigma+j_2$.
+  \item[(c)] If $j_1<j_2$ and $\Sigma+j_2$ is even, then $\Rn\ge\Sigma+j_2+1$.
+  \item[(d)] If $j_1<j_2$, $\Sigma+j_2$ is odd and $\ell\le E(j_2+1)$, then $\Rn\ge\Sigma+j_2+1$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+In each case we give a good colouring of $K_N$, where $N$ is one less than the claimed bound. We
+partition $V(K_N)$ into parts with at most $m-1$ vertices each and give colour~$0$ to every edge inside a
+part; then $G_0$ is a disjoint union of cliques with at most $m-1$ vertices and contains no $P_m$. Let
+$K$ be the complete multipartite graph formed by the remaining edges. It remains to colour $E(K)$ with
+colours $1,\dots,c$ so that $\Delta(G_i)\le n_i-1$. If $E(K)$ is the union of $\Sigma$ matchings, this
+is done by giving $n_i-1$ of them to colour $i$, as in the proof of Proposition~\ref{prop:lower2}.
+
+(a) Let $N=\Sigma+m-k-1=(s+1)(m-1)$, with $s+1$ parts of size $m-1$. Then $K$ is regular of degree
+$N-(m-1)=\Sigma-k$, so by Theorem~\ref{thm:vizing}, $\chi'(K)\le\Sigma-k+1\le\Sigma-1$.
+
+(b) If $\Sigma+j_2$ is even, this follows from (c); so let $\Sigma+j_2$ be odd, and let
+$N=\Sigma+j_2-1$, which is even. If $E\ge 1$, take $E-1$ parts of size $j_2+1$ and $s+3-E$ parts of
+size $j_2$; if $E=0$, take $s+1$ parts of size $j_2$ and one part of size $j_2-1$. In both cases the
+part sizes add up to $(s+2)j_2+E-1=N$, they are at most $j_2+1\le m-2$, and the smallest is at least
+$j_2-1=N-\Sigma$. So $\Delta(K)\le\Sigma$, and by Theorem~\ref{thm:HR}, $\chi'(K)=\Delta(K)\le\Sigma$.
+
+(c) Let $N=\Sigma+j_2$, which is even, with $E$ parts of size $j_2+1$ and $s+2-E\ge 2$ parts of size
+$j_2$; the sizes add up to $(s+2)j_2+E=N$. Then $\Delta(K)=N-j_2=\Sigma$, and $\chi'(K)=\Sigma$ by
+Theorem~\ref{thm:HR}.
+
+(d) Let $N=\Sigma+j_2$, which is odd, with the same parts as in (c). Let $A$ be the union of the $E$
+parts of size $j_2+1$ and $B$ the union of the $b:=s+2-E\ge 2$ parts of size $j_2$, and put
+$T':=|A|=E(j_2+1)$. Then $d_K(x)=\Sigma-1$ for $x\in A$ and $d_K(x)=\Sigma$ for $x\in B$. By
+Lemma~\ref{lem:gaparith}(e), $T'<\Sigma$. Counting edges, $2|E(K)|=N\Sigma-T'$, so $T'\equiv\Sigma\equiv\ell
+\pmod 2$ as $N$ is odd. Steps~1--4 of the proof of Proposition~\ref{prop:lower1} now apply verbatim, with
+$T$ replaced by $T'$ and with $L=j_2$, $a=E$ and $b=s+2-E$ in Theorem~\ref{thm:matching}: Step~1 uses only
+$\ell\le T'\le\Sigma$ and $T'\equiv\ell\pmod 2$, and Steps~2--4 use only Theorem~\ref{thm:matching}, the
+degrees of $K$ and $|A|=T'$. They give the required colouring of $E(K)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:gapmain}]
+The upper bound is Proposition~\ref{prop:gapupper}. If $j_1\ge j_2$, then $F=\Sigma+m-k$ and
+Proposition~\ref{prop:gaplower}(a) gives $\Rn\ge F$. Let $j_1<j_2$. If $\Sigma+j_2$ is even, then
+$F=\Sigma+j_2+1$ and Proposition~\ref{prop:gaplower}(c) applies. If $\Sigma+j_2$ is odd and $\ell>D^*$,
+then $F=\Sigma+j_2$ and Proposition~\ref{prop:gaplower}(b) applies. If $\Sigma+j_2$ is odd and
+$\ell\le E(j_2+1)$, then $F=\Sigma+j_2+1$ and Proposition~\ref{prop:gaplower}(d) applies. The only
+remaining case is $j_1<j_2$, $\Sigma+j_2$ odd and $E(j_2+1)<\ell\le D^*$, that is,
+$(m,\Sigma,\ell)\in W$; there $F=\Sigma+j_2+1$, and Proposition~\ref{prop:gaplower}(b) gives
+$\Rn\ge F-1$. The last statement is Proposition~\ref{prop:Mreduce} below.
+\end{proof}
+
+\begin{proof}[Proof of Corollaries~\ref{cor:gapk2} and~\ref{cor:gaprange}]
+If $k=2$, then $j_1\ge j_2$ by Lemma~\ref{lem:gaparith}(c), so $(m,\Sigma,\ell)\notin W$ and
+$\Rn=F=\Sigma+m-2$. (Directly: Proposition~\ref{prop:gaplower}(a) and Proposition~\ref{prop:gap}.)
+
+(a) If $j_1\ge j_2$, then $\mu=m-k$ because $j_2\le j_1<m-k$, and $\Rn=F=\Sigma+\mu$. If $j_1<j_2$,
+then $\mu=j_2$ because $m-k=j_1+1\le j_2$, and $\Sigma+j_2\le\Rn\le\Sigma+j_2+1$ by
+Propositions~\ref{prop:gaplower}(b) and~\ref{prop:gapupper}. The bound $\Sigma+m-2$ is
+Proposition~\ref{prop:gap}. By Lemma~\ref{lem:gaparith}(b), $\mu\ge j_2\ge s+k$. If
+$k\le\lceil m/3\rceil$, then $\mu\ge m-k\ge m-\lceil m/3\rceil=\lfloor 2m/3\rfloor$. Otherwise
+$k\ge m/3+1$, and $\mu\ge j_2\ge\lfloor(m-1+k)/2\rfloor\ge\lfloor 2m/3\rfloor$ by
+Lemma~\ref{lem:gaparith}(b).
+
+(b) In all three cases $s=1$, and~\eqref{eq:gaprange} holds because $t\ge 2$. If $m=3t$ and
+$\Sigma=4t-1$, then $k=t$ and $j_1=j_2=2t-1$, so $\Rn=\Sigma+m-k=\Sigma+2t$. If $m=3t+1$ and
+$\Sigma=4t+1$, then $k=t+1$, $j_1=2t-1<j_2=2t$, $E=1$, $u=t$, $f=0$, $r=1$, $D^*=2t+1=E(j_2+1)$, and
+$\Sigma+j_2$ is odd; so no triple with these $m,\Sigma$ lies in $W$, and $\Rn=\Sigma+j_2=\Sigma+2t$ for
+$\ell>2t+1$. If $m=3t+2$ and $\Sigma=4t+2$, then $k=t+1$, $j_1=2t<j_2=2t+1$, $E=0$, $D^*=0$, and
+$\Sigma+j_2$ is odd, so $\Rn=\Sigma+j_2=\Sigma+2t+1$ for $\ell>0$. In each case the value is
+$\Sigma+\lfloor 2m/3\rfloor$.
+
+(c) Outside $W$, $\Rn=F$. If $j_1\ge j_2$, then $F=\Sigma+m-k$, which equals $\Sigma+m-2$ if and only if
+$k=2$. If $j_1<j_2$, then $F\le\Sigma+j_2+1$ and $j_2\le m-3$, so $F=\Sigma+m-2$ if and only if $j_2=m-3$
+and $F=\Sigma+j_2+1$, that is, $u=2$ and ($\Sigma+m-3$ is even or $\ell\le D^*$). By
+Lemma~\ref{lem:gaparith}(b), $u=2$ if and only if $j_1\le 2s+2$, that is $2s+k\ge m-3$. Conversely, if
+$k\ge 3$ and $2s+k\ge m-3$, then $j_2=m-3>j_1$, so we are in the case $j_1<j_2$. This proves (c).
+\end{proof}
+
+\subsection{The set \texorpdfstring{$W$}{W} and Conjecture M}\label{sec:gapW}
+
+For the triples in $W$ the lower bound would follow from a statement on near-perfect matchings
+in which vertices may be missed more than once. We first note how such matchings are used.
+
+\begin{lemma}\label{lem:split}
+Let $K$ be a graph with $\Delta(K)\le\Sigma$, and put $e_v:=\Sigma-d_K(v)$ for $v\in V(K)$. Suppose
+that $K$ contains $\ell$ pairwise edge-disjoint matchings such that every vertex $v$ is missed by at
+most $e_v$ of them. Then $E(K)$ can be coloured with colours $1,\dots,c$ so that $\Delta(G_i)\le n_i-1$
+for every $i$.
+\end{lemma}
+
+\begin{proof}
+Give one of the $\ell$ matchings to each colour $i$ with $n_i$ even, and let $\Gamma$ be the graph
+formed by the other edges of $K$. A vertex $v$ lies in at least $\ell-e_v$ of the matchings, so
+$d_\Gamma(v)\le d_K(v)-\ell+e_v=\Sigma-\ell=2t$, where $t:=\sum_i\lfloor(n_i-1)/2\rfloor$
+(by~\eqref{eq:ellparity}). We show that $\Gamma$ is the union of $t$ edge-disjoint subgraphs of
+maximum degree at most $2$; if $t=0$ this is clear, as $\Gamma$ then has no edges. Add a new vertex $z$
+joined to every vertex of odd degree in $\Gamma$ (there is an even number of them). In the new graph
+all degrees are even, and every vertex $v\ne z$ has degree at most $2t$. Orient each component along
+an Euler circuit; every vertex $v\ne z$ then has in-degree and out-degree at most $t$. Let $H$ be the
+bipartite graph with vertex classes $\{v^+\}$ and $\{v^-\}$ ($v\in V(\Gamma)$) in which $x^+y^-$ is an
+edge for each arc $(x,y)$ with $x,y\ne z$. It is simple, as each edge of $\Gamma$ received one
+orientation, and $\Delta(H)\le t$, so by Theorem~\ref{thm:konig} it has a proper edge colouring with
+$t$ colours. The arcs of one colour give every vertex at most one outgoing and at most one incoming arc,
+coming from distinct edges of $\Gamma$, so they form a subgraph of $\Gamma$ of maximum degree at most
+$2$; and every edge of $\Gamma$ is an arc between vertices other than $z$. Finally give
+$\lfloor(n_i-1)/2\rfloor$ of these $t$ subgraphs to colour $i$. Then $d_{G_i}(v)\le 1+2\lfloor(n_i-1)/2\rfloor
+=n_i-1$ if $n_i$ is even, and $d_{G_i}(v)\le 2\lfloor(n_i-1)/2\rfloor=n_i-1$ if $n_i$ is odd.
+\end{proof}
+
+\begin{conjectureM}
+Let $K$ be a complete multipartite graph of odd order $N$ with at least two parts, and let $L$ be the
+smallest size of a part. For $v\in V(K)$ let $e_v:=|P_v|-L$, where $P_v$ is the part containing $v$,
+and let $D:=\sum_v e_v$. If $D\le N-L$, then $K$ contains $D$ pairwise edge-disjoint near-perfect
+matchings such that every vertex $v$ is missed by exactly $e_v$ of them.
+\end{conjectureM}
+
+\begin{remark}\label{rem:Mknown}
+\leavevmode
+\begin{enumerate}
+  \item[(a)] The condition $D\le N-L$ is necessary: a vertex $v$ with $e_v=0$ lies in all $D$
+    matchings and has degree $N-L$.
+  \item[(b)] If all parts have $L$ or $L+1$ vertices, Conjecture~M is Theorem~\ref{thm:matching}:
+    then $e_v=1$ on the union $A$ of the parts of size $L+1$ and $e_v=0$ elsewhere, and $D=|A|$.
+  \item[(c)] If $D=N-L$, Conjecture~M follows from Theorem~\ref{thm:HR}. Indeed $\Delta(K)=N-L=D$ and
+    $|E(K)|=\frac12\sum_v(D-e_v)=\frac12D(N-1)=\Delta(K)\lfloor N/2\rfloor$, so $K$ is not overfull and
+    $\chi'(K)=D$. The $D$ colour classes have at most $(N-1)/2$ edges each and $D(N-1)/2$ edges in
+    total, so each is a near-perfect matching, and $v$, of degree $D-e_v$, is missed by exactly $e_v$
+    of them.
+  \item[(d)] If $\ell\le\min\{D,\ (N+1)/2-L-\max_ve_v\}$, then $K$ contains $\ell$ pairwise
+    edge-disjoint near-perfect matchings such that every $v$ is missed by at most $e_v$ of them. To see
+    this, choose vertices $w_1,\dots,w_\ell$ such that each $v$ occurs at most $e_v$ times (possible as
+    $\ell\le D$). If $M_1,\dots,M_{h-1}$ have been found, $h\le\ell$, let $K_h$ be the graph obtained from
+    $K-w_h$ by deleting the edges of $M_1,\dots,M_{h-1}$. It has $N-1$ vertices, and each vertex has
+    degree at least $N-L-\max_ve_v-h\ge(N-1)/2$. By Lemma~\ref{lem:ore}, $K_h$ has a perfect matching
+    $M_h$, which is a near-perfect matching of $K$ missing $w_h$.
+\end{enumerate}
+\end{remark}
+
+\begin{proposition}\label{prop:Mreduce}
+Let $(m,\Sigma,\ell)\in W$, put $N:=\Sigma+j_2$, and let $K^*$ be the complete multipartite graph whose
+part sizes are the terms of $P^*$ (Lemma~\ref{lem:gaparith}(d)). If $K^*$ contains $\ell$ pairwise
+edge-disjoint matchings such that every vertex $v$ is missed by at most $|P_v|-j_2$ of them (which holds
+if Conjecture~M holds for $K^*$), then $\Rn=F(m,\Sigma,\ell)=\Sigma+j_2+1$.
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:gaparith}(d), $K^*$ has $N$ vertices, $N$ is odd, its smallest part has $L=j_2$
+vertices, and $D=\sum_v(|P_v|-j_2)=D^*$; by Lemma~\ref{lem:gaparith}(e), $D^*<\Sigma=N-L$. So Conjecture~M
+for $K^*$ gives $D^*\ge\ell$ matchings as required, and we keep $\ell$ of them. Colour the edges of
+$K_N$ inside the parts of $P^*$ with colour~$0$; as the parts have at most $m-1$ vertices, $G_0$
+contains no $P_m$. The other edges form $K^*$, in which $d_{K^*}(v)=N-|P_v|=\Sigma-(|P_v|-j_2)$. By
+Lemma~\ref{lem:split}, $E(K^*)$ can be coloured with colours $1,\dots,c$ as required. So $K_N$ has a
+good colouring, $\Rn\ge N+1=F$, and $\Rn=F$ by Proposition~\ref{prop:gapupper}.
+\end{proof}
+
+By Remark~\ref{rem:Mknown}(d), applied to $K^*$ (where $\max_ve_v\le u$), the hypothesis of
+Proposition~\ref{prop:Mreduce} holds, and hence $\Rn=F(m,\Sigma,\ell)$, for every $(m,\Sigma,\ell)\in W$
+with $\ell\le(\Sigma-j_2+1)/2-u$. This settles $156$ of the $2{,}580$ triples of $W$ with $m\le 30$, but
+none with $m\le 13$.
+
+\begin{remark}[Size of $W$]\label{rem:Wsize}
+For $9\le m\le 30$ the numbers of triples $(m,\Sigma,\ell)\in W$ are $1$, $1$, $4$, $4$, $10$, $13$,
+$21$, $23$, $39$, $45$, $66$, $70$, $99$, $108$, $147$, $157$, $208$, $226$, $278$, $292$, $374$ and
+$394$. In total $W$ contains $20$ of the $2{,}064$ triples of the range~\eqref{eq:gaprange} with
+$m\le 13$, $297$ of the $27{,}164$ with $m\le 20$, $2{,}580$ of the $261{,}638$ with $m\le 30$, and
+$10{,}608$ of the $1{,}235{,}037$ with $m\le 40$. For each pair $(m,\Sigma)$ with $j_1<j_2$ and $\Sigma+j_2$ odd, the values of $\ell$ with
+$(m,\Sigma,\ell)\in W$ are the $(D^*-E(j_2+1))/2=(u(u-1)f+r(r-1))/2$ values $\ell\equiv\Sigma\pmod 2$ in
+$(E(j_2+1),D^*]$; for all other pairs there are none.
+\end{remark}
+
+\begin{remark}[Evidence for Conjecture~M]\label{rem:Mevidence}
+Conjecture~M has been checked by computer, with a SAT solver and an independent check of every
+solution (Section~\ref{sec:comp}), in the following cases.
+(i) Every complete multipartite graph of odd order at most $31$ with a part of size at least $L+2$ and
+$D\le N-L$, that is, every case of order at most $31$ not covered by Remark~\ref{rem:Mknown}(b)
+($396$ graphs, of which the $89$ with $D=N-L$ are covered by Remark~\ref{rem:Mknown}(c)).
+(ii) The graph $K^*$ of Proposition~\ref{prop:Mreduce} for each of the $43$ pairs $(m,\Sigma)$ with
+$m\le 16$ that meet $W$, of orders between $33$ and $151$. By Proposition~\ref{prop:Mreduce} this gives
+$\Rn=F(m,\Sigma,\ell)$ for all $77$ triples of $W$ with $m\le 16$, so the formula
+$\Rn=F(m,\Sigma,\ell)$ holds for all $m\le 16$; for these $77$ triples it rests on these computations.
+(iii) Two sweeps in the computation described in Section~\ref{sec:comp} solved $100$ further
+configurations with $D<N-L$ and some $e_v\ge 2$, of orders up to $47$. No counterexample was found.
+\end{remark}
+
+\begin{remark}[A uniform description]\label{rem:criterion}
+Let $m\ge 5$, $m\le\Sigma$ and $2\le k\le m-2$. For $1\le j\le m-1$ call a way of writing
+$\Sigma+j=q_1+\dots+q_p$ with all $q_i\in[j,m-1]$ \emph{admissible} if $\Sigma+j$ is even or
+$\sum_iq_i(q_i-j)\ge\ell$, and let $J$ be the largest $j$ for which an admissible way exists. Then
+$\Rn=\Sigma+J+1$ in the range of Corollary~\ref{cor:all}, and $F(m,\Sigma,\ell)=\Sigma+J+1$ in the
+range~\eqref{eq:gaprange}. In the latter range this follows from Lemma~\ref{lem:gaparith}: if
+$j_1\ge j_2$, then $J=j_1$ (take $s+1$ terms $m-1$; then $\sum_iq_i(q_i-j_1)=(\Sigma+j_1)k>\Sigma\ge\ell$);
+if $j_1<j_2$, then $J=j_2$ when $\Sigma+j_2$ is even or $\ell\le D^*$, and $J=j_2-1$ otherwise. In the
+former range, $j=m-1$ is never admissible as $k\ne 0$; for $j=m-2$, the counting in the proof of
+Proposition~\ref{prop:upper2} shows that $\sum_iq_i(q_i-m+2)\le T$, with equality for $m-k$ terms
+$m-2$ and $s+k+2-m$ terms $m-1$; and $j=m-3$ is admissible when $\Sigma+m-2$ is odd, by the partition in
+the proof of Proposition~\ref{prop:lower2}. So $J=m-2$ if $m+\Sigma$ is even or $\ell\le T$, and $J=m-3$
+otherwise, as in Corollary~\ref{cor:all}. This describes the mechanism behind both results. In the
+good colourings of $K_N$, $N=\Rn-1$, constructed in Sections~\ref{sec:lower} and~\ref{sec:gap}, colour~$0$ is a
+disjoint union of cliques whose sizes form an admissible way of writing $\Sigma+J$. Conversely, by
+Lemma~\ref{lem:clique}, if $j\ge 3$ and $2j-1\ge m$, then in every good colouring of $K_{\Sigma+j}$ the
+numbers of vertices of the components of colour~$0$ form an admissible way of writing $\Sigma+j$. In $W$,
+$\Sigma+J+1=F$, so whether $\Rn=\Sigma+J+1$ there is exactly the open lower bound.
+\end{remark}
+
+\section{Concluding remarks}\label{sec:concl}
+
+For $m\ge 5$ the value of $\Rn$ is now known when $m>\Sigma$~\cite{W20}, when $m\le\Sigma$ and
+$k\in\{0,1\}$~\cite{ZZ95,W20}, when $m\le\Sigma$, $2\le k\le m-2$ and $s+k\ge m-2$
+(Corollary~\ref{cor:all}), and in the remaining range for every $(m,\Sigma,\ell)\notin W$
+(Theorem~\ref{thm:gapmain}). The main open problem left by this paper is Conjecture~M, or at least
+the lower bound $\Rn\ge\Sigma+j_2+1$ for the triples in $W$; in $W$ the two possible values differ by
+one. Whether the upper bound of Proposition~\ref{prop:gap}, or the sharper bounds of
+Section~\ref{sec:gap}, are already in~\cite{W20} is open to us (Remark~\ref{rem:gap}). The case $m=4$
+with $m+\Sigma$ odd and $c\ge 2$ also remains open (Remark~\ref{rem:m4}).
+
+\section{Computational verification}\label{sec:comp}
+
+The proofs above do not depend on computer calculations; the only statements that do are the
+values $\Rn=F(m,\Sigma,\ell)$ for the $77$ triples of $W$ with $m\le 16$ and the other evidence for
+Conjecture~M (Remark~\ref{rem:Mevidence}), which are marked as computational where they are stated.
+We nevertheless checked the statements and the constructions by computer, as follows. All paths below are relative to the repository
+\url{https://github.com/rajay5672/ramsey-stars-path}. The raw data, the programs that produced
+them and the logs of those runs are in \nolinkurl{data/}, with SHA-256 checksums in
+\nolinkurl{data/SHA256SUMS.txt}; the checking scripts and the log of every run quoted below are in
+\nolinkurl{verification/}.
+Each log records the command, the exact parameter ranges and the counts; Table~\ref{tab:logs}
+lists them. All the scripts were written by instances of Claude (Section~\ref{sec:ai}). The SAT
+calls in these scripts use, by default, the solver CaDiCaL~\cite{CaDiCaL} (version~1.5.3) through
+the PySAT library~\cite{PySAT} (version~1.9.dev27 in the runs logged here).
+
+\emph{Comparison with independently computed values.} In an earlier computation, carried out
+before the proofs were found and organised differently from them, $\Rn$ was determined for
+$1{,}776$ vectors $\bn$ with $5\le m\le 8$, all with $1\le k\le m-2$ (programs
+\nolinkurl{data/struct_solver.py}, \nolinkurl{data/run_struct.py} and \nolinkurl{data/run_sample.py};
+results \nolinkurl{data/res_m5.jsonl}, \nolinkurl{data/res_m5b.jsonl}, \nolinkurl{data/res_m6.jsonl},
+\nolinkurl{data/res_m7.jsonl} and \nolinkurl{data/res_m8_sample.jsonl}). At $N=\Sigma+m-2$ that
+computation used Lemma~\ref{lem:dirac} to restrict the colour-$0$ graph to the finitely many graphs
+whose components are copies of $K_{m-2}$ or of $K_{m-1}$ minus a matching. It discarded some of these
+by a handshake parity test (the per-structure form of the counting in
+Proposition~\ref{prop:upper2}), and decided each remaining one with a SAT solver: can the
+remaining edges be coloured with the star colours? Every satisfiable instance was turned into an
+explicit colouring and checked directly. Lower-bound witnesses at $N=\Sigma+m-3$ were found with
+the same SAT encoding, taking the colour-$0$ graph to be a disjoint union of cliques, and were
+checked in the same way. This computation relies on Lemma~\ref{lem:dirac} and
+Proposition~\ref{prop:upper1}, but not on Theorem~\ref{thm:matching} or on the constructions of
+Section~\ref{sec:lower}. Of these vectors, $581$ lie in the range of Theorem~\ref{thm:main} (all of
+them also satisfy the additional hypotheses $(m-3)^2\le\Sigma+1$ and $m\le\Sigma$ of the earlier
+version, and none lies in the range of Proposition~\ref{prop:gap}): all vectors (up to order, with
+$n_i\ge 2$) for $(m,\Sigma)\in\{(5,6),(5,10),(5,14),(6,9),(6,13),(7,16)\}$, $550$ in all, and a sample
+of $31$ of the $1{,}958$ vectors for $(m,\Sigma)=(8,25)$. Of these, $476$ have $\ell\le T$ and $105$
+have $\ell>T$. The computed value agrees with Theorem~\ref{thm:main} in all $581$ cases. More
+generally, Appendix~\ref{app:table} lists the computed values for all $1{,}773$ vectors with
+$m\le\Sigma$, and each agrees with the value given by Theorem~\ref{thm:main},
+Theorem~\ref{thm:ZH}(1) or~\cite{W20}. For $63$ vectors with $m=5$, namely all $36$ with $\Sigma\le 7$
+and $27$ of the $30$ with $\Sigma=9$, the values (all at most $13$) were also confirmed by a direct SAT
+encoding that forbids every copy of $P_m$ explicitly and uses no theory (\nolinkurl{data/direct.py},
+\nolinkurl{data/run_direct.py}; results \nolinkurl{data/direct_m5.jsonl}): $K_{\Rn}$ has no good
+colouring, and $K_{\Rn-1}$ has one, which was checked directly. Of these $63$ vectors, $11$ (those
+with $\Sigma=6$) lie in the range of Theorem~\ref{thm:main}. The progress logs
+\nolinkurl{data/direct_m5.log} and \nolinkurl{data/m8.log} show that the direct run and the $m=8$
+sample did not complete all the cases they planned ($126$ of $148$ SAT calls, and $75$ of $142$
+vectors); only completed cases are used here. All these numbers are recomputed from the raw result
+files by the scripts \nolinkurl{verification/sat_data_summary.py} and
+\nolinkurl{verification/appendix_table.py}.
+
+\emph{Two implementations of the constructions.} The constructions of Section~\ref{sec:matching}
+have been implemented twice. Implementation~I (\nolinkurl{verification/analysis3.py},
+\nolinkurl{verification/analysis4.py}, \nolinkurl{verification/common.py},
+\nolinkurl{verification/e2e.py}) was written during an earlier AI review of the pipeline's proofs
+(Section~\ref{sec:ai}), from the pipeline's own write-up of the arguments. For $L$ odd it follows
+Section~\ref{sec:Lodd}; for $L$ even it follows Section~\ref{sec:Leven} except that in Case~3b with
+$2r\ge g$ it takes $Y_\sigma=\{1,\dots,r\}$ for every $\sigma$, which also
+satisfies~\eqref{eq:loadcond}. Implementation~II (\nolinkurl{verification/matching_check.py},
+\nolinkurl{verification/lower1_check.py}) was written by an AI referee directly from the text of an
+earlier, unpublished version of this paper, whose constructions are the same as here; it makes every free choice
+of the text at random. In both, every output was checked by a separate verifier: every edge joins
+different parts, each $M_v$ covers exactly $V(K)\setminus\{v\}$, and the $M_v$ are pairwise
+edge-disjoint.
+
+For $L$ odd, both implementations pass on all $840$ triples $(a,b,L)$ with $L\le 13$ odd,
+$b\le 15$ odd and $1\le a\le 15$ (for these $N$ is always odd); Case~1 occurs $335$ times and
+Case~2 $505$ times. For $L$ even, Implementation~II passes on all $1{,}617$ triples with
+$L\in\{2,4,\dots,14\}$, $a\le 21$ odd and $1\le b\le 21$ (again $N$ is always odd); Case~1 of
+Section~\ref{sec:Leven} occurs $77$ times, Case~2 $565$ times, and Case~3 $975$ times ($852$
+times in Case~3a and $123$ times in Case~3b). A separate run of Implementation~II, with
+different random choices, passes on the $436$ triples with $1\le L\le 8$, $1\le a\le 9$,
+$1\le b\le 11$ and $N$ odd and on $20$ further listed triples. There were no failures.
+
+\emph{Complete colourings.} Complete good colourings were built and checked directly: each was
+checked to have maximum degree at most $n_i-1$ in every colour $i\ge 1$ and only components with
+at most $m-1$ vertices in colour~$0$. Implementation~II built $523$ colourings of $K_{\Sigma+m-2}$
+by Proposition~\ref{prop:lower1}, for random vectors with several values of $\ell\le T$ (among
+them $\ell=T$ and $\ell\le 1$) for every $(m,\Sigma)$ in the range of Theorem~\ref{thm:main} with
+$5\le m\le 11$ and $\Sigma\le 74$; $70$ of these colourings are for pairs with $(m-3)^2>\Sigma+1$, that
+is, outside the range of an earlier, unpublished version of Theorem~\ref{thm:main}, which also
+assumed $(m-3)^2\le\Sigma+1$ and $m\le\Sigma$. Implementation~I built $517$ colourings of
+$K_{\Sigma+m-2}$ in the same way for parameters in the range of the earlier version (with, in
+addition, $m\le\Sigma$ and $(m-3)^2\le\Sigma+1$) with $\Sigma\le 69$ (which forces $m\le 11$), and $37$
+colourings of $K_{\Sigma+m-3}$ for vectors with $\ell>T$ and $\Sigma+m-3\le 26$, of the type used in
+Proposition~\ref{prop:lower2} (colour~$0$ a disjoint union of cliques with between $m-3$ and $m-1$
+vertices) but with the Hoffman--Rodger step carried out by the SAT solver. Finally, for the $581$
+vectors of the earlier computation that lie in the range of Theorem~\ref{thm:main},
+Implementation~I built a colouring of $K_{\Sigma+m-2}$ for each of the $476$ vectors with $\ell\le T$,
+and a colouring of $K_{\Sigma+m-3}$ for each of the $83$ vectors with $\ell>T$ and $\Sigma+m-3\le 24$
+(the remaining $22$ were skipped). All these colourings passed.
+
+\emph{The newly covered range.} Theorem~\ref{thm:main} now covers pairs $(m,\Sigma)$ with
+$(m-3)^2>\Sigma+1$, which the earlier version did not. The script
+\nolinkurl{verification/extended_range.py} checks these pairs specifically
+(log \nolinkurl{verification/extended_range.log}). It checks four things.
+(A)~The arithmetic of Lemma~\ref{lem:arith}(d),(e), of the hypotheses of Corollary~\ref{cor:all}, of
+Remark~\ref{rem:prior}(b) in the range of Theorem~\ref{thm:main}, and of Proposition~\ref{prop:gap},
+for $5\le m\le 79$ and $1\le\Sigma\le 2999$; in particular, for each of the $67{,}581$ pairs in this
+range with $2\le k\le m-2$ and $s+k<m-2$, the equation $\alpha(m-2)+\beta(m-1)=\Sigma+m-2$ has no
+solution in non-negative integers, and the remaining range of Section~\ref{sec:intro} has
+$(m-4)(m-5)/2$ pairs for each $m$. There were no failures.
+(B)~There are $70$ pairs $(m,\Sigma)$ with $m\le 14$ that lie in the range of Theorem~\ref{thm:main}
+but not in that of the earlier version (all with $m\ge 7$). For each of them, and for $233$ random
+vectors with $\ell\le T$ in all (for every pair, the extreme values $\ell=T$ and $\ell\in\{0,1\}$
+occur), both implementations built a colouring of $K_{\Sigma+m-2}$ by
+Proposition~\ref{prop:lower1}, with $N$ up to $127$; all $466$ colourings were verified.
+(C)~For the $19$ of these pairs with $\Sigma+m-3\le 44$, colourings of $K_{\Sigma+m-3}$ were built for
+$57$ random vectors with $\ell>T$ as in Proposition~\ref{prop:lower2}, with the Hoffman--Rodger step
+carried out by the SAT solver with a budget of $2\cdot 10^6$ conflicts. $54$ of them were built and
+verified; for the other $3$, all with $(m,\Sigma)=(13,34)$ and $N=44$, the solver exceeded its budget
+(the script counts these as failures; they are not failures of the construction, whose edge colouring
+exists by Theorem~\ref{thm:HR}). A separate run with a budget of $4\cdot 10^7$
+conflicts (\nolinkurl{verification/extended_range_retry.py}, log
+\nolinkurl{verification/extended_range_retry.log}) built and verified colourings for these $3$
+vectors as well, so all $57$ passed.
+(D)~For the five pairs $(m,\Sigma)=(7,10)$, $(8,13)$, $(9,14)$, $(10,17)$ and $(8,19)$, $\Rn$ was
+computed by the method of the earlier computation for every vector with all $n_i\ge 2$ ($42$, $101$,
+$135$, $297$ and $490$ vectors, $1{,}065$ in all); the computed value agrees with
+Theorem~\ref{thm:main} in all $1{,}065$ cases.
+
+\emph{Arithmetic.} The algebraic identities and inequalities used in
+Sections~\ref{sec:intro}--\ref{sec:matching} were checked numerically
+(\nolinkurl{verification/arith_check.py}): Lemma~\ref{lem:arith}(a)--(c), \eqref{eq:Ndecomp},
+and part~(d) and Remark~\ref{rem:prior}(b) in the form they had in the earlier version, for $5\le m\le 79$ and $1\le\Sigma\le 2999$; the partition used in
+Proposition~\ref{prop:lower2} for $4\le m\le 59$ and $1\le\Sigma\le 1499$; and, for $1\le L\le 39$,
+$0\le a\le 39$, $1\le b\le 39$ with $N$ odd, Lemma~\ref{lem:parity}, the parity and range of $\eta$
+and the count in~(b) of Case~2 of Section~\ref{sec:Lodd}, the degree bound and the equivalence in
+Case~2 of Section~\ref{sec:Leven}, \eqref{eq:hbound}, and the range of $r$, the identity and the
+inequalities of Case~3b. There were no failures. The same run recomputes the counts of vectors used
+above, the smallest failing cases of Corollary~\ref{cor:conj}(b) (with $\Rn=9$, then $13$ at
+$(m,\Sigma)=(5,10)$ and $(6,9)$), the colouring of Remark~\ref{rem:m4}, and the cube colouring of
+Section~\ref{sec:proofs}. The arithmetic of Lemma~\ref{lem:arith}(d),(e), of
+Remark~\ref{rem:prior}(b) in the range of Theorem~\ref{thm:main}, and of Proposition~\ref{prop:gap}
+and the count of the remaining range in Section~\ref{sec:intro} was checked in the same ranges by
+\nolinkurl{verification/extended_range.py} (Part~A).
+
+\emph{The remaining range: the exploratory computation.} The formula of Theorem~\ref{thm:gapmain}
+was first found in a separate computation, whose programs, data, logs and working notes are in the
+folder \nolinkurl{gap/} (notes \nolinkurl{gap/NOTES.txt}). For every triple $(m,\Sigma,\ell)$ in the
+range~\eqref{eq:gaprange} with $6\le m\le 11$, the program \nolinkurl{gap/run_finest.py} computed
+$F(m,\Sigma,\ell)$, both from the closed form and from the description in
+Remark~\ref{rem:criterion}, and built a good colouring of $K_{F-1}$ for the vector with $\ell$ entries
+$2$ and $(\Sigma-\ell)/2$ entries $3$. As in Section~\ref{sec:gap}, colour~$0$ is a disjoint union of
+cliques; the remaining complete multipartite graph was decomposed either by a
+$(\Delta+1)$-edge-colouring (Misra--Gries algorithm) or by a SAT search for $\ell$ edge-disjoint
+matchings as in Lemma~\ref{lem:split}, followed by the splitting in the proof of that lemma. As in that
+proof, such a colouring gives one for every $\bn$ with the same $m$, $\Sigma$ and $\ell$. Each
+colouring was checked by a checker separate from the construction (every edge coloured, the degree
+bounds in the star colours, and at most $m-1$ vertices in every component of colour~$0$). The records
+are in \nolinkurl{gap/finest.jsonl} ($702$ records): all $365$ triples with $m\le 10$, $334$ of the
+$335$ with $m=11$ (the run for the triple $(11,53,47)$ of $W$ was stopped unfinished), and $3$ triples of
+$W$ with $m\in\{12,13\}$; $8$ of the $20$ triples of $W$ with $m\le 13$ are among them. The upper bounds
+were not computed; they are proved (Proposition~\ref{prop:gapupper}). The file
+\nolinkurl{gap/results.jsonl} (distributed compressed, as \nolinkurl{gap/results.jsonl.gz}) contains $29{,}833$ per-vector records ($59$ of them repeat an earlier
+vector, so $29{,}774$ vectors are covered): every $\bn$ with all $n_i\ge 2$ for $35$ pairs
+$(m,\Sigma)$, namely all pairs with $m\le 9$, the pairs with $m=10$ and $\Sigma\le 23$ and those with
+$m=11$ and $\Sigma\le 17$ ($26{,}885$ vectors), and samples of $77$ to $255$ vectors for the other $21$
+pairs with $m\in\{10,11\}$. Each record carries a good colouring of $K_N$ with $N=\Rn-1$, which was checked by the
+stand-alone checker \nolinkurl{gap/verify_results.py} (log \nolinkurl{gap/logs/verify_results.log}),
+and $3{,}447$ of them were also solved again, and checked, with the per-vector SAT encoding of the
+earlier computation.
+
+Before the runs in the remaining range, the programs were tested on the $1{,}773$ values of
+Table~\ref{tab:small}: the description of Remark~\ref{rem:criterion} reproduces all of them, and the
+pipeline built good colourings of $K_N$, $N=\Rn-1$, for $1{,}579$ of these vectors, all of which passed both
+checkers (\nolinkurl{gap/validate_known.py}, log \nolinkurl{gap/logs/validate_known.log}). The direct
+SAT encoding \nolinkurl{data/direct.py}, which uses no theory, confirmed $\Rn=11$ for all $15$ vectors
+with $(m,\Sigma)=(6,7)$ ($K_{10}$ has a good colouring and $K_{11}$ has none), and for $m=7$ found good
+colourings of $K_{12}$ for nine colours $K_{1,2}$ and of $K_{13}$ for $\bn=(10)$, in agreement with
+Example~\ref{ex:gap}(b); the run that was to show that $K_{13}$ has no good colouring for nine colours
+$K_{1,2}$ was stopped unfinished after about $55$ minutes (logs \nolinkurl{gap/logs/direct_*.log}).
+For Conjecture~M, \nolinkurl{gap/conjW_targeted.py} treated the configurations with $L\le 14$, at most
+$10$ parts, all $e_v\le 3$, some $e_v\ge 2$, some $e_v=0$, $N$ odd and $D<N-L$, in order of size; it
+was stopped after $93$ of $193$ configurations (up to $N=47$), all satisfiable. The general sweep
+\nolinkurl{gap/conjW_sweep.py} ($L\le 8$, at most $6$ parts, all $e_v\le 4$, $N\le 41$) was stopped
+after $530$ of $707$ configurations (orders up to $33$), all satisfiable; only $7$ of them have
+$D<N-L$ and some $e_v\ge 2$, and the others follow from Theorem~\ref{thm:matching} or
+Theorem~\ref{thm:HR} (see Remark~\ref{rem:Mknown}). The matchings found in these two sweeps were
+checked when they were found, but they were not stored: the files \nolinkurl{gap/conjW_*.jsonl}
+record only the outcome.
+
+Two points about the programs in \nolinkurl{gap/} should be noted. First, they set time limits on
+the SAT calls in a way that does not work with the CaDiCaL back-end of PySAT: when a limit was
+reached, the timer raised an exception in its own thread (visible in
+\nolinkurl{gap/logs/conjW_targeted.log}) and the solver continued. So no SAT call was cut off, and
+every call reported there ran to completion. Second, an early version of the matching search used a
+symmetry-breaking constraint that is not valid in general; it produced two incorrect
+``unsatisfiable'' answers in the sweep for Conjecture~M and was then corrected. Neither point affects
+the results: no ``unsatisfiable'' answer of these programs is used, and every satisfiable answer was
+checked independently.
+
+\emph{The remaining range: independent check.} The script
+\nolinkurl{verification/gap_formula_check.py} (log \nolinkurl{verification/gap_formula_check.log})
+shares no code with the programs in \nolinkurl{gap/}. (A) It checks Lemma~\ref{lem:gaparith} and the
+arithmetic in the proofs of Propositions~\ref{prop:gapupper} and~\ref{prop:gaplower} and of
+Corollary~\ref{cor:gaprange} for all $29{,}260$ pairs $(m,\Sigma)$ in the range~\eqref{eq:gaprange}
+with $m\le 60$, comparing parts (a) and (d) of Lemma~\ref{lem:gaparith} with a brute-force enumeration
+of the ways of writing $\Sigma+j$ for the $2{,}925$ pairs with $m\le 30$. (B) It compares
+$F(m,\Sigma,\ell)$ with the description of Remark~\ref{rem:criterion}, computed by brute force, for all
+$261{,}638$ triples with $m\le 30$, and that description with Corollary~\ref{cor:all} for the $51{,}049$
+triples in the range of that corollary with $m\le 16$ and $\Sigma<(m+2)(m-1)$. (C) It recomputes every count stated in
+Section~\ref{sec:gap}. (D), (E) It recomputes $F$ for every record of \nolinkurl{gap/finest.jsonl} and
+\nolinkurl{gap/results.jsonl} and checks every stored colouring with its own checker. (F) It builds
+$181$ colourings of $K_{\Sigma+j_2}$ by the construction of Proposition~\ref{prop:gaplower}(d), with
+Implementation~II of Theorem~\ref{thm:matching}, for random vectors and all suitable pairs with
+$m\le 14$, and checks them. (G) It checks Conjecture~M, with its own SAT encoding (the list of missed
+vertices is fixed in advance, and each matching must be a perfect matching of $K$ minus its missed
+vertex) and a separate check of every solution, for the graphs of Remark~\ref{rem:Mevidence}(i).
+(H) It generates the rows of Table~\ref{tab:gap} and compares them with this file. There were no
+disagreements and no failed checks. The script \nolinkurl{verification/conjM_window.py} (log
+\nolinkurl{verification/conjM_window.log}) treats the graphs $K^*$ of Remark~\ref{rem:Mevidence}(ii). It
+fixes the list of missed vertices in advance, finds the matchings in chunks of at most $20$ with the
+encoding of~(G), each chunk using only the edges not used by earlier chunks (this is only a search
+strategy), and finally checks the whole set of matchings from scratch. All $43$ instances were solved
+and checked, in about $16$ minutes in total.
+
+\begin{table}[ht]
+\caption{Logs of the verification runs, in the folder \texttt{verification/}.}\label{tab:logs}
+\small
+\begin{tabular}{p{0.42\textwidth}p{0.50\textwidth}}
+\hline
+Log & Contents and result\\
+\hline
+\nolinkurl{sat_data_summary.log} & earlier SAT data: $1{,}776$ records, $581$ in the range of
+Theorem~\ref{thm:main}, agreement $581/581$; direct check: $126/126$ runs as expected\\
+\nolinkurl{appendix_table.log} & Table~\ref{tab:small}: $21$ pairs $(m,\Sigma)$, $1{,}773$ vectors,
+agreement $1{,}773/1{,}773$\\
+\nolinkurl{compare_sat.log} & Impl.~I, colourings for the $581$ in-range records: $476$
+($\ell\le T$) and $83$ ($\ell>T$) built, all verified\\
+\nolinkurl{matching_Lodd_pipeline_sweep.log} & Impl.~I, $L$ odd: $840$ triples, $0$ failures\\
+\nolinkurl{matching_Lodd_text.log} & Impl.~II, $L$ odd: $840$ triples, $0$ failures\\
+\nolinkurl{matching_Leven_text_L*.log} (four logs: \nolinkurl{L2-8}, \nolinkurl{L10}, \nolinkurl{L12}, \nolinkurl{L14}) & Impl.~II, $L$ even: $924+231+231+231=1{,}617$ triples, $0$ failures\\
+\nolinkurl{matching_check.log} & Impl.~II, separate run: $436+20=456$ triples, $0$ failures\\
+\nolinkurl{lower1_check.log} & Impl.~II: $523$ colourings of $K_{\Sigma+m-2}$, all verified\\
+\nolinkurl{e2e.log} & Impl.~I: $517$ colourings of $K_{\Sigma+m-2}$ and $37$ of $K_{\Sigma+m-3}$,
+all verified\\
+\nolinkurl{extended_range.log} & newly covered range: Part~A: $0$ failures; Part~B: $233+233$ colourings of $K_{\Sigma+m-2}$, all verified; Part~C: $54$ colourings of $K_{\Sigma+m-3}$ verified, $3$ stopped by the SAT budget; Part~D: agreement $1{,}065/1{,}065$\\
+\nolinkurl{extended_range_retry.log} & the $3$ cases of Part~C stopped by the SAT budget, with a larger budget: $3$ colourings of $K_{44}$, all verified\\
+\nolinkurl{arith_check.log} & identities and counts, $0$ failures\\
+\nolinkurl{gap_formula_check.log} & Section~\ref{sec:gap}: arithmetic, counts, the files in
+\nolinkurl{gap/} ($702$ and $29{,}833$ records, all colourings re-checked), $181$ colourings by
+Proposition~\ref{prop:gaplower}(d), Conjecture~M for $396$ graphs, Table~\ref{tab:gap}; $0$ failures\\
+\nolinkurl{conjM_window.log} & Conjecture~M for the $43$ graphs $K^*$ with $m\le 16$: all solved and
+checked\\
+\nolinkurl{lean_check.log} & Lean proof of $R(K_{1,4},K_{1,4},P_5)=9$: $0$ errors; axioms
+\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\\
+\nolinkurl{latex_check.log} & static check of this file and its compilation\\
+\hline
+\end{tabular}
+\end{table}
+
+\emph{Formal verification.} The only statement of this paper that has been verified in the Lean~4
+proof assistant~\cite{Lean4} (with the Mathlib library~\cite{Mathlib}) so far is
+$R(K_{1,4},K_{1,4},P_5)=9$. The formal statement asserts that every symmetric $3$-colouring of $K_9$
+contains a vertex with four edges of colour~$0$, or a vertex with four edges of colour~$1$, or a
+path on five vertices in colour~$2$, and that some symmetric $3$-colouring of $K_8$ contains none of
+these. The proof was generated by the AI pipeline (Section~\ref{sec:ai}); its correctness rests on
+the Lean kernel. It contains no \texttt{sorry} and does not use \texttt{native\_decide}. We compiled
+it with Lean~4.33.1 (commit \texttt{819816b2}) and Mathlib revision \texttt{0df444a3} (tag
+\texttt{v4.33.1}): Lean reported no errors, and \texttt{\#print axioms ramsey\_K14\_K14\_P5} reports
+only the standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The
+proof is in the file \nolinkurl{lean/ramsey_K14_K14_P5.lean} of the repository, and
+\nolinkurl{lean/VERIFICATION.txt} records the versions, the checksum and the output of
+\texttt{\#print axioms}. A full formalisation of Theorem~\ref{thm:main} is in progress, starting with
+Theorem~\ref{thm:matching}.
+
+\section{Use of AI tools}\label{sec:ai}
+
+The proofs in this paper were found by an AI theorem-proving pipeline that the author directed;
+the code of the pipeline was largely written by Claude (Anthropic). The models used in the
+pipeline were Claude Opus~5.5. The Lean proof of $R(K_{1,4},K_{1,4},P_5)=9$ described in
+Section~\ref{sec:comp} was also generated by the pipeline, and it was checked by the Lean kernel.
+The arguments were reviewed by further instances of the same model family acting as referees;
+these reviews are not independent human review. The report of the most recent of them, on an
+earlier, unpublished version of this manuscript, found no mathematical error and suggested that the hypothesis
+$(m-3)^2\le\Sigma+1$ of Theorem~\ref{thm:main} could be weakened to $s+k\ge m-2$; a later version made
+that change and added Proposition~\ref{prop:gap} and Appendix~\ref{app:small}. The present version adds
+Section~\ref{sec:gap} and Appendix~\ref{app:gap}. Their results were found as follows: an instance of
+Claude ran the exploratory computation of Section~\ref{sec:comp} (folder \nolinkurl{gap/}), read off
+the formula of Theorem~\ref{thm:gapmain} from it and sketched proofs in \nolinkurl{gap/NOTES.txt};
+another instance checked these notes step by step, corrected several inaccuracies in them (recorded at
+the end of \nolinkurl{gap/NOTES.txt}; none affects the results), wrote Section~\ref{sec:gap}, and wrote
+the independent check \nolinkurl{verification/gap_formula_check.py}. These steps are also AI work and
+have not been reviewed by a human. The scripts of Section~\ref{sec:comp} were written by instances of
+Claude. The manuscript was drafted largely by Claude.
+
+No human expert has yet verified the proofs in this paper, and the author's own review of them is
+in progress. Readers should treat the results as unrefereed.
+
+
+\appendix
+
+\section{Small exact values}\label{app:table}
+
+\subsection{Values from the earlier computation}\label{app:small}
+Table~\ref{tab:small} lists every pair $(m,\Sigma)$ with $m\le\Sigma$ that occurs in the earlier SAT
+computation of Section~\ref{sec:comp} ($m=5$, $6$ and $7$, and a sample with $m=8$). For each pair it
+gives $s$, $k$, $T$ (for $m+\Sigma$ odd and $2\le k\le m-2$), the parity of $m+\Sigma$, the number of
+vectors $\bn$ with all $n_i\ge 2$ for which $\Rn$ was computed, and the computed values. For $m\le 7$
+these are all such vectors; for $m=8$ the entry ``$a/b$'' means $a$ of the $b$ vectors. When $\Rn$
+depends on $\ell$, the two value columns give the value for $\ell\le T$ and for $\ell>T$, each followed
+by the number of vectors in parentheses; among the vectors of every such row each value of $\ell$ of
+the right parity between $0$ and $\Sigma$ occurs. Otherwise the two columns are merged. Every value
+equals the one given by the result in the last column, so all the values in the table are proved;
+the computation confirms them. The table, and every number in it, is produced by
+\nolinkurl{verification/appendix_table.py} from the files \nolinkurl{data/res_m*.jsonl} (log
+\nolinkurl{verification/appendix_table.log}). The only other pair in the data, $(m,\Sigma)=(5,3)$
+with $m>\Sigma$ ($3$ vectors), is omitted.
+
+\begin{table}[!ht]
+\caption{Exact values of $\Rn$ for the pairs $(m,\Sigma)$ of the earlier computation.}\label{tab:small}
+\small
+\begin{tabular}{rrrrrlrccl}
+\hline
+$m$ & $\Sigma$ & $s$ & $k$ & $T$ & $m+\Sigma$ & vectors & $\Rn$, $\ell\le T$ & $\Rn$, $\ell>T$ & result\\
+\hline
+5 & 5 & 1 & 1 & -- & even & 7 & \multicolumn{2}{c}{9} & \cite{W20}\\
+5 & 6 & 1 & 2 & $0$ & odd & 11 & 10 (3) & 9 (8) & Thm.~\ref{thm:main}\\
+5 & 7 & 1 & 3 & -- & even & 15 & \multicolumn{2}{c}{11} & Thm.~\ref{thm:ZH}(1)\\
+5 & 9 & 2 & 1 & -- & even & 30 & \multicolumn{2}{c}{13} & \cite{W20}\\
+5 & 10 & 2 & 2 & $4$ & odd & 42 & 14 (34) & 13 (8) & Thm.~\ref{thm:main}\\
+5 & 11 & 2 & 3 & -- & even & 56 & \multicolumn{2}{c}{15} & Thm.~\ref{thm:ZH}(1)\\
+5 & 13 & 3 & 1 & -- & even & 101 & \multicolumn{2}{c}{17} & \cite{W20}\\
+5 & 14 & 3 & 2 & $8$ & odd & 135 & 18 (127) & 17 (8) & Thm.~\ref{thm:main}\\
+5 & 15 & 3 & 3 & -- & even & 176 & \multicolumn{2}{c}{19} & Thm.~\ref{thm:ZH}(1)\\
+6 & 8 & 1 & 3 & -- & even & 22 & \multicolumn{2}{c}{13} & Thm.~\ref{thm:ZH}(1)\\
+6 & 9 & 1 & 4 & $5$ & odd & 30 & 14 (27) & 13 (3) & Thm.~\ref{thm:main}\\
+6 & 11 & 2 & 1 & -- & odd & 56 & \multicolumn{2}{c}{16} & \cite{W20}\\
+6 & 12 & 2 & 2 & -- & even & 77 & \multicolumn{2}{c}{17} & Thm.~\ref{thm:ZH}(1)\\
+6 & 13 & 2 & 3 & $5$ & odd & 101 & 18 (83) & 17 (18) & Thm.~\ref{thm:main}\\
+6 & 14 & 2 & 4 & -- & even & 135 & \multicolumn{2}{c}{19} & Thm.~\ref{thm:ZH}(1)\\
+7 & 15 & 2 & 3 & -- & even & 176 & \multicolumn{2}{c}{21} & Thm.~\ref{thm:ZH}(1)\\
+7 & 16 & 2 & 4 & $6$ & odd & 231 & 22 (193) & 21 (38) & Thm.~\ref{thm:main}\\
+7 & 17 & 2 & 5 & -- & even & 297 & \multicolumn{2}{c}{23} & Thm.~\ref{thm:ZH}(1)\\
+8 & 24 & 3 & 3 & -- & even & 35/1575 & \multicolumn{2}{c}{31} & Thm.~\ref{thm:ZH}(1)\\
+8 & 25 & 3 & 4 & $7$ & odd & 31/1958 & 32 (9) & 31 (22) & Thm.~\ref{thm:main}\\
+8 & 26 & 3 & 5 & -- & even & 9/2436 & \multicolumn{2}{c}{33} & Thm.~\ref{thm:ZH}(1)\\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Values in the range \texorpdfstring{$s+k<m-2$}{s+k<m-2}}\label{app:gap}
+Table~\ref{tab:gap} lists $\Rn$ for every pair $(m,\Sigma)$ in the range~\eqref{eq:gaprange} with
+$m\le 11$ ($56$ pairs and $700$ triples $(m,\Sigma,\ell)$). The values are given by
+Theorem~\ref{thm:gapmain}: in case~A ($j_1\ge j_2$) the value is $\Sigma+m-k$, and in case~B ($j_1<j_2$)
+it is $\Sigma+j_2+1$ if $\Sigma+j_2$ is even and depends on $\ell$ through $D^*$ if $\Sigma+j_2$ is odd;
+$D^*$ is shown only in the latter case. The last column lists the values of $\ell$ with
+$(m,\Sigma,\ell)\in W$. All values in the table are proved, except those for these six triples: for them
+Theorem~\ref{thm:gapmain} gives only $\Rn\in\{F-1,F\}$, and the value $F$ shown in the table was verified
+by computer (Remark~\ref{rem:Mevidence}(ii)). The values for the $365$ triples with $m\le 10$ and for
+$334$ of the $335$ triples with $m=11$ were also obtained in the computation of Section~\ref{sec:comp},
+and agree with the table. The rows are generated, and compared with this file, by
+\nolinkurl{verification/gap_formula_check.py} (Part~H). For $m=12$ and $13$, the triples of $W$ are
+$(12,38,22)$, $(12,48,32)$, $(12,58,\ell)$ for $\ell\in\{42,44\}$, $(13,43,35)$, $(13,53,35)$,
+$(13,63,35)$, $(13,65,\ell)$ and $(13,75,\ell)$ for $\ell\in\{57,59\}$, and $(13,87,\ell)$ for
+$\ell\in\{79,81,83\}$; for them, too, $\Rn=F$ was verified by computer, as for all $77$ triples of $W$
+with $m\le 16$.
+
+\begin{table}[!ht]
+\caption{Exact values of $\Rn$ in the range $s+k<m-2$ for $m\le 11$, by Theorem~\ref{thm:gapmain}. A
+dagger marks the values of $\ell$ with $(m,\Sigma,\ell)\in W$; for these the value shown was verified by
+computer, and all other values are proved.}\label{tab:gap}
+\footnotesize
+\begin{tabular}{rrrrcrrrll}
+\hline
+$m$ & $\Sigma$ & $s$ & $k$ & case & $j_1$ & $j_2$ & $D^*$ & $\Rn$ & $\ell$ in $W$\\
+\hline
+% BEGIN gap table rows
+6 & 7 & 1 & 2 & A & 3 & 3 & -- & $11$ & --\\
+7 & 8 & 1 & 2 & A & 4 & 4 & -- & $13$ & --\\
+7 & 9 & 1 & 3 & B & 3 & 4 & $5$ & $14$ if $\ell\le 5$; $13$ if $\ell\ge 7$ & --\\
+7 & 14 & 2 & 2 & A & 4 & 4 & -- & $19$ & --\\
+8 & 9 & 1 & 2 & A & 5 & 4 & -- & $15$ & --\\
+8 & 10 & 1 & 3 & B & 4 & 5 & $0$ & $16$ if $\ell=0$; $15$ if $\ell\ge 2$ & --\\
+8 & 11 & 1 & 4 & B & 3 & 5 & -- & $17$ & --\\
+8 & 16 & 2 & 2 & A & 5 & 5 & -- & $22$ & --\\
+8 & 17 & 2 & 3 & B & 4 & 5 & -- & $23$ & --\\
+8 & 23 & 3 & 2 & A & 5 & 5 & -- & $29$ & --\\
+9 & 10 & 1 & 2 & A & 6 & 5 & -- & $17$ & --\\
+9 & 11 & 1 & 3 & A & 5 & 5 & -- & $17$ & --\\
+9 & 12 & 1 & 4 & B & 4 & 6 & -- & $19$ & --\\
+9 & 13 & 1 & 5 & B & 3 & 6 & $7$ & $20$ if $\ell\le 7$; $19$ if $\ell\ge 9$ & --\\
+9 & 18 & 2 & 2 & A & 6 & 6 & -- & $25$ & --\\
+9 & 19 & 2 & 3 & B & 5 & 6 & $7$ & $26$ if $\ell\le 7$; $25$ if $\ell\ge 9$ & --\\
+9 & 20 & 2 & 4 & B & 4 & 6 & -- & $27$ & --\\
+9 & 26 & 3 & 2 & A & 6 & 6 & -- & $33$ & --\\
+9 & 27 & 3 & 3 & B & 5 & 6 & $23$ & $34$ if $\ell\le 23$; $33$ if $\ell\ge 25$ & 23$^{\dagger}$\\
+9 & 34 & 4 & 2 & A & 6 & 6 & -- & $41$ & --\\
+10 & 11 & 1 & 2 & A & 7 & 5 & -- & $19$ & --\\
+10 & 12 & 1 & 3 & A & 6 & 6 & -- & $19$ & --\\
+10 & 13 & 1 & 4 & B & 5 & 6 & $7$ & $20$ if $\ell\le 7$; $19$ if $\ell\ge 9$ & --\\
+10 & 14 & 1 & 5 & B & 4 & 7 & $0$ & $22$ if $\ell=0$; $21$ if $\ell\ge 2$ & --\\
+10 & 15 & 1 & 6 & B & 3 & 7 & -- & $23$ & --\\
+10 & 20 & 2 & 2 & A & 7 & 6 & -- & $28$ & --\\
+10 & 21 & 2 & 3 & B & 6 & 7 & -- & $29$ & --\\
+10 & 22 & 2 & 4 & B & 5 & 7 & $8$ & $30$ if $\ell\le 8$; $29$ if $\ell\ge 10$ & --\\
+10 & 23 & 2 & 5 & B & 4 & 7 & -- & $31$ & --\\
+10 & 29 & 3 & 2 & A & 7 & 7 & -- & $37$ & --\\
+10 & 30 & 3 & 3 & B & 6 & 7 & $18$ & $38$ if $\ell\le 18$; $37$ if $\ell\ge 20$ & 18$^{\dagger}$\\
+10 & 31 & 3 & 4 & B & 5 & 7 & -- & $39$ & --\\
+10 & 38 & 4 & 2 & A & 7 & 7 & -- & $46$ & --\\
+10 & 39 & 4 & 3 & B & 6 & 7 & -- & $47$ & --\\
+10 & 47 & 5 & 2 & A & 7 & 7 & -- & $55$ & --\\
+11 & 12 & 1 & 2 & A & 8 & 6 & -- & $21$ & --\\
+11 & 13 & 1 & 3 & A & 7 & 6 & -- & $21$ & --\\
+11 & 14 & 1 & 4 & B & 6 & 7 & $0$ & $22$ if $\ell=0$; $21$ if $\ell\ge 2$ & --\\
+11 & 15 & 1 & 5 & B & 5 & 7 & -- & $23$ & --\\
+11 & 16 & 1 & 6 & B & 4 & 8 & -- & $25$ & --\\
+11 & 17 & 1 & 7 & B & 3 & 8 & $9$ & $26$ if $\ell\le 9$; $25$ if $\ell\ge 11$ & --\\
+11 & 22 & 2 & 2 & A & 8 & 7 & -- & $31$ & --\\
+11 & 23 & 2 & 3 & A & 7 & 7 & -- & $31$ & --\\
+11 & 24 & 2 & 4 & B & 6 & 8 & -- & $33$ & --\\
+11 & 25 & 2 & 5 & B & 5 & 8 & $9$ & $34$ if $\ell\le 9$; $33$ if $\ell\ge 11$ & --\\
+11 & 26 & 2 & 6 & B & 4 & 8 & -- & $35$ & --\\
+11 & 32 & 3 & 2 & A & 8 & 8 & -- & $41$ & --\\
+11 & 33 & 3 & 3 & B & 7 & 8 & $9$ & $42$ if $\ell\le 9$; $41$ if $\ell\ge 11$ & --\\
+11 & 34 & 3 & 4 & B & 6 & 8 & -- & $43$ & --\\
+11 & 35 & 3 & 5 & B & 5 & 8 & $29$ & $44$ if $\ell\le 29$; $43$ if $\ell\ge 31$ & 29$^{\dagger}$\\
+11 & 42 & 4 & 2 & A & 8 & 8 & -- & $51$ & --\\
+11 & 43 & 4 & 3 & B & 7 & 8 & $29$ & $52$ if $\ell\le 29$; $51$ if $\ell\ge 31$ & 29$^{\dagger}$\\
+11 & 44 & 4 & 4 & B & 6 & 8 & -- & $53$ & --\\
+11 & 52 & 5 & 2 & A & 8 & 8 & -- & $61$ & --\\
+11 & 53 & 5 & 3 & B & 7 & 8 & $49$ & $62$ if $\ell\le 49$; $61$ if $\ell\ge 51$ & 47$^{\dagger}$, 49$^{\dagger}$\\
+11 & 62 & 6 & 2 & A & 8 & 8 & -- & $71$ & --\\
+% END gap table rows
+\hline
+\end{tabular}
+\end{table}
+
+\clearpage
+\begin{thebibliography}{99}
+
+\bibitem{BR73}
+S.~A. Burr and J.~A. Roberts, On Ramsey numbers for stars, \emph{Utilitas Math.} \textbf{4}
+(1973), 217--220.
+
+\bibitem{CaDiCaL}
+A.~Biere, K.~Fazekas, M.~Fleury and M.~Heisinger, CaDiCaL, Kissat, Paracooba, Plingeling and
+Treengeling entering the SAT Competition 2020, in: \emph{Proceedings of SAT Competition 2020:
+Solver and Benchmark Descriptions}, Department of Computer Science Report Series B, vol.~B-2020-1,
+University of Helsinki, 2020, 51--53.
+
+\bibitem{D52}
+G.~A. Dirac, Some theorems on abstract graphs, \emph{Proc. London Math. Soc. (3)} \textbf{2}
+(1952), 69--81.
+
+\bibitem{HR92}
+D.~G. Hoffman and C.~A. Rodger, The chromatic index of complete multipartite graphs,
+\emph{J. Graph Theory} \textbf{16} (1992), no.~2, 159--163.
+\href{https://doi.org/10.1002/jgt.3190160207}{doi:10.1002/jgt.3190160207}.
+
+\bibitem{K16}
+D.~K\H{o}nig, \"Uber Graphen und ihre Anwendung auf Determinantentheorie und Mengenlehre,
+\emph{Math. Ann.} \textbf{77} (1916), 453--465.
+
+\bibitem{Lean4}
+L.~de Moura and S.~Ullrich, The Lean~4 theorem prover and programming language, in:
+\emph{Automated Deduction -- CADE 28}, Lecture Notes in Comput. Sci. \textbf{12699}, Springer,
+2021, 625--635.
+\href{https://doi.org/10.1007/978-3-030-79876-5_37}{doi:10.1007/978-3-030-79876-5\_37}.
+
+\bibitem{Mathlib}
+The mathlib Community, The Lean mathematical library, in: \emph{Proceedings of the 9th ACM
+SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020)}, ACM, 2020,
+367--381. \href{https://doi.org/10.1145/3372885.3373824}{doi:10.1145/3372885.3373824}.
+
+\bibitem{McD72}
+C.~J.~H. McDiarmid, The solution of a timetabling problem, \emph{J. Inst. Math. Appl.}
+\textbf{9} (1972), 23--34.
+\href{https://doi.org/10.1093/imamat/9.1.23}{doi:10.1093/imamat/9.1.23}.
+
+\bibitem{P1891}
+J.~Petersen, Die Theorie der regul\"aren graphs, \emph{Acta Math.} \textbf{15} (1891),
+193--220. \href{https://doi.org/10.1007/BF02392606}{doi:10.1007/BF02392606}.
+
+\bibitem{PySAT}
+A.~Ignatiev, A.~Morgado and J.~Marques-Silva, PySAT: a Python toolkit for prototyping with SAT
+oracles, in: \emph{Theory and Applications of Satisfiability Testing -- SAT 2018}, Lecture Notes
+in Comput. Sci. \textbf{10929}, Springer, 2018, 428--437.
+\href{https://doi.org/10.1007/978-3-319-94144-8_26}{doi:10.1007/978-3-319-94144-8\_26}.
+
+\bibitem{LN14}
+B.~Li and B.~Ning, On path-quasar Ramsey numbers, preprint (2014),
+\href{https://arxiv.org/abs/1401.3545}{arXiv:1401.3545}.
+
+\bibitem{Par74}
+T.~D. Parsons, Path-star Ramsey numbers, \emph{J. Combin. Theory Ser.~B} \textbf{17} (1974),
+51--58. \href{https://doi.org/10.1016/0095-8956(74)90048-3}{doi:10.1016/0095-8956(74)90048-3}.
+
+\bibitem{Rad26}
+S.~P. Radziszowski, Small Ramsey numbers, \emph{Electron. J. Combin.}, Dynamic Survey DS1,
+revision~\#18 (April 24, 2026). \href{https://doi.org/10.37236/21}{doi:10.37236/21}.
+
+\bibitem{V64}
+V.~G. Vizing, On an estimate of the chromatic class of a $p$-graph, \emph{Diskret. Analiz}
+\textbf{3} (1964), 25--30 (in Russian).
+
+\bibitem{W20}
+L.~Wang, Some multi-color Ramsey numbers on stars versus path, cycle or wheel,
+\emph{Graphs Combin.} \textbf{36} (2020), 515--524.
+\href{https://doi.org/10.1007/s00373-020-02134-3}{doi:10.1007/s00373-020-02134-3}.
+
+\bibitem{ZH}
+X.~Zhang and X.~Hou, Multicolor Ramsey number of stars versus a path, \emph{J. Math. Res. Appl.}
+\textbf{44} (2024), no.~4, 465--469.
+\href{https://doi.org/10.3770/j.issn:2095-2651.2024.04.004}{doi:10.3770/j.issn:2095-2651.2024.04.004}.
+Preprint version: Multicolor Ramsey numbers on stars versus path, arXiv:2308.09950 (2023).
+
+\bibitem{ZZ95}
+K.~M. Zhang and S.~S. Zhang, Some tree-stars Ramsey numbers, in: \emph{Proceedings of the Second
+Asian Mathematical Conference 1995}, World Scientific, River Edge, NJ, 1998, 287--291.
+
+\end{thebibliography}
+
+\end{document}

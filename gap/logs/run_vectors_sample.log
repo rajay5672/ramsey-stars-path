@@ -1,0 +1,57 @@
+skipping (triple not in finest file yet): 11 53 (8, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2)
+skipping (triple not in finest file yet): 11 53 (7, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2)
+skipping (triple not in finest file yet): 11 53 (5, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2)
+skipping (triple not in finest file yet): 11 53 (6, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2)
+skipping (triple not in finest file yet): 11 53 (2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3)
+skipping (triple not in finest file yet): 11 53 (3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2)
+skipping (triple not in finest file yet): 11 53 (5, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2)
+skipping (triple not in finest file yet): 11 53 (2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3)
+2334 vectors
+[      0s] 100/2334 verified=100 xcheck_ok=0/0
+[      0s] 200/2334 verified=200 xcheck_ok=0/0
+[      0s] 300/2334 verified=300 xcheck_ok=0/0
+[      0s] 400/2334 verified=400 xcheck_ok=0/0
+[      0s] 500/2334 verified=500 xcheck_ok=0/0
+[      0s] 600/2334 verified=600 xcheck_ok=0/0
+[      0s] 700/2334 verified=700 xcheck_ok=0/0
+[      0s] 800/2334 verified=800 xcheck_ok=0/0
+[      1s] 900/2334 verified=900 xcheck_ok=0/0
+[      1s] 1000/2334 verified=1000 xcheck_ok=0/0
+[      1s] 1100/2334 verified=1100 xcheck_ok=0/0
+[      1s] 1200/2334 verified=1200 xcheck_ok=0/0
+[      1s] 1300/2334 verified=1300 xcheck_ok=0/0
+[      1s] 1400/2334 verified=1400 xcheck_ok=0/0
+[      1s] 1500/2334 verified=1500 xcheck_ok=0/0
+[      1s] 1600/2334 verified=1600 xcheck_ok=0/0
+[      1s] 1700/2334 verified=1700 xcheck_ok=0/0
+[      1s] 1800/2334 verified=1800 xcheck_ok=0/0
+[      1s] 1900/2334 verified=1900 xcheck_ok=0/0
+[      1s] 2000/2334 verified=2000 xcheck_ok=0/0
+[      1s] 2100/2334 verified=2100 xcheck_ok=0/0
+[      1s] 2200/2334 verified=2200 xcheck_ok=0/0
+[      1s] 2300/2334 verified=2300 xcheck_ok=0/0
+[      1s] 2334/2334 verified=2334 xcheck_ok=0/0
+done 1.1 s
+ALLDONE
+[m=9 samples removed at 19:25: m=9 now has all vectors in results_m9.jsonl]
+skipping (triple not in finest file yet): 11 53 (8, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2)
+skipping (triple not in finest file yet): 11 53 (4, 4, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2)
+skipping (triple not in finest file yet): 11 53 (7, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2)
+skipping (triple not in finest file yet): 11 53 (4, 3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2)
+skipping (triple not in finest file yet): 11 53 (6, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2)
+skipping (triple not in finest file yet): 11 53 (2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3)
+skipping (triple not in finest file yet): 11 53 (5, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2)
+skipping (triple not in finest file yet): 11 53 (2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3)
+skipping (triple not in finest file yet): 11 53 (3, 3, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2)
+848 vectors
+[      0s] 100/848 verified=100 xcheck_ok=0/0
+[      0s] 200/848 verified=200 xcheck_ok=0/0
+[      0s] 300/848 verified=300 xcheck_ok=0/0
+[      0s] 400/848 verified=400 xcheck_ok=0/0
+[      0s] 500/848 verified=500 xcheck_ok=0/0
+[      1s] 600/848 verified=600 xcheck_ok=0/0
+[      1s] 700/848 verified=700 xcheck_ok=0/0
+[      1s] 800/848 verified=800 xcheck_ok=0/0
+[      1s] 848/848 verified=848 xcheck_ok=0/0
+done 0.8 s
+ALLDONE

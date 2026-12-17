@@ -1,0 +1,13 @@
+command: python compare_c1.py   (run in verification/parsons_c1/; Python 3.12)
+date: 2026-12-17 (UTC)
+--- output ---
+pairs checked: 888000
+  Thm1.2     89066
+  Thm8.2     635726
+  Wang(c1)   45140
+  Wang(c2)   3157
+  Wang(c3)   13179
+  ZH(1)      92006
+  ZZ95       9726
+mismatches: 0
+exit code: 0

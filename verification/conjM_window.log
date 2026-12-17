@@ -1,0 +1,57 @@
+command: python -X utf8 conjM_window.py 16 20 1
+folder: verification/
+python: 3.12.10
+started: 2026-12-17 03:52:34 UTC
+----- output -----
+PySAT version 1.9.dev27 ; solver CaDiCaL 1.5.3 (cadical153)
+parameters: MW=16 CHUNK=20 SEED=1
+pairs (m,Sigma) with m <= 16 meeting W: 43 [(9, 27), (10, 30), (11, 35), (11, 43), (11, 53), (12, 38), (12, 48), (12, 58), (13, 43), (13, 53), (13, 63), (13, 65), (13, 75), (13, 87), (14, 43), (14, 46), (14, 58), (14, 68), (14, 70), (14, 82), (14, 94), (15, 46), (15, 51), (15, 63), (15, 75), (15, 77), (15, 87), (15, 89), (15, 101), (15, 103), (15, 115), (15, 129), (16, 51), (16, 54), (16, 68), (16, 80), (16, 82), (16, 94), (16, 96), (16, 108), (16, 110), (16, 124), (16, 138)]
+{"m": 9, "Sigma": 27, "N": 33, "parts": [8, 7, 6, 6, 6], "Dstar": 23, "window_ell": [23], "result": "SAT-verified", "seconds": 0.7, "chunks": [[0, 23, "SAT", 0.7]]}
+{"m": 10, "Sigma": 30, "N": 37, "parts": [9, 7, 7, 7, 7], "Dstar": 18, "window_ell": [18], "result": "SAT-verified", "seconds": 0.3, "chunks": [[0, 18, "SAT", 0.3]]}
+{"m": 11, "Sigma": 35, "N": 43, "parts": [10, 9, 8, 8, 8], "Dstar": 29, "window_ell": [29], "result": "SAT-verified", "seconds": 3.1, "chunks": [[0, 29, "SAT", 3.1]]}
+{"m": 11, "Sigma": 43, "N": 51, "parts": [10, 9, 8, 8, 8, 8], "Dstar": 29, "window_ell": [29], "result": "SAT-verified", "seconds": 2.0, "chunks": [[0, 29, "SAT", 1.8]]}
+{"m": 11, "Sigma": 53, "N": 61, "parts": [10, 10, 9, 8, 8, 8, 8], "Dstar": 49, "window_ell": [47, 49], "result": "SAT-verified", "seconds": 9.3, "chunks": [[0, 20, "SAT", 2.6], [20, 49, "SAT", 6.4]]}
+{"m": 12, "Sigma": 38, "N": 47, "parts": [11, 9, 9, 9, 9], "Dstar": 22, "window_ell": [22], "result": "SAT-verified", "seconds": 1.3, "chunks": [[0, 22, "SAT", 1.2]]}
+{"m": 12, "Sigma": 48, "N": 57, "parts": [11, 10, 9, 9, 9, 9], "Dstar": 32, "window_ell": [32], "result": "SAT-verified", "seconds": 2.4, "chunks": [[0, 20, "SAT", 2.0], [20, 32, "SAT", 0.3]]}
+{"m": 12, "Sigma": 58, "N": 67, "parts": [11, 11, 9, 9, 9, 9, 9], "Dstar": 44, "window_ell": [42, 44], "result": "SAT-verified", "seconds": 3.6, "chunks": [[0, 20, "SAT", 2.2], [20, 44, "SAT", 1.1]]}
+{"m": 13, "Sigma": 43, "N": 53, "parts": [12, 11, 10, 10, 10], "Dstar": 35, "window_ell": [35], "result": "SAT-verified", "seconds": 1.9, "chunks": [[0, 20, "SAT", 1.5], [20, 35, "SAT", 0.3]]}
+{"m": 13, "Sigma": 53, "N": 63, "parts": [12, 11, 10, 10, 10, 10], "Dstar": 35, "window_ell": [35], "result": "SAT-verified", "seconds": 3.3, "chunks": [[0, 20, "SAT", 2.5], [20, 35, "SAT", 0.6]]}
+{"m": 13, "Sigma": 63, "N": 73, "parts": [12, 11, 10, 10, 10, 10, 10], "Dstar": 35, "window_ell": [35], "result": "SAT-verified", "seconds": 3.9, "chunks": [[0, 20, "SAT", 2.7], [20, 35, "SAT", 0.9]]}
+{"m": 13, "Sigma": 65, "N": 75, "parts": [12, 12, 11, 10, 10, 10, 10], "Dstar": 59, "window_ell": [57, 59], "result": "SAT-verified", "seconds": 6.7, "chunks": [[0, 20, "SAT", 3.6], [20, 40, "SAT", 1.2], [40, 59, "SAT", 1.5]]}
+{"m": 13, "Sigma": 75, "N": 85, "parts": [12, 12, 11, 10, 10, 10, 10, 10], "Dstar": 59, "window_ell": [57, 59], "result": "SAT-verified", "seconds": 11.7, "chunks": [[0, 20, "SAT", 7.1], [20, 40, "SAT", 2.9], [40, 59, "SAT", 1.0]]}
+{"m": 13, "Sigma": 87, "N": 97, "parts": [12, 12, 12, 11, 10, 10, 10, 10, 10], "Dstar": 83, "window_ell": [79, 81, 83], "result": "SAT-verified", "seconds": 24.0, "chunks": [[0, 20, "SAT", 7.2], [20, 40, "SAT", 8.0], [40, 60, "SAT", 2.4], [60, 83, "SAT", 5.2]]}
+{"m": 14, "Sigma": 43, "N": 53, "parts": [13, 10, 10, 10, 10], "Dstar": 39, "window_ell": [35, 37, 39], "result": "SAT-verified", "seconds": 2.1, "chunks": [[0, 20, "SAT", 1.5], [20, 39, "SAT", 0.5]]}
+{"m": 14, "Sigma": 46, "N": 57, "parts": [13, 11, 11, 11, 11], "Dstar": 26, "window_ell": [26], "result": "SAT-verified", "seconds": 2.3, "chunks": [[0, 26, "SAT", 2.1]]}
+{"m": 14, "Sigma": 58, "N": 69, "parts": [13, 12, 11, 11, 11, 11], "Dstar": 38, "window_ell": [38], "result": "SAT-verified", "seconds": 4.7, "chunks": [[0, 20, "SAT", 3.4], [20, 38, "SAT", 0.9]]}
+{"m": 14, "Sigma": 68, "N": 79, "parts": [13, 11, 11, 11, 11, 11, 11], "Dstar": 26, "window_ell": [26], "result": "SAT-verified", "seconds": 6.9, "chunks": [[0, 26, "SAT", 6.6]]}
+{"m": 14, "Sigma": 70, "N": 81, "parts": [13, 13, 11, 11, 11, 11, 11], "Dstar": 52, "window_ell": [50, 52], "result": "SAT-verified", "seconds": 10.6, "chunks": [[0, 20, "SAT", 6.4], [20, 40, "SAT", 3.2], [40, 52, "SAT", 0.5]]}
+{"m": 14, "Sigma": 82, "N": 93, "parts": [13, 13, 12, 11, 11, 11, 11, 11], "Dstar": 64, "window_ell": [62, 64], "result": "SAT-verified", "seconds": 12.3, "chunks": [[0, 20, "SAT", 5.3], [20, 40, "SAT", 4.2], [40, 64, "SAT", 1.9]]}
+{"m": 14, "Sigma": 94, "N": 105, "parts": [13, 13, 13, 11, 11, 11, 11, 11, 11], "Dstar": 78, "window_ell": [74, 76, 78], "result": "SAT-verified", "seconds": 24.6, "chunks": [[0, 20, "SAT", 10.9], [20, 40, "SAT", 6.2], [40, 60, "SAT", 4.0], [60, 78, "SAT", 2.1]]}
+{"m": 15, "Sigma": 46, "N": 57, "parts": [13, 11, 11, 11, 11], "Dstar": 26, "window_ell": [26], "result": "SAT-verified", "seconds": 1.9, "chunks": [[0, 26, "SAT", 1.8]]}
+{"m": 15, "Sigma": 51, "N": 63, "parts": [14, 13, 12, 12, 12], "Dstar": 41, "window_ell": [41], "result": "SAT-verified", "seconds": 3.2, "chunks": [[0, 20, "SAT", 2.3], [20, 41, "SAT", 0.7]]}
+{"m": 15, "Sigma": 63, "N": 75, "parts": [14, 13, 12, 12, 12, 12], "Dstar": 41, "window_ell": [41], "result": "SAT-verified", "seconds": 5.2, "chunks": [[0, 20, "SAT", 3.4], [20, 41, "SAT", 1.5]]}
+{"m": 15, "Sigma": 75, "N": 87, "parts": [14, 13, 12, 12, 12, 12, 12], "Dstar": 41, "window_ell": [41], "result": "SAT-verified", "seconds": 12.4, "chunks": [[0, 20, "SAT", 8.8], [20, 41, "SAT", 3.0]]}
+{"m": 15, "Sigma": 77, "N": 89, "parts": [14, 14, 13, 12, 12, 12, 12], "Dstar": 69, "window_ell": [67, 69], "result": "SAT-verified", "seconds": 14.3, "chunks": [[0, 20, "SAT", 5.3], [20, 40, "SAT", 4.1], [40, 69, "SAT", 4.1]]}
+{"m": 15, "Sigma": 87, "N": 99, "parts": [14, 13, 12, 12, 12, 12, 12, 12], "Dstar": 41, "window_ell": [41], "result": "SAT-verified", "seconds": 13.9, "chunks": [[0, 20, "SAT", 7.3], [20, 41, "SAT", 5.7]]}
+{"m": 15, "Sigma": 89, "N": 101, "parts": [14, 14, 13, 12, 12, 12, 12, 12], "Dstar": 69, "window_ell": [67, 69], "result": "SAT-verified", "seconds": 25.3, "chunks": [[0, 20, "SAT", 11.7], [20, 40, "SAT", 5.6], [40, 69, "SAT", 6.6]]}
+{"m": 15, "Sigma": 101, "N": 113, "parts": [14, 14, 13, 12, 12, 12, 12, 12, 12], "Dstar": 69, "window_ell": [67, 69], "result": "SAT-verified", "seconds": 42.2, "chunks": [[0, 20, "SAT", 18.6], [20, 40, "SAT", 9.0], [40, 69, "SAT", 12.7]]}
+{"m": 15, "Sigma": 103, "N": 115, "parts": [14, 14, 14, 13, 12, 12, 12, 12, 12], "Dstar": 97, "window_ell": [93, 95, 97], "result": "SAT-verified", "seconds": 37.5, "chunks": [[0, 20, "SAT", 15.6], [20, 40, "SAT", 10.5], [40, 60, "SAT", 5.3], [60, 80, "SAT", 3.3], [80, 97, "SAT", 0.7]]}
+{"m": 15, "Sigma": 115, "N": 127, "parts": [14, 14, 14, 13, 12, 12, 12, 12, 12, 12], "Dstar": 97, "window_ell": [93, 95, 97], "result": "SAT-verified", "seconds": 54.7, "chunks": [[0, 20, "SAT", 19.6], [20, 40, "SAT", 19.0], [40, 60, "SAT", 6.6], [60, 80, "SAT", 5.0], [80, 97, "SAT", 1.3]]}
+{"m": 15, "Sigma": 129, "N": 141, "parts": [14, 14, 14, 14, 13, 12, 12, 12, 12, 12, 12], "Dstar": 125, "window_ell": [119, 121, 123, 125], "result": "SAT-verified", "seconds": 257.7, "chunks": [[0, 20, "SAT", 30.0], [20, 40, "SAT", 13.7], [40, 60, "SAT", 11.7], [60, 80, "SAT", 9.4], [80, 100, "SAT", 4.5], [100, 125, "SAT", 184.0]]}
+{"m": 16, "Sigma": 51, "N": 63, "parts": [15, 12, 12, 12, 12], "Dstar": 45, "window_ell": [41, 43, 45], "result": "SAT-verified", "seconds": 3.8, "chunks": [[0, 20, "SAT", 2.2], [20, 45, "SAT", 1.4]]}
+{"m": 16, "Sigma": 54, "N": 67, "parts": [15, 13, 13, 13, 13], "Dstar": 30, "window_ell": [30], "result": "SAT-verified", "seconds": 3.0, "chunks": [[0, 20, "SAT", 2.4], [20, 30, "SAT", 0.4]]}
+{"m": 16, "Sigma": 68, "N": 81, "parts": [15, 14, 13, 13, 13, 13], "Dstar": 44, "window_ell": [44], "result": "SAT-verified", "seconds": 7.1, "chunks": [[0, 20, "SAT", 4.0], [20, 44, "SAT", 2.6]]}
+{"m": 16, "Sigma": 80, "N": 93, "parts": [15, 13, 13, 13, 13, 13, 13], "Dstar": 30, "window_ell": [30], "result": "SAT-verified", "seconds": 11.9, "chunks": [[0, 20, "SAT", 9.5], [20, 30, "SAT", 1.9]]}
+{"m": 16, "Sigma": 82, "N": 95, "parts": [15, 15, 13, 13, 13, 13, 13], "Dstar": 60, "window_ell": [58, 60], "result": "SAT-verified", "seconds": 17.3, "chunks": [[0, 20, "SAT", 10.3], [20, 40, "SAT", 3.6], [40, 60, "SAT", 2.5]]}
+{"m": 16, "Sigma": 94, "N": 107, "parts": [15, 14, 13, 13, 13, 13, 13, 13], "Dstar": 44, "window_ell": [44], "result": "SAT-verified", "seconds": 16.9, "chunks": [[0, 20, "SAT", 7.3], [20, 44, "SAT", 8.5]]}
+{"m": 16, "Sigma": 96, "N": 109, "parts": [15, 15, 14, 13, 13, 13, 13, 13], "Dstar": 74, "window_ell": [72, 74], "result": "SAT-verified", "seconds": 24.3, "chunks": [[0, 20, "SAT", 10.2], [20, 40, "SAT", 7.0], [40, 60, "SAT", 4.2], [60, 74, "SAT", 1.4]]}
+{"m": 16, "Sigma": 108, "N": 121, "parts": [15, 15, 13, 13, 13, 13, 13, 13, 13], "Dstar": 60, "window_ell": [58, 60], "result": "SAT-verified", "seconds": 43.1, "chunks": [[0, 20, "SAT", 20.1], [20, 40, "SAT", 12.7], [40, 60, "SAT", 8.1]]}
+{"m": 16, "Sigma": 110, "N": 123, "parts": [15, 15, 15, 13, 13, 13, 13, 13, 13], "Dstar": 90, "window_ell": [86, 88, 90], "result": "SAT-verified", "seconds": 46.3, "chunks": [[0, 20, "SAT", 12.6], [20, 40, "SAT", 18.6], [40, 60, "SAT", 7.3], [60, 80, "SAT", 4.5], [80, 90, "SAT", 0.6]]}
+{"m": 16, "Sigma": 124, "N": 137, "parts": [15, 15, 15, 14, 13, 13, 13, 13, 13, 13], "Dstar": 104, "window_ell": [100, 102, 104], "result": "SAT-verified", "seconds": 67.0, "chunks": [[0, 20, "SAT", 19.2], [20, 40, "SAT", 14.8], [40, 60, "SAT", 14.3], [60, 80, "SAT", 7.1], [80, 104, "SAT", 7.6]]}
+{"m": 16, "Sigma": 138, "N": 151, "parts": [15, 15, 15, 15, 13, 13, 13, 13, 13, 13, 13], "Dstar": 120, "window_ell": [114, 116, 118, 120], "result": "SAT-verified", "seconds": 109.6, "chunks": [[0, 20, "SAT", 26.8], [20, 40, "SAT", 21.7], [40, 60, "SAT", 22.9], [60, 80, "SAT", 17.6], [80, 100, "SAT", 10.4], [100, 120, "SAT", 4.7]]}
+window triples with m <= 16: 77; covered by a verified instance: 77
+failures: 0
+total time 956.1s
+----- end -----
+exit code: 0
+wall time: 956 s

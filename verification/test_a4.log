@@ -1,0 +1,9 @@
+command: python -X utf8 test_a4.py
+folder: verification/
+python: 3.12.10
+started: 2026-12-16 10:27:41 UTC
+----- output -----
+analysis4: 143 ok (43 via Case 1, 100 via Case 2), 0 failed, 143 total, 1.7s
+----- end -----
+exit code: 0
+wall time: 2 s

@@ -1,0 +1,142 @@
+command: python -X utf8 gap_formula_check.py 60 30 2026 14 31
+folder: verification/
+python: 3.12.10
+started: 2026-12-17 04:08:39 UTC
+----- output -----
+parameters: MA=60 MB=30 SEED=2026 MF=14 NG=31
+== Part A: arithmetic of the gap lemma and of the proofs ==
+pairs (m,Sigma) in the gap with m <= 60: 29260 (case A 3799, case B 25461); count (m-4)(m-5)/2 per m: ok unless FAIL above
+brute-force partition checks (Lemma lem:gaparith, upper bounds) for m <= 30: 2925 pairs
+Part A time 0.6s
+== Part B: clique criterion (brute-force partitions) ==
+gap triples with m <= 30: 261638; criterion vs closed form mismatches: 0
+main-range triples (5 <= m <= 16, m <= Sigma < (m-1)^2+3(m-1)): 51049; criterion vs Corollary cor:all mismatches: 0
+Part B time 0.3s
+== Part C: counts quoted in the paper ==
+m <= 11: gap pairs 56, gap triples 700, window triples 6
+m <= 13: gap pairs 120, gap triples 2064, window triples 20
+m <= 20: gap pairs 680, gap triples 27164, window triples 297
+m <= 30: gap pairs 2925, gap triples 261638, window triples 2580
+m <= 40: gap pairs 7770, gap triples 1235037, window triples 10608
+window triples with m <= 13: 20 [(9, 27, 23), (10, 30, 18), (11, 35, 29), (11, 43, 29), (11, 53, 47), (11, 53, 49), (12, 38, 22), (12, 48, 32), (12, 58, 42), (12, 58, 44), (13, 43, 35), (13, 53, 35), (13, 63, 35), (13, 65, 57), (13, 65, 59), (13, 75, 57), (13, 75, 59), (13, 87, 79), (13, 87, 81), (13, 87, 83)]
+all with u = 2: True
+window empty for m <= 8: True
+window triples per m (m <= 30): {9: 1, 10: 1, 11: 4, 12: 4, 13: 10, 14: 13, 15: 21, 16: 23, 17: 39, 18: 45, 19: 66, 20: 70, 21: 99, 22: 108, 23: 147, 24: 157, 25: 208, 26: 226, 27: 278, 28: 292, 29: 374, 30: 394}
+pairs (m,Sigma) meeting the window per m (m <= 30): {9: 1, 10: 1, 11: 3, 12: 3, 13: 6, 14: 7, 15: 11, 16: 11, 17: 17, 18: 18, 19: 25, 20: 26, 21: 34, 22: 35, 23: 45, 24: 47, 25: 58, 26: 60, 27: 72, 28: 73, 29: 89, 30: 91}
+sub-cases (m <= 30): {'A': 45991, 'B-odd-matching': 62437, 'B-odd-drop': 38998, 'B-even': 111632, 'W': 2580}
+R-(Sigma+m-2), m <= 30, all triples: {-8: 58, -7: 223, -6: 417, -5: 971, -4: 2107, -3: 5012, -2: 13946, -1: 58652, 0: 180252}
+R-(Sigma+m-2), m <= 30, outside W: {-8: 58, -7: 223, -6: 417, -5: 971, -4: 2103, -3: 4991, -2: 13842, -1: 58203, 0: 178250}
+Sigma+m-2-R outside W (m <= 30), 0,1,2,3,4,>=5: [178250, 58203, 13842, 4991, 2103, 1669] ; total 259058
+max of R-(Sigma+m-2) over all gap triples m <= 60 (must be 0): 0
+characterisation [R = Sigma+m-2 iff k = 2 or (2s+k >= m-3 and (m+Sigma odd or ell <= D*))] failures (m <= 30): 0
+R = Sigma+s+k (m <= 30): 442 ; in W: 0 ; first: [(7, 9, 7), (7, 9, 9), (9, 13, 9), (9, 13, 11)]
+R >= Sigma+s+k for all gap triples with m <= 60: True
+first triple with R <= Sigma+m-4: (10, 13, 9) R = 19 in W: False
+family m = 3k, Sigma = 4k-1 (2 <= k < 40): in the gap, case A, R = Sigma+2k = 6k-1 for all ell: True
+min over the gap of R - Sigma (closed form) equals floor(2m/3) for 6 <= m <= 60: True
+  min R - Sigma for m = 6..20: {6: 4, 7: 4, 8: 5, 9: 6, 10: 6, 11: 7, 12: 8, 13: 8, 14: 9, 15: 10, 16: 10, 17: 11, 18: 12, 19: 12, 20: 13}
+R >= Sigma + max(j1+1, j2) >= Sigma + floor(2m/3) on every gap triple with m <= 60: True
+R = Sigma + floor(2m/3), outside W, for (3t,4t-1, all ell), (3t+1,4t+1, ell >= 2t+3), (3t+2,4t+2, ell >= 2), 2 <= t < 40: True
+min over 2 <= k <= m-4 of max(m-k, floor((m-1+k)/2)) = floor(2m/3) for 6 <= m < 200: True
+k = 2 gives R = Sigma+m-2 (closed form, m <= 60): True
+window triples with m <= 13 settled by the greedy remark: 0
+window triples with m <= 30 settled by the greedy remark: 156
+window triples with m <= 40 settled by the greedy remark: 790
+k = 2 implies case A (m <= 80): True
+example m=6 Sigma=7: {'s': 1, 'k': 2, 'j1': 3, 'j2': 3, 'E': 1, 'u': 2, 'f': 0, 'r': 1, 'Dst': 4, 'Tp': 4}; R by ell: {1: 11, 3: 11, 5: 11, 7: 11} ; W: []
+example m=7 Sigma=9: {'s': 1, 'k': 3, 'j1': 3, 'j2': 4, 'E': 1, 'u': 2, 'f': 0, 'r': 1, 'Dst': 5, 'Tp': 5}; R by ell: {1: 14, 3: 14, 5: 14, 7: 13, 9: 13} ; W: []
+example m=8 Sigma=10: {'s': 1, 'k': 3, 'j1': 4, 'j2': 5, 'E': 0, 'u': 2, 'f': 0, 'r': 0, 'Dst': 0, 'Tp': 0}; R by ell: {0: 16, 2: 15, 4: 15, 6: 15, 8: 15, 10: 15} ; W: []
+example m=9 Sigma=27: {'s': 3, 'k': 3, 'j1': 5, 'j2': 6, 'E': 3, 'u': 2, 'f': 1, 'r': 1, 'Dst': 23, 'Tp': 21}; R by ell: {1: 34, 3: 34, 5: 34, 7: 34, 9: 34, 11: 34, 13: 34, 15: 34, 17: 34, 19: 34, 21: 34, 23: 34, 25: 33, 27: 33} ; W: [23]
+example m=10 Sigma=13: {'s': 1, 'k': 4, 'j1': 5, 'j2': 6, 'E': 1, 'u': 3, 'f': 0, 'r': 1, 'Dst': 7, 'Tp': 7}; R by ell: {1: 20, 3: 20, 5: 20, 7: 20, 9: 19, 11: 19, 13: 19} ; W: []
+example m=10 Sigma=30: {'s': 3, 'k': 3, 'j1': 6, 'j2': 7, 'E': 2, 'u': 2, 'f': 1, 'r': 0, 'Dst': 18, 'Tp': 16}; R by ell: {0: 38, 2: 38, 4: 38, 6: 38, 8: 38, 10: 38, 12: 38, 14: 38, 16: 38, 18: 38, 20: 37, 22: 37, 24: 37, 26: 37, 28: 37, 30: 37} ; W: [18]
+example m=11 Sigma=53: {'s': 5, 'k': 3, 'j1': 7, 'j2': 8, 'E': 5, 'u': 2, 'f': 2, 'r': 1, 'Dst': 49, 'Tp': 45}; R by ell: {1: 62, 3: 62, 5: 62, 7: 62, 9: 62, 11: 62, 13: 62, 15: 62, 17: 62, 19: 62, 21: 62, 23: 62, 25: 62, 27: 62, 29: 62, 31: 62, 33: 62, 35: 62, 37: 62, 39: 62, 41: 62, 43: 62, 45: 62, 47: 62, 49: 62, 51: 61, 53: 61} ; W: [47, 49]
+== Part D: gap/finest.jsonl ==
+records 702; R vs closed form mismatches 0; witnesses failing the check 0
+complete pairs:  55 ; all gap pairs with m <= 10 complete: True ; m = 11 pairs complete: 20 of 21
+incomplete pairs and their ell: {(11, 53): [1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 29, 31, 33, 35, 37, 39, 41, 43, 45, 49, 51, 53], (12, 38): [22], (12, 48): [32], (13, 43): [35]}
+missing triples with m <= 11: [(11, 53, 47)]
+complete triples (m <= 10): 365 ; pairs: 35
+window triples with a verified witness: [(9, 27, 23), (10, 30, 18), (11, 35, 29), (11, 43, 29), (11, 53, 49), (12, 38, 22), (12, 48, 32), (13, 43, 35)]
+Part D time 0.3s
+== Part E: gap/results.jsonl ==
+records 29833; distinct vectors 29774; repeated records 59 (by pair: {(10, 29): 3, (10, 30): 4, (10, 31): 1, (10, 38): 3, (10, 39): 3, (10, 47): 3, (11, 22): 4, (11, 23): 2, (11, 24): 3, (11, 25): 3, (11, 26): 3, (11, 32): 3, (11, 33): 5, (11, 34): 2, (11, 35): 5, (11, 42): 2, (11, 43): 2, (11, 44): 2, (11, 52): 3, (11, 53): 1, (11, 62): 2}); R vs closed form mismatches 0; witnesses failing the check 0
+pairs with every vector n (n_i >= 2): 35 [(6, 7), (7, 8), (7, 9), (7, 14), (8, 9), (8, 10), (8, 11), (8, 16), (8, 17), (8, 23), (9, 10), (9, 11), (9, 12), (9, 13), (9, 18), (9, 19), (9, 20), (9, 26), (9, 27), (9, 34), (10, 11), (10, 12), (10, 13), (10, 14), (10, 15), (10, 20), (10, 21), (10, 22), (10, 23), (11, 12), (11, 13), (11, 14), (11, 15), (11, 16), (11, 17)]
+vectors in these pairs: 26885
+pairs with a sample: {(10, 29): '104/4565', (10, 30): '108/5604', (10, 31): '111/6842', (10, 38): '142/26015', (10, 39): '147/31185', (10, 47): '183/124754', (11, 22): '73/1002', (11, 23): '83/1255', (11, 24): '85/1575', (11, 25): '85/1958', (11, 26): '94/2436', (11, 32): '119/8349', (11, 33): '123/10143', (11, 34): '130/12310', (11, 35): '129/14883', (11, 42): '172/53174', (11, 43): '167/63261', (11, 44): '175/75175', (11, 52): '208/281589', (11, 53): '198/329931', (11, 62): '253/1300156'}
+independent cross-checks (result, verified): {('SAT', True): 3447} total 3447
+vectors in all gap pairs with m <= 10: 224833
+Part E time 10.3s
+== Part F: constructions for Sigma+j2 odd, ell <= E(j2+1) (Impl. II of thm:matching) ==
+colourings of K_(Sigma+j2) built and verified: 181; cases of thm:matching used: {'even-3-beta': 51, 'a=0': 9, 'even-3-alpha': 45, 'odd-1': 35, 'even-2': 12, 'odd-2': 29}
+Part F time 1.5s
+== Part G: Conjecture M, own SAT encoding ==
+PySAT version 1.9.dev27 ; solver CaDiCaL 1.5.3 (cadical153)
+window triple (9, 27, 23): partition [8, 7, 6, 6, 6], D* = 23, Sigma = 27: SAT-verified (0.8s)
+window triple (10, 30, 18): partition [9, 7, 7, 7, 7], D* = 18, Sigma = 30: SAT-verified (0.3s)
+all complete multipartite graphs of odd order N <= 31 with some part of size >= L+2 and D <= N-L: {('SAT-verified', 'D=Sigma'): 89, ('SAT-verified', 'D<Sigma'): 307}; total 396; slowest 23.4s
+Part G time 143.3s
+== Part H: Table tab:gap in the paper ==
+pairs (m,Sigma) with a verified K* (Part G and conjM_window.log): [(9, 27), (10, 30), (11, 35), (11, 43), (11, 53), (12, 38), (12, 48), (12, 58), (13, 43), (13, 53), (13, 63), (13, 65), (13, 75), (13, 87), (14, 43), (14, 46), (14, 58), (14, 68), (14, 70), (14, 82), (14, 94), (15, 46), (15, 51), (15, 63), (15, 75), (15, 77), (15, 87), (15, 89), (15, 101), (15, 103), (15, 115), (15, 129), (16, 51), (16, 54), (16, 68), (16, 80), (16, 82), (16, 94), (16, 96), (16, 108), (16, 110), (16, 124), (16, 138)]
+56 rows generated (all gap pairs with m <= 11)
+  6 & 7 & 1 & 2 & A & 3 & 3 & -- & $11$ & --\\
+  7 & 8 & 1 & 2 & A & 4 & 4 & -- & $13$ & --\\
+  7 & 9 & 1 & 3 & B & 3 & 4 & $5$ & $14$ if $\ell\le 5$; $13$ if $\ell\ge 7$ & --\\
+  7 & 14 & 2 & 2 & A & 4 & 4 & -- & $19$ & --\\
+  8 & 9 & 1 & 2 & A & 5 & 4 & -- & $15$ & --\\
+  8 & 10 & 1 & 3 & B & 4 & 5 & $0$ & $16$ if $\ell=0$; $15$ if $\ell\ge 2$ & --\\
+  8 & 11 & 1 & 4 & B & 3 & 5 & -- & $17$ & --\\
+  8 & 16 & 2 & 2 & A & 5 & 5 & -- & $22$ & --\\
+  8 & 17 & 2 & 3 & B & 4 & 5 & -- & $23$ & --\\
+  8 & 23 & 3 & 2 & A & 5 & 5 & -- & $29$ & --\\
+  9 & 10 & 1 & 2 & A & 6 & 5 & -- & $17$ & --\\
+  9 & 11 & 1 & 3 & A & 5 & 5 & -- & $17$ & --\\
+  9 & 12 & 1 & 4 & B & 4 & 6 & -- & $19$ & --\\
+  9 & 13 & 1 & 5 & B & 3 & 6 & $7$ & $20$ if $\ell\le 7$; $19$ if $\ell\ge 9$ & --\\
+  9 & 18 & 2 & 2 & A & 6 & 6 & -- & $25$ & --\\
+  9 & 19 & 2 & 3 & B & 5 & 6 & $7$ & $26$ if $\ell\le 7$; $25$ if $\ell\ge 9$ & --\\
+  9 & 20 & 2 & 4 & B & 4 & 6 & -- & $27$ & --\\
+  9 & 26 & 3 & 2 & A & 6 & 6 & -- & $33$ & --\\
+  9 & 27 & 3 & 3 & B & 5 & 6 & $23$ & $34$ if $\ell\le 23$; $33$ if $\ell\ge 25$ & 23$^{\dagger}$\\
+  9 & 34 & 4 & 2 & A & 6 & 6 & -- & $41$ & --\\
+  10 & 11 & 1 & 2 & A & 7 & 5 & -- & $19$ & --\\
+  10 & 12 & 1 & 3 & A & 6 & 6 & -- & $19$ & --\\
+  10 & 13 & 1 & 4 & B & 5 & 6 & $7$ & $20$ if $\ell\le 7$; $19$ if $\ell\ge 9$ & --\\
+  10 & 14 & 1 & 5 & B & 4 & 7 & $0$ & $22$ if $\ell=0$; $21$ if $\ell\ge 2$ & --\\
+  10 & 15 & 1 & 6 & B & 3 & 7 & -- & $23$ & --\\
+  10 & 20 & 2 & 2 & A & 7 & 6 & -- & $28$ & --\\
+  10 & 21 & 2 & 3 & B & 6 & 7 & -- & $29$ & --\\
+  10 & 22 & 2 & 4 & B & 5 & 7 & $8$ & $30$ if $\ell\le 8$; $29$ if $\ell\ge 10$ & --\\
+  10 & 23 & 2 & 5 & B & 4 & 7 & -- & $31$ & --\\
+  10 & 29 & 3 & 2 & A & 7 & 7 & -- & $37$ & --\\
+  10 & 30 & 3 & 3 & B & 6 & 7 & $18$ & $38$ if $\ell\le 18$; $37$ if $\ell\ge 20$ & 18$^{\dagger}$\\
+  10 & 31 & 3 & 4 & B & 5 & 7 & -- & $39$ & --\\
+  10 & 38 & 4 & 2 & A & 7 & 7 & -- & $46$ & --\\
+  10 & 39 & 4 & 3 & B & 6 & 7 & -- & $47$ & --\\
+  10 & 47 & 5 & 2 & A & 7 & 7 & -- & $55$ & --\\
+  11 & 12 & 1 & 2 & A & 8 & 6 & -- & $21$ & --\\
+  11 & 13 & 1 & 3 & A & 7 & 6 & -- & $21$ & --\\
+  11 & 14 & 1 & 4 & B & 6 & 7 & $0$ & $22$ if $\ell=0$; $21$ if $\ell\ge 2$ & --\\
+  11 & 15 & 1 & 5 & B & 5 & 7 & -- & $23$ & --\\
+  11 & 16 & 1 & 6 & B & 4 & 8 & -- & $25$ & --\\
+  11 & 17 & 1 & 7 & B & 3 & 8 & $9$ & $26$ if $\ell\le 9$; $25$ if $\ell\ge 11$ & --\\
+  11 & 22 & 2 & 2 & A & 8 & 7 & -- & $31$ & --\\
+  11 & 23 & 2 & 3 & A & 7 & 7 & -- & $31$ & --\\
+  11 & 24 & 2 & 4 & B & 6 & 8 & -- & $33$ & --\\
+  11 & 25 & 2 & 5 & B & 5 & 8 & $9$ & $34$ if $\ell\le 9$; $33$ if $\ell\ge 11$ & --\\
+  11 & 26 & 2 & 6 & B & 4 & 8 & -- & $35$ & --\\
+  11 & 32 & 3 & 2 & A & 8 & 8 & -- & $41$ & --\\
+  11 & 33 & 3 & 3 & B & 7 & 8 & $9$ & $42$ if $\ell\le 9$; $41$ if $\ell\ge 11$ & --\\
+  11 & 34 & 3 & 4 & B & 6 & 8 & -- & $43$ & --\\
+  11 & 35 & 3 & 5 & B & 5 & 8 & $29$ & $44$ if $\ell\le 29$; $43$ if $\ell\ge 31$ & 29$^{\dagger}$\\
+  11 & 42 & 4 & 2 & A & 8 & 8 & -- & $51$ & --\\
+  11 & 43 & 4 & 3 & B & 7 & 8 & $29$ & $52$ if $\ell\le 29$; $51$ if $\ell\ge 31$ & 29$^{\dagger}$\\
+  11 & 44 & 4 & 4 & B & 6 & 8 & -- & $53$ & --\\
+  11 & 52 & 5 & 2 & A & 8 & 8 & -- & $61$ & --\\
+  11 & 53 & 5 & 3 & B & 7 & 8 & $49$ & $62$ if $\ell\le 49$; $61$ if $\ell\ge 51$ & 47$^{\dagger}$, 49$^{\dagger}$\\
+  11 & 62 & 6 & 2 & A & 8 & 8 & -- & $71$ & --\\
+the table in the paper agrees with the generated rows
+TOTAL FAILURES: 0
+total time 199.1s
+----- end -----
+exit code: 0
+wall time: 199 s

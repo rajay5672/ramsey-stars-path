@@ -1,0 +1,92 @@
+Lean check of lean/ramsey_K14_K14_P5.lean
+==========================================
+command:   lake env lean verification/ramsey_K14_K14_P5_axioms.lean
+input:     verification/ramsey_K14_K14_P5_axioms.lean = lean/ramsey_K14_K14_P5.lean with one line
+           `#print axioms ramsey_K14_K14_P5` appended
+sha256 lean/ramsey_K14_K14_P5.lean:              60333e6e04da6b15d157a06048c41883314095b3904d37d6d9a218e749568779
+sha256 verification/ramsey_K14_K14_P5_axioms.lean: 7190f7fa3da02797ac2a462f6c9b23f1acceeeb5b34f7b35b35b4b6c153d1adc
+toolchain: leanprover/lean4:v4.33.1 (Lean 4.33.1, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6)
+Mathlib:   rev 0df444a360eaa60ab8c11dca51a86af692955474 (lean/lake-manifest.json)
+date:      2026-12-17 (UTC)
+note:      run with `lake env lean <file>` in a project with the pinned toolchain and Mathlib;
+           file paths in the output below are shown relative to the repository root.
+--- lean output ---
+verification/ramsey_K14_K14_P5_axioms.lean:59:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+verification/ramsey_K14_K14_P5_axioms.lean:83:10: warning: This simp argument is unused:
+  Finset.card_insert_eq_ite
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hp0a, n02, n03, ha2, na3, h23']
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+verification/ramsey_K14_K14_P5_axioms.lean:122:29: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+verification/ramsey_K14_K14_P5_axioms.lean:125:29: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+verification/ramsey_K14_K14_P5_axioms.lean:135:29: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+verification/ramsey_K14_K14_P5_axioms.lean:138:10: warning: This simp argument is unused:
+  Finset.card_insert_eq_ite
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hab, hab', hbb]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+verification/ramsey_K14_K14_P5_axioms.lean:185:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+verification/ramsey_K14_K14_P5_axioms.lean:197:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+verification/ramsey_K14_K14_P5_axioms.lean:300:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+verification/ramsey_K14_K14_P5_axioms.lean:301:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+verification/ramsey_K14_K14_P5_axioms.lean:300:8: warning: Unused tactic linter: `(constructor <;> rintro ⟨h1, h2⟩ <;> exact ⟨fun e => h1 e.symm, h2⟩)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+verification/ramsey_K14_K14_P5_axioms.lean:301:8: warning: Unused tactic linter: `(constructor <;> intro h1 <;> exact fun e => h1 e.symm)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+verification/ramsey_K14_K14_P5_axioms.lean:318:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+'ramsey_K14_K14_P5' depends on axioms: [propext, Classical.choice, Quot.sound]
+--- summary ---
+exit code: 0; errors: 0; no `sorry`; style-linter warnings only.
+axioms: [propext, Classical.choice, Quot.sound]

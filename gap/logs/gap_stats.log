@@ -1,0 +1,24 @@
+finest records: 702  good triples: 702
+records not (witness_ok and ub_ok and R==criterion): []
+m=6: gap pairs 1, complete pairs 1, triples done 4 of 4, vectors in complete pairs 15
+m=7: gap pairs 3, complete pairs 3, triples done 18 of 18, vectors in complete pairs 187
+m=8: gap pairs 6, complete pairs 6, triples done 47 of 47, vectors in complete pairs 1911
+m=9: gap pairs 10, complete pairs 10, triples done 103 of 103, vectors in complete pairs 19534
+m=10: gap pairs 15, complete pairs 15, triples done 193 of 193, vectors in complete pairs 203186
+m=11: gap pairs 21, complete pairs 20, triples done 334 of 335, vectors in complete pairs 1828283
+m=12: gap pairs 28, complete pairs 0, triples done 2 of 538, vectors in complete pairs 0
+m=13: gap pairs 36, complete pairs 0, triples done 1 of 826, vectors in complete pairs 0
+fully covered m: pairs 35 triples 365 vectors 224833
+computed triples with R = Sigma+s+k (ZH lower bound attained): 16
+proof method counts over triples: {'A': 316, 'B1 odd N, ell<=E(j2+1) (Thm 4.3 / Prop 4.4)': 109, 'B2': 84, 'B1 even N (Hoffman-Rodger)': 185, 'B1 odd N, WINDOW (computer)': 8}
+window triples verified: [(9, 27, 23), (10, 30, 18), (11, 35, 29), (11, 43, 29), (11, 53, 49), (12, 38, 22), (12, 48, 32), (13, 43, 35)]
+R - (Sigma+m-2) distribution over triples: {-2: 10, -1: 119, 0: 573}
+max over triples of R-(Sigma+m-2): 0
+witness methods: {'sat-matchings (v1 encoding)': 364, 'vizing-misra-gries (Delta(K)+1 <= Sigma)': 165, 'sat-matchings + euler/konig split': 173}
+slowest witness SAT calls: [(305.303, (11, 44, 40)), (320.539, (11, 53, 43)), (435.732, (11, 44, 42)), (732.995, (11, 53, 49)), (1013.637, (11, 44, 44))]
+total witness SAT time (s): 5714.0
+per-vector records by m: {} verified: {}
+independent per-vector SAT cross-checks by m: {} ok: {}
+total per-vector records: 0 verified: 0 xcheck: 0 xcheck ok: 0
+Conjecture M conjW_sweep.jsonl: 530 configs {('SAT', True): 530} ; confirmed with a part of excess>=2 and D<Sigma: 7 ; max N: 33 ; total time (s): 1252
+Conjecture M conjW_targeted.jsonl: 93 configs {('SAT', True): 93} ; confirmed with a part of excess>=2 and D<Sigma: 93 ; max N: 47 ; total time (s): 2302

@@ -1,0 +1,4 @@
+707 configurations
+[     4s] 200/707 {('SAT', True): 200}
+[    97s] 400/707 {('SAT', True): 400}
+[stopped by hand after 529/707 configurations (remaining ones: largest N, mostly ell=Sigma Hoffman-Rodger-type instances); all 529 confirmed]

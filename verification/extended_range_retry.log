@@ -1,0 +1,12 @@
+command: python -X utf8 extended_range_retry.py 40000000
+folder: verification/
+python: 3.12.10
+started: 2026-12-17 02:46:31 UTC
+----- output -----
+m=13 Sigma=34 ell=14 c=17: K_44 colouring built, check: ok 88.8s
+m=13 Sigma=34 ell=16 c=20: K_44 colouring built, check: ok 91.2s
+m=13 Sigma=34 ell=34 c=34: K_44 colouring built, check: ok 79.8s
+summary: {'ok': 3}
+----- end -----
+exit code: 0
+wall time: 260 s

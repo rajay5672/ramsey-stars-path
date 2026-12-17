@@ -1,0 +1,2 @@
+{"ns": [8], "m": 6, "N": 11, "result": "UNSAT", "time": 17.6, "check": ""}
+{"ns": [3, 3, 3, 2], "m": 6, "N": 11, "result": "UNSAT", "time": 21.2, "check": ""}

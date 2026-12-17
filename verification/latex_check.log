@@ -1,0 +1,33 @@
+command: python -X utf8 ../verification/latex_check.py main.tex <tectonic.exe>   (run in paper/)
+date: 2026-12-17 (UTC)
+--- output ---
+non-ASCII characters: none
+braces balanced: True
+environments used: {'abstract': 1, 'cases': 3, 'conjectureM': 1, 'conjectureW': 1, 'corollary': 5, 'definition': 2, 'document': 1, 'enumerate': 11, 'equation': 8, 'example': 1, 'gather*': 2, 'itemize': 2, 'lemma': 13, 'proof': 27, 'proposition': 8, 'remark': 8, 'table': 3, 'tabular': 3, 'thebibliography': 1, 'theorem': 8}
+environments not in the known list: none
+labels: 72, refs: 379 (71 distinct), all resolve: True
+labels never referenced: ['def:good']
+bibitems: 17, citations: 49 (17 distinct), all resolve: True
+bibitems never cited: []
+custom macros defined: ['Rn', 'TODO', 'Z', 'bn', 'conjectureM', 'conjectureW', 'corollary', 'defi', 'definition', 'example', 'lemma', 'proposition', 'remark', 'theorem']
+control words used: 122 ; not defined and not in the package whitelist: none
+title found: True ; abstract found: True ; forbidden words (disproof/refute/counterexample) in title or abstract: none
+mentions of temporary folders: none
+TODO markers: 0
+
+----- compilation -----
+engine: Tectonic 0.17.0
+command: tectonic -X compile main.tex --keep-logs --outdir <fresh temporary folder>
+exit code: 0
+pages: 28
+LaTeX errors: none
+undefined references: none
+undefined citations: none
+multiply defined labels: none
+overfull boxes: none
+underfull boxes: 4
+font warnings: none
+"Rerun" request after the last pass: False
+PDF copied next to the .tex file as main.pdf (319213 bytes)
+PROBLEMS: 0
+exit code: 0

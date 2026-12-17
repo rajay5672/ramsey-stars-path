@@ -1,0 +1,9 @@
+command: python -X utf8 neg_test.py
+folder: verification/
+python: 3.12.10
+started: 2026-12-16 10:10:11 UTC
+----- output -----
+corrupted outputs rejected: 189 /200
+----- end -----
+exit code: 0
+wall time: 0 s

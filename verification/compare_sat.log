@@ -1,0 +1,11 @@
+command: python -X utf8 compare_sat.py ../data
+folder: verification/
+python: 3.12.10
+started: 2026-12-16 10:12:22 UTC
+----- output -----
+{'in-range odd records': 581, 'formula == SAT R': 581, 'caseB built ok': 83, 'caseB skipped (N>24)': 22, 'caseA built ok': 476}
+methods used for matching lemma: {'A4 case1': 354, 'A3 greedy': 9, 'A3 case3-A': 110, 'a=0': 3}
+13.2s
+----- end -----
+exit code: 0
+wall time: 13 s

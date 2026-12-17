@@ -1,0 +1,39 @@
+command: python -X utf8 sat_data_summary.py ../data
+folder: verification/
+python: 3.12.10
+started: 2026-12-17 01:31:56 UTC
+----- output -----
+res_m5.jsonl: 164 records, m in [5], Sigma in 3..11
+res_m5b.jsonl: 412 records, m in [5], Sigma in 13..15
+res_m6.jsonl: 421 records, m in [6], Sigma in 8..14
+res_m7.jsonl: 704 records, m in [7], Sigma in 15..17
+res_m8_sample.jsonl: 75 records, m in [8], Sigma in 24..26
+total records: 1776  distinct (vector, m): 1776  duplicates: 0
+m values: [5, 6, 7, 8]  min n_i: 2
+records with R undetermined (None): 0
+records whose stored (Sigma, s, k, ell) disagree with recomputation: 0
+
+records in the range of Theorem 1.2 (m>=5, 2<=k<=m-2, s+k>=m-2, m+Sigma odd): 581
+  of these, also in the range of the previous version (m<=Sigma, (m-3)^2<=Sigma+1): 581 ; records in the previous range but not in the new one: 0
+  records with 2<=k<=m-2 and s+k<m-2 (the gap, either parity): 0
+  (m,Sigma)=(5,6) s=1 k=2 T=0: 11 vectors [ALL 11 vectors with n_i>=2], l<=T: 3, l>T: 8, R agrees with Theorem 1.2: 11/11
+  (m,Sigma)=(5,10) s=2 k=2 T=4: 42 vectors [ALL 42 vectors with n_i>=2], l<=T: 34, l>T: 8, R agrees with Theorem 1.2: 42/42
+  (m,Sigma)=(5,14) s=3 k=2 T=8: 135 vectors [ALL 135 vectors with n_i>=2], l<=T: 127, l>T: 8, R agrees with Theorem 1.2: 135/135
+  (m,Sigma)=(6,9) s=1 k=4 T=5: 30 vectors [ALL 30 vectors with n_i>=2], l<=T: 27, l>T: 3, R agrees with Theorem 1.2: 30/30
+  (m,Sigma)=(6,13) s=2 k=3 T=5: 101 vectors [ALL 101 vectors with n_i>=2], l<=T: 83, l>T: 18, R agrees with Theorem 1.2: 101/101
+  (m,Sigma)=(7,16) s=2 k=4 T=6: 231 vectors [ALL 231 vectors with n_i>=2], l<=T: 193, l>T: 38, R agrees with Theorem 1.2: 231/231
+  (m,Sigma)=(8,25) s=3 k=4 T=7: 31 vectors [sample of 1958 vectors with n_i>=2], l<=T: 9, l>T: 22, R agrees with Theorem 1.2: 31/31
+  pairs covered completely: [(5, 6), (5, 10), (5, 14), (6, 9), (6, 13), (7, 16)]  vectors: 550
+  in range: l<=T 476, l>T 105; agreement with Theorem 1.2: 581/581
+
+direct_m5.jsonl: 126 runs on 63 vectors; m values [5] ; N range 6 .. 13
+runs with result == expectation: 126 / 126 ; timeouts: 0
+SAT runs whose witness was re-checked ok: 63 / 63
+vectors with both runs (N=R: UNSAT expected, N=R-1: SAT expected): 63 ; N values consistent with the stored R: 63
+coverage of the m=5 records by Sigma (direct / all): {3: '3/3', 5: '7/7', 6: '11/11', 7: '15/15', 9: '27/30', 10: '0/42', 11: '0/56', 13: '0/101', 14: '0/135', 15: '0/176'}
+m=5 vectors with Sigma<=9 not in the direct check: [[4, 2, 2, 2, 2, 2, 2], [2, 2, 2, 2, 2, 2, 2, 2, 2], [3, 2, 2, 2, 2, 2, 2, 2]]
+direct vectors in the range of Theorem 1.2: 11 [((2, 2, 2, 2, 2, 2), 5), ((3, 2, 2, 2, 2), 5), ((3, 3, 2, 2), 5), ((3, 3, 3), 5), ((4, 2, 2, 2), 5), ((4, 3, 2), 5), ((4, 4), 5), ((5, 2, 2), 5), ((5, 3), 5), ((6, 2), 5), ((7,), 5)]
+max R among direct vectors: 13
+----- end -----
+exit code: 0
+wall time: 1 s

@@ -1,0 +1,33 @@
+command: python -X utf8 test_a3.py
+folder: verification/
+python: 3.12.10
+started: 2026-12-16 10:27:43 UTC
+----- output -----
+('b=1', True) 56
+('case3-A', True) 79
+('case3-A(g even)', True) 5
+('case3-B', True) 57
+('case3-B(g even)', True) 20
+('greedy', True) 59
+('residual', 3) 12
+FAIL/RESIDUAL ((2, 3, 3), 'NotImplemented: residual case: g even, k odd, k < q')
+FAIL/RESIDUAL ((4, 3, 3), 'NotImplemented: residual case: g even, k odd, k < q')
+FAIL/RESIDUAL ((5, 3, 3), 'NotImplemented: residual case: g even, k odd, k < q')
+FAIL/RESIDUAL ((6, 3, 3), 'NotImplemented: residual case: g even, k odd, k < q')
+FAIL/RESIDUAL ((7, 3, 3), 'NotImplemented: residual case: g even, k odd, k < q')
+FAIL/RESIDUAL ((8, 3, 3), 'NotImplemented: residual case: g even, k odd, k < q')
+FAIL/RESIDUAL ((5, 7, 3), 'NotImplemented: g even, 2c2 < g: text underspecified')
+FAIL/RESIDUAL ((6, 7, 3), 'NotImplemented: residual case: g even, k odd, k < q')
+FAIL/RESIDUAL ((8, 7, 3), 'NotImplemented: residual case: g even, k odd, k < q')
+FAIL/RESIDUAL ((4, 3, 7), 'NotImplemented: residual case: g even, k odd, k < q')
+FAIL/RESIDUAL ((6, 3, 7), 'NotImplemented: residual case: g even, k odd, k < q')
+FAIL/RESIDUAL ((8, 3, 7), 'NotImplemented: residual case: g even, k odd, k < q')
+12 failures/residual, 1.1s
+----- end -----
+exit code: 0
+wall time: 1 s
+----- note (appended after the run) -----
+analysis3.py also contains an "option B" route for L odd that the paper does not use (Section 6.1 of
+the paper is implemented by analysis4.py, see matching_Lodd_*.log). The 12 NotImplemented entries
+above are all L odd (L = 3 or 7, i.e. L = 3 mod 4), the residual case that analysis4.py was written
+to cover. Every triple with L even passed.

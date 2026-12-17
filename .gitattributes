@@ -1,0 +1,7 @@
+# Text files are stored with LF line endings, so that the SHA-256 of lean/ramsey_K14_K14_P5.lean
+# recorded in lean/VERIFICATION.txt matches on every operating system.
+* text=auto eol=lf
+# data/ is stored byte for byte (no line-ending conversion), so that data/SHA256SUMS.txt matches.
+data/** -text
+*.pdf binary
+*.gz binary

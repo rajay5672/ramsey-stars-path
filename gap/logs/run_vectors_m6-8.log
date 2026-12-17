@@ -1,0 +1,7 @@
+2113 vectors
+[      7s] 500/2113 verified=500 xcheck_ok=500/500
+[     48s] 1000/2113 verified=1000 xcheck_ok=1000/1000
+[     73s] 1500/2113 verified=1500 xcheck_ok=1500/1500
+[    104s] 2000/2113 verified=2000 xcheck_ok=2000/2000
+[    115s] 2113/2113 verified=2113 xcheck_ok=2113/2113
+done 115.3 s

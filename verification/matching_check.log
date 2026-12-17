@@ -1,0 +1,11 @@
+command: python -X utf8 matching_check.py 1
+folder: verification/
+python: 3.12.10
+started: 2026-12-16 10:10:28 UTC
+----- output -----
+L even sweep counts (paper: 77/565/975 = 852 alpha + 123 beta): {'1': 77, '3b': 123, '2': 565, '3a': 852} 1617
+L odd sweep size (paper: 840): 840
+matching lemma: triples 456 fails 0 {'odd-2': 129, 'odd-1': 96, 'even-1': 20, 'even-3-beta': 35, 'even-2': 75, 'even-3-alpha': 101} 5.1s
+----- end -----
+exit code: 0
+wall time: 5 s

@@ -1,0 +1,9 @@
+command: python -X utf8 test_a4_sweep.py
+folder: verification/
+python: 3.12.10
+started: 2026-12-16 10:10:28 UTC
+----- output -----
+sweep L odd<=13, b odd<=15, a<=15: 840 ok (case1 335, case2 505), 0 fail, 116.6s
+----- end -----
+exit code: 0
+wall time: 117 s

@@ -1,0 +1,556 @@
+R(K_{1,n_1},...,K_{1,n_c},P_m) IN THE REMAINING OPEN RANGE ("THE GAP")
+=======================================================================
+Folder: gap/   (scripts *.py, data *.jsonl, logs in logs/*.log)
+
+Notation as in paper/main.tex: b_i = n_i - 1, Sigma = sum b_i = s(m-1)+k with 0 <= k <= m-2,
+ell = #{i : n_i even} = #{i : b_i odd}, T = (s+k+2-m)(m-1), R = R(K_{1,n_1},...,K_{1,n_c},P_m).
+The gap: m >= 5, m <= Sigma (so s >= 1), 2 <= k <= m-2, s+k < m-2.  This forces k <= m-4,
+s <= m-5 and m >= 6.  Throughout put
+    j1 = m-1-k,   j2 = floor(Sigma/(s+1)),   E = Sigma - (s+1)*j2  (= Sigma mod (s+1)),
+    u  = m-1-j2,  D* = j2*E + u^2*floor(E/u) + (E mod u)^2.
+A "good colouring" of K_N has colour 0 P_m-free and colour i of maximum degree <= b_i; R > N iff
+K_N has one.  Results of paper/main.tex are cited by their LaTeX labels, e.g. [prop:gap],
+[thm:matching], [prop:lower1], [cor:components] (Dirac), [thm:HR] (Hoffman-Rodger), [thm:main],
+because main.tex is being renumbered.  "Conjecture M" below is ours; it is unrelated to the
+"Conjecture W" (Wang) of main.tex.
+
+
+0. SUMMARY
+----------
+FORMULA (Theorem G).  In the gap,
+    if j1 >= j2:  R = Sigma + m - k                                   (= Sigma + j1 + 1, every n);
+    if j1 <  j2:  R = Sigma + j2 + 1   if Sigma + j2 is even or ell <= D*,
+                  R = Sigma + j2       otherwise.
+  So R depends only on (m, Sigma, ell).  Equivalently R = Sigma+J+1, where J is the largest j such
+  that Sigma+j can be split into parts of sizes in [j, m-1] with Sigma+j even or with
+  sum_parts q(q-j) >= ell (the "clique criterion"; with the same rule, the main range s+k >= m-2
+  gives back main.tex [thm:main]).
+
+PROVED (section 4): every upper bound in the whole gap, and every lower bound outside the "window"
+    W = { (m,Sigma,ell) : j2 > j1, Sigma+j2 odd, E(j2+1) < ell <= D* < Sigma }.
+  W is empty for m <= 8, so Theorem G is a theorem for 6 <= m <= 8 (all Sigma), and for all m
+  outside W.  In W the lower bound is equivalent to an explicit statement about edge-disjoint
+  near-perfect matchings in one complete multipartite graph (Conjecture M, a "missed twice" version
+  of [thm:matching]), which we could not prove.  W is small: 2,580 of the 261,638 gap triples
+  (m, Sigma, ell) with m <= 30, and 6 of the 700 with m <= 11.
+COMPUTED (sections 2, 5): every gap triple with 6 <= m <= 10 (and all of m = 11 except the window triple (11,53,47), whose SAT run was stopped unfinished) (35 (m,Sigma) pairs, 365
+  triples (m,Sigma,ell), hence all 224,833 vectors n with these parameters), each with a checked
+  certificate for the upper bound and a verified colouring of K_{R-1}; every window triple with
+  m <= 10 (2 triples, all verified); beyond that, 6 of the 18 window triples with m = 11..13 were also verified ((11, 35, 29), (11, 43, 29), (11, 53, 49), (12, 38, 22), (12, 48, 32), (13, 43, 35)), the others were not attempted or not finished; 29,833 explicit per-vector records with their own verified witness
+  colourings in results.jsonl (3,447 of them also re-solved by an independent per-vector SAT run).
+  No computed value disagrees with Theorem G.
+R <= Sigma+m-2 throughout the gap: TRUE (proof in section 1, which is main.tex [prop:gap]; the
+  sharper R <= Sigma+max(j1,j2)+1 is in P3).  It is attained iff k = 2, or 2s+k >= m-3 and
+  (m+Sigma odd or ell <= D*).  Zhang-Hou's lower bound Sigma+s+k is attained too (first at m = 7,
+  Sigma = 9, ell in {7,9}: R = 13, while ell <= 5 gives R = 14 = Sigma+m-2).
+Runtime: section 7.
+
+
+1. THE CLAIM R <= Sigma+m-2 IN THE GAP
+--------------------------------------
+Proof (the first paragraph of the proof of main.tex [prop:upper2], as used in [prop:gap]; it uses neither the parity of m+Sigma
+nor ell).  Let N = Sigma+m-2 and suppose K_N has a good colouring.  Then
+delta(G_0) >= N-1-Sigma = m-3 >= 2 and 2(m-3)+1 >= m (m >= 5), so by [cor:components] (Dirac) every
+component of G_0 has at most m-1 vertices, and at least m-2 since its minimum degree is >= m-3.
+With alpha, beta components of sizes m-2, m-1: alpha(m-2) + beta(m-1) = N = s(m-1)+k+m-2, so
+alpha == m-k (mod m-1), and since 2 <= m-k <= m-2, alpha >= m-k.  Hence
+beta(m-1) <= N - (m-k)(m-2) = T.  In the gap T = (s+k+2-m)(m-1) < 0, contradicting beta >= 0.
+So K_{Sigma+m-2} has no good colouring and R <= Sigma+m-2.                                     []
+Data: every computed value satisfies R <= Sigma+m-2 (logs/gap_stats.log).  For m = 6, Sigma = 7,
+R = 11 = Sigma+m-2 was also confirmed for all 15 vectors by a theory-free SAT encoding that
+forbids every P_6 explicitly (N = 10 SAT, N = 11 UNSAT; logs/direct_m6_*.log).
+Sharper: R <= Sigma + max(j1, j2) + 1 (P3), and max(j1, j2) <= m-3 (Lemma P(a)).  When is
+Sigma+m-2 attained?  In case A, R = Sigma+m-k, which is Sigma+m-2 iff k = 2.  In case B (then
+k >= 3), R in {Sigma+j2, Sigma+j2+1}, and j2 = m-3 iff s(m-1)+k >= (s+1)(m-3) iff 2s+k >= m-3; in
+that case Sigma+j2 is even iff m+Sigma is odd.  So R = Sigma+m-2 iff k = 2, or 2s+k >= m-3 and
+(m+Sigma odd or ell <= D*) (also checked on all gap triples with m <= 30).  At the other end,
+R >= Sigma+j2 >= Sigma+s+k (j2 >= s+k because s+k <= m-2), and R = Sigma+s+k for 442 of the
+gap triples with m <= 30.  R-(Sigma+m-2) takes every value 0, -1, ..., -8 for m <= 30; the first
+value below Sigma+m-3 is at m = 10, Sigma = 13, ell >= 9: R = 19 = Sigma+m-4.
+
+
+2. TABLE OF EXACT VALUES
+------------------------
+2.1 Exact values, one row per (m, Sigma); generated by make_tables.py (also gap_table.txt).
+Rows marked '(ell list incomplete)' are window triples beyond the fully computed range.
+
+Columns: j1, j2, E, u, D* as in the notes (E, u, D* only in case B); "R by ell" gives R and,
+in brackets, the number of vectors n with that Sigma and those ell; #vec = all vectors with
+this Sigma; rec/ver/xch = per-vector records in results.jsonl / verified / cross-checked.
+m  Sigma s  k  m+S  j1 j2 E  u  D*   | R by ell (vectors)                                        | #vec     rec/ver/xch
+6  7     1  2  odd  3  3             | R=11 (S+4) ell=1..7 [15]                                  | 15       15/15/15
+7  8     1  2  odd  4  4             | R=13 (S+5) ell=0..8 [22]                                  | 22       22/22/22
+7  9     1  3  even 3  4  1  2  5    | R=14 (S+5) ell=1..5 [27]; R=13 (S+4) ell=7..9 [3]         | 30       30/30/30
+7  14    2  2  odd  4  4             | R=19 (S+5) ell=0..14 [135]                                | 135      135/135/135
+8  9     1  2  odd  5  4             | R=15 (S+6) ell=1..9 [30]                                  | 30       30/30/30
+8  10    1  3  even 4  5  0  2  0    | R=16 (S+6) ell=0 [7]; R=15 (S+5) ell=2..10 [35]           | 42       42/42/42
+8  11    1  4  odd  3  5  1  2  6    | R=17 (S+6) ell=1..11 [56]                                 | 56       56/56/56
+8  16    2  2  even 5  5             | R=22 (S+6) ell=0..16 [231]                                | 231      231/231/231
+8  17    2  3  odd  4  5  2  2  14   | R=23 (S+6) ell=1..17 [297]                                | 297      297/297/297
+8  23    3  2  odd  5  5             | R=29 (S+6) ell=1..23 [1255]                               | 1255     1255/1255/1255
+9  10    1  2  odd  6  5             | R=17 (S+7) ell=0..10 [42]                                 | 42       42/42/42
+9  11    1  3  even 5  5             | R=17 (S+6) ell=1..11 [56]                                 | 56       56/56/56
+9  12    1  4  odd  4  6  0  2  0    | R=19 (S+7) ell=0..12 [77]                                 | 77       77/77/77
+9  13    1  5  even 3  6  1  2  7    | R=20 (S+7) ell=1..7 [93]; R=19 (S+6) ell=9..13 [8]        | 101      101/101/101
+9  18    2  2  odd  6  6             | R=25 (S+7) ell=0..18 [385]                                | 385      385/385/385
+9  19    2  3  even 5  6  1  2  7    | R=26 (S+7) ell=1..7 [416]; R=25 (S+6) ell=9..19 [74]      | 490      490/490/439
+9  20    2  4  odd  4  6  2  2  16   | R=27 (S+7) ell=0..20 [627]                                | 627      627/627/0
+9  26    3  2  odd  6  6             | R=33 (S+7) ell=0..26 [2436]                               | 2436     2436/2436/0
+9  27    3  3  even 5  6  3  2  23   | R=34 (S+7) ell=1..23 [3007]; R=33 (S+6) ell=25..27 [3]    | 3010     3010/3010/0
+9  34    4  2  odd  6  6             | R=41 (S+7) ell=0..34 [12310]                              | 12310    12310/12310/0
+10 11    1  2  odd  7  5             | R=19 (S+8) ell=1..11 [56]                                 | 56       56/56/56
+10 12    1  3  even 6  6             | R=19 (S+7) ell=0..12 [77]                                 | 77       77/77/77
+10 13    1  4  odd  5  6  1  3  7    | R=20 (S+7) ell=1..7 [93]; R=19 (S+6) ell=9..13 [8]        | 101      101/101/101
+10 14    1  5  even 4  7  0  2  0    | R=22 (S+8) ell=0 [15]; R=21 (S+7) ell=2..14 [120]         | 135      135/135/0
+10 15    1  6  odd  3  7  1  2  8    | R=23 (S+8) ell=1..15 [176]                                | 176      176/176/0
+10 20    2  2  even 7  6             | R=28 (S+8) ell=0..20 [627]                                | 627      627/627/0
+10 21    2  3  odd  6  7  0  2  0    | R=29 (S+8) ell=1..21 [792]                                | 792      792/792/0
+10 22    2  4  even 5  7  1  2  8    | R=30 (S+8) ell=0..8 [863]; R=29 (S+7) ell=10..22 [139]    | 1002     1002/1002/0
+10 23    2  5  odd  4  7  2  2  18   | R=31 (S+8) ell=1..23 [1255]                               | 1255     1255/1255/0
+10 29    3  2  odd  7  7             | R=37 (S+8) ell=1..29 [4565]                               | 4565     107/107/0
+10 30    3  3  even 6  7  2  2  18   | R=38 (S+8) ell=0..18 [5530]; R=37 (S+7) ell=20..30 [74]   | 5604     112/112/0
+10 31    3  4  odd  5  7  3  2  26   | R=39 (S+8) ell=1..31 [6842]                               | 6842     112/112/0
+10 38    4  2  even 7  7             | R=46 (S+8) ell=0..38 [26015]                              | 26015    145/145/0
+10 39    4  3  odd  6  7  4  2  36   | R=47 (S+8) ell=1..39 [31185]                              | 31185    150/150/0
+10 47    5  2  odd  7  7             | R=55 (S+8) ell=1..47 [124754]                             | 124754   186/186/0
+11 12    1  2  odd  8  6             | R=21 (S+9) ell=0..12 [77]                                 | 77       77/77/0
+11 13    1  3  even 7  6             | R=21 (S+8) ell=1..13 [101]                                | 101      101/101/0
+11 14    1  4  odd  6  7  0  3  0    | R=22 (S+8) ell=0 [15]; R=21 (S+7) ell=2..14 [120]         | 135      135/135/0
+11 15    1  5  even 5  7  1  3  8    | R=23 (S+8) ell=1..15 [176]                                | 176      176/176/0
+11 16    1  6  odd  4  8  0  2  0    | R=25 (S+9) ell=0..16 [231]                                | 231      231/231/0
+11 17    1  7  even 3  8  1  2  9    | R=26 (S+9) ell=1..9 [279]; R=25 (S+8) ell=11..17 [18]     | 297      297/297/0
+11 22    2  2  odd  8  7             | R=31 (S+9) ell=0..22 [1002]                               | 1002     77/77/0
+11 23    2  3  even 7  7             | R=31 (S+8) ell=1..23 [1255]                               | 1255     85/85/0
+11 24    2  4  odd  6  8  0  2  0    | R=33 (S+9) ell=0..24 [1575]                               | 1575     88/88/0
+11 25    2  5  even 5  8  1  2  9    | R=34 (S+9) ell=1..9 [1709]; R=33 (S+8) ell=11..25 [249]   | 1958     88/88/0
+11 26    2  6  odd  4  8  2  2  20   | R=35 (S+9) ell=0..26 [2436]                               | 2436     97/97/0
+11 32    3  2  odd  8  8             | R=41 (S+9) ell=0..32 [8349]                               | 8349     122/122/0
+11 33    3  3  even 7  8  1  2  9    | R=42 (S+9) ell=1..9 [8176]; R=41 (S+8) ell=11..33 [1967]  | 10143    128/128/0
+11 34    3  4  odd  6  8  2  2  20   | R=43 (S+9) ell=0..34 [12310]                              | 12310    132/132/0
+11 35    3  5  even 5  8  3  2  29   | R=44 (S+9) ell=1..29 [14875]; R=43 (S+8) ell=31..35 [8]   | 14883    134/134/0
+11 42    4  2  odd  8  8             | R=51 (S+9) ell=0..42 [53174]                              | 53174    174/174/0
+11 43    4  3  even 7  8  3  2  29   | R=52 (S+9) ell=1..29 [63122]; R=51 (S+8) ell=31..43 [139] | 63261    169/169/0
+11 44    4  4  odd  6  8  4  2  40   | R=53 (S+9) ell=0..44 [75175]                              | 75175    177/177/0
+11 52    5  2  odd  8  8             | R=61 (S+9) ell=0..52 [281589]                             | 281589   211/211/0
+11 62    6  2  odd  8  8             | R=71 (S+9) ell=0..62 [1300156]                            | 1300156  255/255/0
+11 53    5  3  even 7  8  5  2  49   | R=62 (S+9) ell=1..49 [329928]; R=61 (S+8) ell=51..53 [3]  | 329931   199/199/0  (ell list incomplete)
+12 38    3  5  even 6  9  2  2  22   | R=48 (S+10) ell=22 [185]                                  | 26015    0/0/0  (ell list incomplete)
+12 48    4  4  even 7  9  3  2  32   | R=58 (S+10) ell=32 [185]                                  | 147273   0/0/0  (ell list incomplete)
+13 43    3  7  even 5  10 3  2  35   | R=54 (S+11) ell=35 [20]                                   | 63261    0/0/0  (ell list incomplete)
+
+2.2 Per-vector records in results.jsonl: 29833 records, 29833 verified, 3447 of them (3447 attempted)
+    also re-solved independently and re-verified.  Coverage:
+  m=6: all vectors for Sigma in [7]; every record also cross-checked for Sigma in [7]
+  m=7: all vectors for Sigma in [8, 9, 14]; every record also cross-checked for Sigma in [8, 9, 14]
+  m=8: all vectors for Sigma in [9, 10, 11, 16, 17, 23]; every record also cross-checked for Sigma in [9, 10, 11, 16, 17, 23]
+  m=9: all vectors for Sigma in [10, 11, 12, 13, 18, 19, 20, 26, 27, 34]; every record also cross-checked for Sigma in [10, 11, 12, 13, 18]
+  m=10: all vectors for Sigma in [11, 12, 13, 14, 15, 20, 21, 22, 23]; samples (count) for Sigma 29(107), 30(112), 31(112), 38(145), 39(150), 47(186); every record also cross-checked for Sigma in [11, 12, 13]
+  m=11: all vectors for Sigma in [12, 13, 14, 15, 16, 17]; samples (count) for Sigma 22(77), 23(85), 24(88), 25(88), 26(97), 32(122), 33(128), 34(132), 35(134), 42(174), 43(169), 44(177), 52(211), 53(199), 62(255)
+  Every other vector with the same (m, Sigma, ell) has the same R and a witness obtained in the
+  same way from finest.jsonl (by (R3)); the per-vector records are explicit instances of this.
+
+
+3. THE FORMULA: STATEMENT, EVIDENCE, FAILURES
+---------------------------------------------
+F1 Statement (Theorem G; proof status in P6)
+  In the gap (m >= 6, m <= Sigma, 2 <= k <= m-2, s+k <= m-3), with
+      j1 = m-1-k,  j2 = floor(Sigma/(s+1)),  E = Sigma mod (s+1),  u = m-1-j2,
+      D* = j2*E + u^2*floor(E/u) + (E mod u)^2,
+  (A) if j1 >= j2:   R = Sigma + m - k                         (all ell);
+  (B) if j1 <  j2:   R = Sigma + j2 + 1   if Sigma + j2 is even or ell <= D*;
+                     R = Sigma + j2       if Sigma + j2 is odd and ell > D*.
+  Meaning: J = R-Sigma-1 is the largest j for which K_{Sigma+j} can be cut into cliques with j..m-1
+  vertices (colour 0) so that the complete multipartite graph K of the remaining edges carries the
+  stars; Delta(K) <= Sigma is automatic, and the only other obstruction is the parity count (R2),
+  which bites only when Sigma+j is odd.  j1 and j2 are the largest j admitting a cut into s+1,
+  resp. s+2, cliques, and D* is the largest "deficiency" sum_parts q(q-j2) of a cut at j = j2.
+
+  Clique criterion (equivalent form):
+      R = Sigma + J + 1,   J = max{ j : Sigma+j has a partition into parts q_r in [j, m-1] such that
+                                     Sigma+j is even or sum_r q_r (q_r - j) >= ell }.
+  The closed form and the criterion agree on all 261,638 gap triples with m <= 30
+  (formula_landscape.py; the equivalence is also proved, P1+P2).  In the main range s+k >= m-2
+  (2 <= k <= m-2) the same criterion gives back main.tex [thm:main] (= ZH Thm 1.2(1) and the
+  upper/lower bound propositions of main.tex): checked for all 51,049 triples with 5 <= m <= 16,
+  m <= Sigma < (m-1)^2+3(m-1); 0 mismatches (numerical only, not used below).  On the 1,773
+  decided in-range values of data/res_m*.jsonl it also gives the recorded R (validate_known.log).
+  So one rule covers the whole range m <= Sigma, 2 <= k <= m-2.
+
+F2 Consequences and patterns
+  * R depends on n only through (m, Sigma, ell) (proved outside W; for every computed W triple).
+  * Case A (j1 >= j2, needs m >= 3k): R = Sigma+m-k for every ell, so parity plays no role.
+    Case B (needs k >= 3): R = Sigma+j2+1 except when Sigma+j2 is odd and ell > D*, where it drops
+    by one.  The threshold D* replaces T = (s+k+2-m)(m-1) of the main range (here T < 0).
+  * R = Sigma+m-2 (the upper bound of [prop:gap]) iff k = 2, or 2s+k >= m-3 and (m+Sigma odd or
+    ell <= D*)  (proof in section 1; 0 failures on all 261,638 gap triples with m <= 30).
+  * R >= Sigma+s+k (Zhang-Hou's lower bound) always, as j2 >= s+k; equality in 442 of the
+    261,638 triples with m <= 30, first at m = 7, Sigma = 9, ell in {7,9}: R = 13 = Sigma+s+k,
+    while ell <= 5 gives R = 14 = Sigma+m-2.  So both ends of the interval in [prop:gap] occur.
+  * R-(Sigma+m-2) over the gap triples with m <= 30:
+        0: 180,252   -1: 58,652   -2: 13,946   -3: 5,012   -4: 2,107   -5: 971   -6: 417
+       -7: 223       -8: 58.
+    First value <= Sigma+m-4: m = 10, Sigma = 13, ell >= 9, R = 19.
+  * Which construction proves the lower bound (m <= 30): case A (Vizing) 45,991; B with
+    Sigma+j2 even (Hoffman-Rodger) 111,632; B, Sigma+j2 odd, ell <= E(j2+1) ([thm:matching])
+    62,437; B2, R = Sigma+j2 (Hoffman-Rodger at even order) 38,998; window W (open) 2,580.  The
+    remaining sub-case "Sigma+j2 odd, ell > E(j2+1), D* >= Sigma" (Hoffman-Rodger, not overfull)
+    does not occur for m <= 30.
+
+F3 Evidence
+  * Exhaustive in (m, Sigma, ell) for 6 <= m <= 10 (and all of m = 11 except the window triple (11,53,47), whose SAT run was stopped unfinished): 365 triples in 35 pairs (hence all
+    224,833 vectors n of those pairs, by (R3)): R computed with a checked upper-bound certificate
+    and a verified colouring of K_{R-1}; all agree with Theorem G.
+  * All window triples with m <= 10 (the only unproved cases): (2 triples, all verified); beyond that, 6 of the 18 window triples with m = 11..13 were also verified ((11, 35, 29), (11, 43, 29), (11, 53, 49), (12, 38, 22), (12, 48, 32), (13, 43, 35)), the others were not attempted or not finished.
+  * 29,833 per-vector records, each with its own verified colouring of K_{R-1} for that n;
+    3,447 of them also re-solved independently (data/struct_solver.decompose) and re-verified.
+  * Theory-free SAT checks for small cases (no reduction at all): C3.
+
+F4 Failures
+  None.  No computed value disagrees with Theorem G.  The caveat is the window W, where the lower
+  bound rests on computation (m <= 10) and, beyond that, on Conjecture M (P5).
+
+
+4. PROOFS: WHAT IS PROVED AND HOW
+---------------------------------
+A good colouring of K_N has colour classes G_0 (no P_m) and G_1,...,G_c with Delta(G_i) <= b_i;
+R > N iff K_N has one (main.tex [eq:good]), and every good colouring has delta(G_0) >= N-1-Sigma
+([eq:mindeg]).  Tools used: Dirac ([cor:components]), Hoffman-Rodger ([thm:HR]: a complete
+multipartite graph that is not overfull, in particular one of even order, has chi' = Delta),
+Vizing (chi' <= Delta+1), Konig, Petersen (2-factorisation of regular graphs of even degree),
+main.tex [thm:matching] (near-perfect matchings M_v, v in A, for parts of sizes L and L+1).
+
+P0 Four reductions (all proved)
+(R1) Clique reduction.  Let d := N-1-Sigma satisfy d >= 2 and 2d+1 >= m.  If K_N has a good
+     colouring, then N has a partition into parts q_1,...,q_p with N-Sigma <= q_r <= m-1 such that
+     the complete multipartite graph K = K_{q_1,...,q_p} has an edge decomposition into F_1,...,F_c
+     with Delta(F_i) <= b_i.  Conversely, any such partition and decomposition give a good colouring
+     of K_N (colour 0 = the disjoint union of the cliques K_{q_r}; its components have < m vertices,
+     so it has no P_m).
+     Proof.  delta(G_0) >= d >= 2 and 2d+1 >= m, so by [cor:components] every component of G_0 has
+     at most m-1 vertices, and at least d+1 = N-Sigma since its minimum degree is >= d.  Take the
+     parts to be the components.  An edge of K joins two components of G_0, so it is not in G_0 and
+     lies in exactly one G_i; put F_i := G_i restricted to E(K).                                 []
+(R2) Parity count.  In (R1), if N is odd then ell <= D := sum_r q_r (q_r - (N-Sigma)).
+     Proof.  The F_i decompose K, so sum_i d_{F_i}(v) = d_K(v) = N - q(v) = Sigma - (q(v)-(N-Sigma)).
+     With def_i := sum_v (b_i - d_{F_i}(v)) >= 0 we get sum_i def_i = sum_v (q(v)-(N-Sigma)) = D.
+     def_i = N b_i - 2|E(F_i)| is odd when N and b_i are odd, so def_i >= 1 for each of the ell
+     colours with b_i odd; hence ell <= D.  (The counting in the proof of main.tex [prop:upper2].) []
+(R3) Finest vector.  Put t = (Sigma-ell)/2 and n' = (2^ell, 3^t) (all b in {1,2}).  A decomposition
+     of a graph into ell matchings and t subgraphs of maximum degree <= 2 gives, by merging, one
+     for every n with the same (Sigma, ell): colour i takes (b_i mod 2) of the matchings and
+     floor(b_i/2) of the max-degree-2 subgraphs.  So every lower-bound construction for n' works for
+     all n with the same (Sigma, ell); and the obstructions (R1)+(R2) depend only on (Sigma, ell).
+(R4) Matchings suffice.  A graph K with Delta(K) <= Sigma decomposes for n' iff K has ell pairwise
+     edge-disjoint matchings such that every vertex v is missed by at most e_v := Sigma - d_K(v) of
+     them.  ("If": the rest Gamma has d_Gamma(v) = d_K(v) - ell + miss(v) <= Sigma - ell = 2t.  Join
+     a new vertex to the odd-degree vertices of Gamma and orient along Euler circuits; then in- and
+     out-degrees in Gamma are <= t.  The bipartite graph with an edge x+y- for each arc x->y has
+     maximum degree <= t, so by Konig it is the union of t matchings, and each of them is a subgraph
+     of Gamma with maximum degree <= 2.  "Only if": the colours with b = 1 are matchings, and at v
+     the t colours with b = 2 cover at most 2t edges, so v is covered by >= d_K(v)-2t = ell-e_v of
+     the matchings.)  In a clique-union construction, e_v = |part(v)| - (N-Sigma).
+
+P1 Arithmetic (proved)
+Lemma P.  In the gap and for 1 <= j <= m-1, Sigma+j has a partition into parts in [j, m-1] iff
+j <= max(j1, j2).  Further:
+  (a) 3 <= j1 <= m-3;  k <= j2 <= m-3 (so u >= 2);  j2 >= floor((m-1+k)/2) >= floor((m+1)/2);
+      j2 >= s+k.
+  (b) If j2 > j1, every partition of Sigma+j2 into parts in [j2, m-1] has exactly s+2 parts, and
+      the maximum of D = sum q(q-j2) over them is D*.
+  (c) If j1 >= j2 then m >= 3k.  If j2 > j1 then k >= 3.
+Proof.  p parts are possible iff pj <= Sigma+j <= p(m-1).  As Sigma+j = s(m-1)+k+j > s(m-1),
+p >= s+1.  p = s+1 works iff k+j <= m-1 (the other inequality, sj <= s(m-1)+k, always holds), i.e.
+iff j <= j1.  p = s+2 works iff (s+1)j <= Sigma (Sigma+j <= (s+2)(m-1) always holds), i.e. iff
+j <= j2.  p >= s+3 needs (s+2)j <= Sigma, which implies j <= j2.
+(a) 2 <= k <= m-4 gives the range of j1.  Sigma/(s+1) = (m-1) - (m-1-k)/(s+1) with m-1-k >= s+2
+(because s+k <= m-3), so Sigma/(s+1) < m-2 and j2 <= m-3; also Sigma/(s+1) >= (m-1)-(m-1-k) = k.
+Sigma/(s+1) increases with s, and s >= 1, so j2 >= floor((m-1+k)/2).  Finally
+Sigma - (s+1)(s+k) = s(m-2-s-k) >= 0, so j2 >= s+k.
+(b) p = s+1 is excluded as j2 > j1.  p = s+3 would need (s+2)j2 <= Sigma; but j2 > Sigma/(s+1) - 1
+gives (s+2)j2 > Sigma + Sigma/(s+1) - (s+2) >= Sigma, because Sigma >= s(m-1)+2 >= s(s+4)+2
+> (s+1)(s+2) (using m-1 >= s+4).  So the parts are j2+e_r (1 <= r <= s+2) with 0 <= e_r <= u and
+sum e_r = E <= s, and D = j2*E + sum e_r^2; the convex function sum e_r^2 is maximised at
+floor(E/u) entries u and one entry E mod u, which fit into s+2 parts.
+(c) If j1 >= j2 then m-1-k >= (m+k-2)/2 by (a), i.e. m >= 3k.  If k = 2 then j1 = m-3 >= j2 by
+(a).                                                                                            []
+Corollary (closed form = clique criterion).  In case A, j = j1 admits the partition into s+1
+parts of size m-1, with D = (s+1)(m-1)k >= Sigma >= ell, and no j > j1 admits a partition; so
+J = j1.  In case B, J = j2 if Sigma+j2 is even or D* >= ell (by (b)), and otherwise J = j2-1
+(Sigma+j2-1 is then even and j2-1 <= j2 admits a partition).                                   []
+
+P2 Theorem G and the window
+Theorem G.  In the gap,
+  (A) if j1 >= j2:  R = Sigma + j1 + 1 = Sigma + m - k;
+  (B) if j1 <  j2:  R = Sigma + j2 + 1 if Sigma + j2 is even or ell <= D*, and R = Sigma + j2
+                    otherwise.
+The upper bounds are proved in P3 in all cases.  The lower bounds are proved in P4 in all cases
+except the window
+      W = { (m, Sigma, ell) in the gap : j2 > j1, Sigma+j2 odd, E(j2+1) < ell <= D* < Sigma },
+where the lower bound is equivalent (by (R1),(R3),(R4)) to Conjecture M (P5) for one explicit
+complete multipartite graph.  W is empty for m <= 8.  For m <= 13 it consists of the 20 triples
+  (9,27,23) (10,30,18) (11,35,29) (11,43,29) (11,53,47) (11,53,49) (12,38,22) (12,48,32)
+  (12,58,42) (12,58,44) (13,43,35) (13,53,35) (13,63,35) (13,65,57) (13,65,59) (13,75,57)
+  (13,75,59) (13,87,79) (13,87,81) (13,87,83),
+all with u = 2.  W has 2,580 triples for m <= 30 and 10,608 for m <= 40.  Its width in ell is
+D* - E(j2+1) = u(u-1)floor(E/u) + (E mod u)(E mod u - 1), so W needs E >= 2; for u = 2 the
+width is 2floor(E/2).
+
+P3 Upper bounds (proved)
+(A) N = Sigma+j1+1: d = j1 >= 3 and 2d+1 = 2m-2k-1 >= m since m >= 3k (Lemma P(c)).  Parts would
+    have sizes in [j1+1, m-1] and j1+1 > max(j1, j2): no partition (Lemma P).  By (R1), K_N has no
+    good colouring.
+(B) N = Sigma+j2+1: d = j2 >= floor((m+1)/2), so d >= 3 and 2d+1 >= m; j2+1 > max(j1, j2), so
+    there is no partition, and (R1) applies.
+(B, second alternative) N = Sigma+j2 odd and ell > D*: d = j2-1; by Lemma P(c) k >= 3, so
+    j2 >= floor((m+2)/2) >= (m+1)/2, i.e. 2d+1 >= m, and d >= 2.  Every admissible partition has
+    D <= D* < ell (Lemma P(b)), contradicting (R2).
+Since max(j1, j2) <= m-3, this gives R <= Sigma+m-2 everywhere in the gap (section 1).
+
+P4 Lower bounds: the constructions (proved outside W)
+In each case colour 0 is a disjoint union of cliques K_{q_1},...,K_{q_p}, all q_r <= m-1 (no P_m),
+and K = K_{q_1,...,q_p} has Delta(K) = N - min q_r <= Sigma.  It remains to split E(K) into
+F_1,...,F_c with Delta(F_i) <= b_i; if E(K) is a union of at most Sigma matchings, give colour i
+b_i of them.
+(A) N = Sigma+j1 = (s+1)(m-1): colour 0 = (s+1) disjoint copies of K_{m-1}.  K is regular of
+    degree s(m-1) = Sigma-k <= Sigma-2, so chi'(K) <= Sigma-1 by Vizing.  Hence R >= Sigma+j1+1.
+    Example m=6, Sigma=7: K_10 with colour 0 = 2K_5 and K = K_{5,5} (5-regular, 5 perfect
+    matchings); give colour i any b_i of them.  R = 11 = Sigma+4.
+(B) Sigma+j2 even: N = Sigma+j2; parts: E of size j2+1 and s+2-E >= 2 of size j2 (sum
+    (s+2)j2+E = Sigma+j2), so Delta(K) = Sigma.  N is even, so chi'(K) = Sigma by Hoffman-Rodger.
+(B) Sigma+j2 odd and ell <= E(j2+1): the same partition.  This is the setting of [thm:matching]
+    with L = j2, a = E, b = s+2-E, and |A| = E(j2+1) =: T'.  If T' >= Sigma, K is not overfull
+    (for odd N, K is overfull iff sum_v (Delta - d_K(v)) < Delta, and this sum is T'), so
+    chi'(K) = Sigma by Hoffman-Rodger.  Otherwise follow the proof of main.tex [prop:lower1] with
+    T replaced by T': N*Sigma - T' = 2|E(K)| is even and N is odd, so T' == Sigma == ell (mod 2);
+    with ell <= T' <= Sigma there are rho_i in {b_i mod 2, b_i mod 2 + 2, ..., b_i} with
+    sum rho_i = T'.  Take the T' edge-disjoint near-perfect matchings M_v (v in A) of
+    [thm:matching]; every vertex then has degree Sigma-T' in the rest of K, which splits into
+    (Sigma-T')/2 two-factors (Petersen); colour i gets rho_i of the M_v and (b_i-rho_i)/2
+    two-factors.  A vertex of A has degree b_i - 1 in the colour that received M_v and b_i in the
+    others; a vertex of B has degree b_i in every colour.  (E = 0 is the trivial case T' = 0.)
+(B) Sigma+j2 odd, ell > E(j2+1) and D* >= Sigma: the maximum-deficiency partition (floor(E/u)
+    parts of size m-1, one of size j2 + (E mod u), the rest, at least one, of size j2) has
+    sum_v (Sigma - d_K(v)) = D* >= Sigma = Delta(K), so K is not overfull and Hoffman-Rodger gives
+    chi'(K) = Sigma.  (This sub-case does not occur in the gap for m <= 30.)
+(B) Sigma+j2 odd and ell > D* (so R = Sigma+j2): N = Sigma+j2-1 is even; parts: s+2 parts of sizes
+    j2 and j2+1 (E-1 of size j2+1) if E >= 1, or s+1 parts j2 and one part j2-1 if E = 0.  Then
+    Delta(K) <= Sigma and Hoffman-Rodger applies.  So R >= Sigma+j2.
+    Example m=7, Sigma=9 (s=1, k=3, j1=3, j2=4, E=1, u=2, D*=5): for ell in {7,9}, K_12 with
+    colour 0 = 3K_4 (or 2K_6), and K_13 has no good colouring because the only admissible
+    partition of 13 is 5+4+4 (Dirac applies: d = 3, 2d+1 = 7) with D = 5 < ell.  So R = 13 =
+    Sigma+s+k, one less than Sigma+m-2.  For ell <= 5, K_13 with colour 0 = K_5+K_4+K_4
+    ([thm:matching] with L = 4, a = 1, b = 2) gives R = 14.
+(B) Window W: here ell > E(j2+1), so a partition with D >= ell needs a part with >= j2+2 vertices
+    (with parts of sizes j2, j2+1 only, D = E(j2+1)), i.e. vertices that must be missed twice or
+    more by the matchings in (R4); [thm:matching] covers only parts of sizes L and L+1.  We take the
+    maximum-deficiency partition and find the matchings of (R4) by SAT.
+
+P5 Conjecture M (open; computer evidence only)
+Conjecture M.  Let K be a complete multipartite graph of odd order N with parts of sizes L + e_r
+(e_r >= 0, at least one e_r = 0).  Put e_v = e_r for v in the r-th part, D = sum_v e_v and
+Sigma = N - L = Delta(K).  Then for every ell <= min(D, Sigma), K has ell pairwise edge-disjoint
+matchings such that every vertex v is missed by at most e_v of them.
+  (ell <= D is necessary: N is odd, so each matching misses a vertex.  By (R1),(R3),(R4), the
+  window case of Theorem G is exactly Conjecture M for the maximum-deficiency partition.)
+  * Known cases: ell = Sigma <= D is Hoffman-Rodger (not overfull, so Class 1, and the Sigma
+    colour classes miss v exactly e_v times); all e_r in {0,1} is main.tex [thm:matching] (ell <=
+    D = |A|, M_v missing v).  The statement is monotone in ell (dropping a matching never
+    increases a miss count), so ell = min(D, Sigma) is the hardest case.
+  * Partial result (proved; Ore-type greedy): it holds if ell <= (N+1)/2 - L - u, u = max e_r.
+    Choose missed vertices w_1,...,w_ell (each v at most e_v times; possible as ell <= D) and let
+    M_{j+1} be a perfect matching of (K - w_{j+1}) minus the edges of M_1,...,M_j.  There every
+    vertex has degree >= N-L-u-1-j >= (N-2)/2, so [lem:ore] applies.  This covers only 790 of the
+    10,608 window triples with m <= 40, and none with m <= 13.
+  * A possible route (not carried out; the amalgamation-detachment theorem it needs was not
+    checked against the literature): amalgamate each part to one vertex, colour the amalgamated
+    multigraph, and detach with the degrees balanced on every colour and on the colours whose
+    missed vertex lies in a given part; balancing would give each vertex exactly e_v misses.
+  * Evidence: (i) every window triple with m <= 10 (P2 list) has a SAT solution, independently
+    verified (finest.jsonl); (ii) logs/conjW_targeted.log, conjW_targeted.jsonl: the tight case ell = D for every
+    configuration with 1 <= L <= 14, at most 10 parts, excesses in {0,1,2,3}, some excess >= 2,
+    some excess 0, N odd <= 71 and D < Sigma (overfull: the case no known result covers);
+    93 of the 193 configurations were run (in order of size, up to N = 47), all 93 SAT with verified
+    matchings; (iii) logs/conjW_sweep.log, conjW_sweep.jsonl: a general sweep (L <= 8, <= 6 parts, excesses
+    <= 4, N odd <= 41, ell = min(D, Sigma)); 530 of 707 configurations run (stopped by hand),
+    all 530 SAT with verified matchings (mostly cases already covered by known results).  No counterexample.
+
+P6 What is proved and what is computed
+  PROVED: (R1)-(R4); Lemma P and the equivalence of the closed form with the clique criterion;
+  every upper bound in the gap (so R <= Sigma+max(j1,j2)+1 <= Sigma+m-2); every lower bound
+  outside W.  Hence Theorem G holds for every (m, Sigma, ell) outside W, in particular for all
+  6 <= m <= 8; and R depends only on (m, Sigma, ell) outside W.
+  COMPUTED (not proved): the lower bound in the window cases with m <= 10 (SAT, then an
+  independent check of the colouring; by (R3) one witness covers every n with that (Sigma, ell)),
+  and the evidence for Conjecture M.  Theorem G for m >= 11 inside W is conditional on
+  Conjecture M.
+  Relied on: Dirac ([cor:components]), Hoffman-Rodger ([thm:HR]), Vizing, Konig, Petersen,
+  main.tex [thm:matching] (proved in main.tex), [lem:ore].
+
+
+5. COMPUTATIONS: METHODS, VALIDATION
+------------------------------------
+C1 What is computed for each (m, Sigma, ell)  [run_finest.py -> finest.jsonl]
+  For every gap triple (m, Sigma, ell) with 6 <= m <= 11 (both parities of m+Sigma, every
+  ell == Sigma mod 2 with 0 <= ell <= Sigma):
+  (i)  R from the closed form (formula() in common.py) and, independently, from the clique
+       criterion by dynamic programming over partitions (criterion()); they agree everywhere;
+  (ii) the upper-bound certificate at N = R: the Dirac hypotheses (d >= 2, 2d+1 >= m) and the list
+       of all admissible partitions of N into parts in [N-Sigma, m-1], each with D < ell and N odd
+       (or no partition at all), i.e. the proof of R(n) <= R via (R1)+(R2);
+  (iii) a witness at N = R-1: the maximum-deficiency partition, the complete multipartite graph
+       K, and a decomposition of K for the finest vector n' = (2^ell, 3^t) found by
+         - Misra-Gries (Delta+1)-edge-colouring when Delta(K)+1 <= Sigma (case A and some others),
+         - otherwise a SAT search (CaDiCaL 1.5.3 via PySAT) for ell edge-disjoint matchings with
+           miss(v) <= e_v (reduction R4), then Euler orientation + Konig to split the rest into
+           t subgraphs of maximum degree <= 2;
+       and an independent check of the resulting colouring of K_{R-1} (completeness, star degrees
+       per colour, colour-0 components of size <= m-1 by union-find).
+  The witness is stored as one label per edge of K_{R-1} in lexicographic order (0 = colour 0,
+  1..ell = matching, ell+1.. = max-degree-2 piece).
+
+C2 Per-vector records  [run_vectors.py, run_all_vectors.py -> results.jsonl]
+  For each vector n (multiset, n_i >= 2) the finest witness of its (m, Sigma, ell) is merged into
+  a colouring of K_{R-1} for n by (R3) and checked with common.verify_colouring (every edge
+  coloured, colour i of maximum degree <= n_i - 1, every colour-0 component of size <= m-1, so no
+  P_m).  Afterwards every stored witness string in results.jsonl was decoded and re-checked by
+  verify_results.py, a stand-alone checker that shares no code with the pipeline and also
+  recomputes R from the closed form (logs/verify_results.log).  "xcheck" = an independent SAT
+  solve with data/struct_solver.decompose (the per-vector encoding of the earlier in-range work)
+  on the same clique partition, verified with data/direct.verify (star degrees and the longest
+  path in the path colour by exhaustive DFS).  Coverage: section 2.2.
+
+C3 Validation on known values (before any gap run)  [validate_known.py, logs/validate_known.log]
+  On the 1776 in-range records in data/res_m*.jsonl (m = 5..9): the criterion reproduces the
+  recorded R in 1773/1773 decided cases; witnesses at R-1 were built by the gap pipeline and
+  verified by both checkers in 1579/1579 cases; upper-bound certificates in 1579/1579.  This
+  includes R(K_{1,4},K_{1,4},P_5) = 9.
+  Theory-free SAT (data/direct.py: every P_m forbidden explicitly; no clique reduction):
+    (4,4), m=5: N=8 SAT, N=9 UNSAT  -> R = 9 (logs/direct_small.log);
+    m=6, Sigma=7, all 15 vectors: N=10 SAT and N=11 UNSAT for each -> R = 11 = Sigma+4, which is
+      Theorem G case A (logs/direct_m6_N10_all.log, direct_m6_N11_*.log);
+    m=7, Sigma=9: n = (2^9) (ell = 9) at N=12 SAT; n = (10) (ell = 1) at N=13 SAT, so R >= 14 = Sigma+m-2
+      for ell = 1, as predicted (ell <= D* = 5);
+      (2^9) at N=13 (predicted UNSAT, the B2 case R = 13): not finished after about 55 min, stopped
+      (logs/direct_m7_S9.log).
+  Unit tests: Misra-Gries on 300 random graphs; Euler/Konig split on all witnesses.
+
+C4 A bug found and fixed (no effect on results)
+  The first version of find_matchings fixed "matching r contains the r-th edge at vertex v0" as
+  symmetry breaking; that is valid only when deg(v0) = ell.  It produced two false UNSAT answers
+  in the Conjecture M sweep (parts (2,1,1,1) and (3,2,2)), which led to the fix (edges at v0 used
+  in increasing order by matching index).  No gap result was affected: the buggy version can only
+  lose solutions, every gap witness it returned is SAT and was verified independently, and no
+  UNSAT answer is used anywhere in this work (all upper bounds are by proof).  The SAT statistics
+  stored for m <= 10 in finest.jsonl come from the first version.
+  Time limits: the SAT time limits in the scripts (threading.Timer + solve_limited) do not work
+  with PySAT's CaDiCaL back-end; when a timer fired, its thread raised NotImplementedError (the
+  tracebacks in logs/conjW_targeted.log) and the solver simply continued.  So no SAT call was cut
+  off; every call reported in the data ran to completion.
+
+C5 Software
+  Python 3.12, python-sat 1.9.dev27 (CaDiCaL 1.5.3 back-end), sequential-counter cardinality
+  encodings; venv at the scratch location named in the task.  Processes: at most 6 workers, RAM
+  checked before every job (never below 7 GB free).
+
+
+6. FILES
+--------
+Scripts (run with the venv python; all from the gap folder):
+  common.py            library: gap arithmetic, closed form formula(), DP criterion(), upper-bound
+                       certificates, clique partitions, matching SAT (find_matchings), Euler/Konig
+                       split, Misra-Gries, assembly of colourings, verify_colouring.
+  landscape.py         first exploration of the gap pairs (Dirac/clique conditions).
+  formula.py           closed form vs DP criterion, m <= 22 (superseded by formula_landscape.py).
+  formula_landscape.py closed form vs criterion (m <= 30), patterns, sub-case counts, main-range
+                       check (logs/formula_landscape.log).
+  validate_known.py    validation on data/res_m*.jsonl (logs/validate_known.log).
+  direct_check.py      wrapper for the theory-free SAT of data/direct.py (logs/direct_*.log).
+  run_finest.py        one record per (m, Sigma, ell) -> finest.jsonl (window-only runs for m = 12,
+                       13 wrote to finest_window*.jsonl, merged into finest.jsonl at the end).
+  run_vectors.py       per-vector records -> results_*.jsonl (merged into results.jsonl).
+  run_all_vectors.py   driver for the run_vectors.py runs.
+  conjW_sweep.py       general sweep for Conjecture M (named W while working) -> conjW_sweep.jsonl.
+  conjW_targeted.py    targeted sweep for Conjecture M (overfull, some excess >= 2, ell = D)
+                       -> conjW_targeted.jsonl.
+  verify_results.py    stand-alone re-check of every witness in results.jsonl (logs/verify_results.log).
+  gap_stats.py         summary statistics (logs/gap_stats.log).
+  make_tables.py       gap_table.txt (section 2 of these notes) and gap_table.tex.
+Data:
+  finest.jsonl         one record per (m, Sigma, ell): R, R_criterion, case info, upper-bound
+                       certificate, witness partition and edge labels for K_{R-1}, SAT stats.
+                       Includes the verified window triples with m = 12, 13.
+  results.jsonl        one record per (m, n): m, n, Sigma, s, k, ell, parity, R, case, method
+                       {upper, upper_partitions, lower}, witness_N, witness_parts, witness (one
+                       character per edge of K_{R-1} in lexicographic order (0,1),(0,2),...; the
+                       character is the colour: '0' = path colour, '1'.. = star colours 1..c in the
+                       order of n, alphabet 0-9a-zA-Z; a colour >= 62 is written '(62)' etc.),
+                       witness_format, verified, verify_msg,
+                       stats {finest_sat, assemble_verify_time}, xcheck (when run).
+  gap_table.txt        the text table of section 2.1.
+  gap_table.tex        LaTeX tabular fragment for the appendix (complete pairs m <= 11; extra
+                       window triples listed as comments).
+Logs: logs/*.log (one per run; see the sections above).
+
+
+7. RUNTIME
+----------
+Wall clock: about 65 minutes (2026-12-17, about 01:26 to 02:31 UTC), at most 6 worker processes,
+free RAM never below 7.5 GB.  Main CPU costs: witness SAT calls for the (m,Sigma,ell) records
+(about 1.5 CPU-hours in total; the slowest single call, (11,53,49), 733 s), the Conjecture M
+sweeps (about 1 CPU-hour), the per-vector cross-checks (about 16 CPU-minutes), the theory-free
+SAT checks (about 6 CPU-minutes plus one unfinished 55-minute run).  Assembling and checking
+the per-vector records from the stored witnesses takes seconds.
+Unfinished when the runs were stopped at about 02:30 UTC: the window triple (11,53,47) (SAT running
+for about 18 minutes), the remaining m = 12, 13 window triples, and the rest of the targeted
+Conjecture M sweep.  To finish: run_finest.py 11 11 finest.jsonl 1 and
+run_finest.py 12 13 finest.jsonl 2 window (both resume), then run_all_vectors.py 2,
+make_tables.py, verify_results.py.
+
+
+8. REVIEW OF THESE NOTES (added 2026-12-16, after writing Section "The remaining range" of paper/main.tex)
+--------------------------------------------------------------------------------------------------------
+Every proof in section 4 was checked step by step and every numerical claim was recomputed by
+verification/gap_formula_check.py (log verification/gap_formula_check.log), which shares no code with
+this folder.  The formula (Theorem G) and the split into proved / conjectured are confirmed.  The
+paper states it as Theorem thm:gapmain, with the proofs written out (Lemmas lem:gaparith, lem:clique,
+lem:split; Propositions prop:gapupper, prop:gaplower, prop:Mreduce).  Corrections and additions:
+
+E1 D* < Sigma always holds in case B (new proof, Lemma lem:gaparith(e) of the paper):
+   D* - Sigma <= (u-1)E - (s+1-E) j2 <= (u-1)s - j2 < 0, since u = ceil(j1/(s+1)) gives
+   (u-1)s < j1 s/(s+1) < j1 < j2.  Also D* - E(j2+1) = u(u-1)f + r(r-1) >= 0.  Hence the condition
+   "D* < Sigma" in the definition of W is automatic, and the sub-cases "T' >= Sigma" and "D* >= Sigma"
+   of section 4 are vacuous (the notes only said that they do not occur for m <= 30).
+E2 Section 0 says that in W the lower bound is "equivalent" to Conjecture M for one complete
+   multipartite graph.  Only one direction is proved: Conjecture M (or just ell suitable matchings)
+   for the maximal-deficiency graph K* implies R = Sigma+j2+1 (paper, Proposition prop:Mreduce).  The
+   converse is not proved, and the paper does not claim it.
+E3 The agreement of the clique criterion with main.tex [thm:main] in the main range s+k >= m-2 was
+   only tested here.  It is now proved (paper, Remark rem:criterion): j = m-1 is never admissible
+   (k != 0), the maximal deficiency at j = m-2 is T (counting of [prop:upper2]), and j = m-3 is
+   admissible when Sigma+m-2 is odd (partition of [prop:lower2]).
+E4 C3 says that the known records in data/res_m*.jsonl have m = 5..9; they have m = 5..8
+   (576, 421, 704 and 75 records, 1,776 in all).
+E5 results.jsonl: 59 of the 29,833 records repeat a vector that already has a record (all in sampled
+   pairs with m in {10, 11}), so 29,774 distinct vectors are covered.  The repeats agree with each other.
+E6 logs/conjW_sweep.log says the sweep stopped after 529 configurations; conjW_sweep.jsonl has 530
+   records.  The conjW_*.jsonl files store only the outcome of each run, not the matchings, so the
+   statement "SAT with verified matchings" cannot be rechecked from the files.  Of the 530 sweep
+   configurations only 7 have D < N-L and some excess >= 2 (logs/gap_stats.log); the rest are covered
+   by [thm:matching] or Hoffman-Rodger.
+E7 logs/gap_stats.log reports "total per-vector records: 0"; it was run before results.jsonl was
+   written and its per-vector statistics are stale (the Conjecture M lines are current).
+E8 In section 2.1 / gap_table.txt the row (11,53) gives R = 62 for "ell=1..49" although the run for
+   ell = 47 was stopped unfinished (the row is marked "ell list incomplete").  The value R = 62 for
+   ell = 47 is now verified by computer (E9).
+E9 Window status.  verification/conjM_window.py (log verification/conjM_window.log) solved, with an
+   own SAT encoding (missed vertices fixed in advance, matchings found in chunks of at most 20) and
+   a check of the final matchings from scratch, the graph K* (parts P*) for each of the 43 pairs
+   (m, Sigma) with m <= 16 that meet W (orders 33 to 151).  By Proposition prop:Mreduce this gives
+   R = F for all 77 window triples with m <= 16, including (11,53,47) and the twelve m <= 13 triples
+   that were not attempted here.  These remain computer-verified, not proved.
+E10 Part G of verification/gap_formula_check.py checked Conjecture M for every complete multipartite
+   graph of odd order <= 31 with a part of size >= L+2 and D <= N-L (396 graphs), with its own
+   encoding.  No counterexample.
+E11 The Ore-type greedy result (P5 "Partial result") is correct; with the paper's wording it settles
+   the window triples with ell <= (Sigma-j2+1)/2 - u: 156 of 2,580 for m <= 30, 790 of 10,608 for
+   m <= 40, none for m <= 13.

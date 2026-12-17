@@ -1,0 +1,9 @@
+command: python -X utf8 lower1_check.py 7
+folder: verification/
+python: 3.12.10
+started: 2026-12-16 10:12:22 UTC
+----- output -----
+prop lower1 colourings verified: 523 fails: 0 {'a=0': 4, 'odd-1': 80, 'odd-2': 163, 'even-3-beta': 32, 'even-2': 30, 'even-3-alpha': 144, 'a=0 [outside (m-3)^2 range]': 6, 'even-3-beta [outside (m-3)^2 range]': 13, 'odd-1 [outside (m-3)^2 range]': 23, 'even-2 [outside (m-3)^2 range]': 8, 'even-3-alpha [outside (m-3)^2 range]': 10, 'odd-2 [outside (m-3)^2 range]': 10} 6.0s
+----- end -----
+exit code: 0
+wall time: 6 s

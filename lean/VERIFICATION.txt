@@ -1,0 +1,25 @@
+Lean verification record: ramsey_K14_K14_P5.lean
+================================================
+
+File:      lean/ramsey_K14_K14_P5.lean
+SHA-256:   60333e6e04da6b15d157a06048c41883314095b3904d37d6d9a218e749568779
+Theorem:   ramsey_K14_K14_P5  (R(K_{1,4}, K_{1,4}, P_5) = 9; part (a): every symmetric 3-colouring of
+           K_9 has a colour-0 or colour-1 star K_{1,4} or a colour-2 path P_5; part (b): some
+           3-colouring of K_8 has none)
+
+Toolchain: leanprover/lean4:v4.33.1
+           (Lean version 4.33.1, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6)
+Mathlib:   commit 0df444a360eaa60ab8c11dca51a86af692955474 (see lake-manifest.json)
+
+Checked:   2026-12-17 (UTC), with `lake env lean` in a project with the pinned toolchain and Mathlib.
+Result:    exit code 0, no errors, no `sorry`; only style-linter warnings (deprecated push_neg,
+           unused simp arguments, unreachable tactics). Compile time about 20 s. Log: verification/lean_check.log.
+
+#print axioms (appended to a copy of the file):
+  'ramsey_K14_K14_P5' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+The file declares no axioms and uses neither `sorry` nor `native_decide`.
+
+Not yet formalized: the general theorems of the paper. The statement of Theorem 1.2 (only) is in
+ramsey_stars_path_main_statement.lean (statement only; the proof is `sorry`). Theorem 8.2 is not
+stated in Lean. A formalization of Theorem 5.2 (near-perfect matchings) is in progress.

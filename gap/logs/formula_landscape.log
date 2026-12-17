@@ -1,0 +1,7 @@
+gap triples with m <= 30: 261638; closed form vs criterion mismatches: 0
+distribution of R-(Sigma+m-2): {-8: 58, -7: 223, -6: 417, -5: 971, -4: 2107, -3: 5012, -2: 13946, -1: 58652, 0: 180252}
+characterisation [R = Sigma+m-2 iff k=2 or (2s+k >= m-3 and (m+Sigma odd or ell <= D*))]: failures 0
+window triples: 2580
+lower-bound method by sub-case: {'A (Vizing)': 45991, 'B1, N odd, ell<=E(j2+1) (Thm 4.3)': 62437, 'B2 (R=Sigma+j2; H-R at even N)': 38998, 'B1, N even (H-R)': 111632, 'B1, N odd, window W (open)': 2580}
+triples with R = Sigma+s+k (ZH lower bound attained): 442
+main range (5 <= m <= 16, m <= Sigma < (m-1)^2+3(m-1), 2<=k<=m-2, s+k>=m-2): 51049 triples; unified criterion vs Thm 1.1 / ZH(1) mismatches: 0

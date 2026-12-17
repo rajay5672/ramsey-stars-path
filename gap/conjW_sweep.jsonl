@@ -1,0 +1,530 @@
+{"L": 1, "parts": [2, 1], "N": 3, "D": 2, "Sigma": 2, "ell": 2, "result": "SAT", "ok": true, "time": 0.0, "conflicts": 0}
+{"L": 1, "parts": [4, 1], "N": 5, "D": 12, "Sigma": 4, "ell": 4, "result": "SAT", "ok": true, "time": 0.0, "conflicts": 0}
+{"L": 1, "parts": [3, 1, 1], "N": 5, "D": 6, "Sigma": 4, "ell": 4, "result": "SAT", "ok": true, "time": 0.0, "conflicts": 0}
+{"L": 1, "parts": [2, 2, 1], "N": 5, "D": 4, "Sigma": 4, "ell": 4, "result": "SAT", "ok": true, "time": 0.0, "conflicts": 0}
+{"L": 1, "parts": [2, 1, 1, 1], "N": 5, "D": 2, "Sigma": 4, "ell": 2, "result": "SAT", "ok": true, "time": 0.0, "conflicts": 0}
+{"L": 2, "parts": [3, 2], "N": 5, "D": 3, "Sigma": 3, "ell": 3, "result": "SAT", "ok": true, "time": 0.0, "conflicts": 0}
+{"L": 1, "parts": [5, 1, 1], "N": 7, "D": 20, "Sigma": 6, "ell": 6, "result": "SAT", "ok": true, "time": 0.0, "conflicts": 0}
+{"L": 1, "parts": [3, 3, 1], "N": 7, "D": 12, "Sigma": 6, "ell": 6, "result": "SAT", "ok": true, "time": 0.0, "conflicts": 0}
+{"L": 1, "parts": [4, 2, 1], "N": 7, "D": 14, "Sigma": 6, "ell": 6, "result": "SAT", "ok": true, "time": 0.008, "conflicts": 0}
+{"L": 1, "parts": [4, 1, 1, 1], "N": 7, "D": 12, "Sigma": 6, "ell": 6, "result": "SAT", "ok": true, "time": 0.002, "conflicts": 0}
+{"L": 1, "parts": [3, 2, 1, 1], "N": 7, "D": 8, "Sigma": 6, "ell": 6, "result": "SAT", "ok": true, "time": 0.002, "conflicts": 36}
+{"L": 1, "parts": [2, 2, 2, 1], "N": 7, "D": 6, "Sigma": 6, "ell": 6, "result": "SAT", "ok": true, "time": 0.002, "conflicts": 43}
+{"L": 1, "parts": [3, 1, 1, 1, 1], "N": 7, "D": 6, "Sigma": 6, "ell": 6, "result": "SAT", "ok": true, "time": 0.002, "conflicts": 9}
+{"L": 1, "parts": [2, 1, 1, 1, 1, 1], "N": 7, "D": 2, "Sigma": 6, "ell": 2, "result": "SAT", "ok": true, "time": 0.0, "conflicts": 0}
+{"L": 1, "parts": [2, 2, 1, 1, 1], "N": 7, "D": 4, "Sigma": 6, "ell": 4, "result": "SAT", "ok": true, "time": 0.002, "conflicts": 128}
+{"L": 2, "parts": [5, 2], "N": 7, "D": 15, "Sigma": 5, "ell": 5, "result": "SAT", "ok": true, "time": 0.002, "conflicts": 0}
+{"L": 3, "parts": [4, 3], "N": 7, "D": 4, "Sigma": 4, "ell": 4, "result": "SAT", "ok": true, "time": 0.0, "conflicts": 0}
+{"L": 2, "parts": [3, 2, 2], "N": 7, "D": 3, "Sigma": 5, "ell": 3, "result": "SAT", "ok": true, "time": 0.0, "conflicts": 48}
+{"L": 1, "parts": [4, 4, 1], "N": 9, "D": 24, "Sigma": 8, "ell": 8, "result": "SAT", "ok": true, "time": 0.004, "conflicts": 0}
+{"L": 1, "parts": [5, 3, 1], "N": 9, "D": 26, "Sigma": 8, "ell": 8, "result": "SAT", "ok": true, "time": 0.004, "conflicts": 0}
+{"L": 1, "parts": [4, 3, 1, 1], "N": 9, "D": 18, "Sigma": 8, "ell": 8, "result": "SAT", "ok": true, "time": 0.003, "conflicts": 107}
+{"L": 1, "parts": [5, 2, 1, 1], "N": 9, "D": 22, "Sigma": 8, "ell": 8, "result": "SAT", "ok": true, "time": 0.003, "conflicts": 100}
+{"L": 1, "parts": [4, 2, 2, 1], "N": 9, "D": 16, "Sigma": 8, "ell": 8, "result": "SAT", "ok": true, "time": 0.004, "conflicts": 164}
+{"L": 1, "parts": [3, 3, 2, 1], "N": 9, "D": 14, "Sigma": 8, "ell": 8, "result": "SAT", "ok": true, "time": 0.004, "conflicts": 212}
+{"L": 1, "parts": [5, 1, 1, 1, 1], "N": 9, "D": 20, "Sigma": 8, "ell": 8, "result": "SAT", "ok": true, "time": 0.003, "conflicts": 26}
+{"L": 1, "parts": [4, 2, 1, 1, 1], "N": 9, "D": 14, "Sigma": 8, "ell": 8, "result": "SAT", "ok": true, "time": 0.003, "conflicts": 87}
+{"L": 1, "parts": [3, 3, 1, 1, 1], "N": 9, "D": 12, "Sigma": 8, "ell": 8, "result": "SAT", "ok": true, "time": 0.005, "conflicts": 82}
+{"L": 1, "parts": [3, 2, 2, 1, 1], "N": 9, "D": 10, "Sigma": 8, "ell": 8, "result": "SAT", "ok": true, "time": 0.005, "conflicts": 122}
+{"L": 1, "parts": [4, 1, 1, 1, 1, 1], "N": 9, "D": 12, "Sigma": 8, "ell": 8, "result": "SAT", "ok": true, "time": 0.002, "conflicts": 70}
+{"L": 1, "parts": [2, 2, 2, 2, 1], "N": 9, "D": 8, "Sigma": 8, "ell": 8, "result": "SAT", "ok": true, "time": 0.002, "conflicts": 271}
+{"L": 1, "parts": [3, 2, 1, 1, 1, 1], "N": 9, "D": 8, "Sigma": 8, "ell": 8, "result": "SAT", "ok": true, "time": 0.004, "conflicts": 113}
+{"L": 1, "parts": [2, 2, 2, 1, 1, 1], "N": 9, "D": 6, "Sigma": 8, "ell": 6, "result": "SAT", "ok": true, "time": 0.007, "conflicts": 161}
+{"L": 2, "parts": [5, 2, 2], "N": 9, "D": 15, "Sigma": 7, "ell": 7, "result": "SAT", "ok": true, "time": 0.003, "conflicts": 19}
+{"L": 2, "parts": [4, 3, 2], "N": 9, "D": 11, "Sigma": 7, "ell": 7, "result": "SAT", "ok": true, "time": 0.002, "conflicts": 83}
+{"L": 2, "parts": [3, 2, 2, 2], "N": 9, "D": 3, "Sigma": 7, "ell": 3, "result": "SAT", "ok": true, "time": 0.002, "conflicts": 199}
+{"L": 3, "parts": [6, 3], "N": 9, "D": 18, "Sigma": 6, "ell": 6, "result": "SAT", "ok": true, "time": 0.003, "conflicts": 8}
+{"L": 4, "parts": [5, 4], "N": 9, "D": 5, "Sigma": 5, "ell": 5, "result": "SAT", "ok": true, "time": 0.003, "conflicts": 25}
+{"L": 1, "parts": [5, 5, 1], "N": 11, "D": 40, "Sigma": 10, "ell": 10, "result": "SAT", "ok": true, "time": 0.004, "conflicts": 0}
+{"L": 1, "parts": [5, 4, 1, 1], "N": 11, "D": 32, "Sigma": 10, "ell": 10, "result": "SAT", "ok": true, "time": 0.01, "conflicts": 668}
+{"L": 1, "parts": [5, 3, 2, 1], "N": 11, "D": 28, "Sigma": 10, "ell": 10, "result": "SAT", "ok": true, "time": 0.009, "conflicts": 629}
+{"L": 1, "parts": [4, 4, 2, 1], "N": 11, "D": 26, "Sigma": 10, "ell": 10, "result": "SAT", "ok": true, "time": 0.009, "conflicts": 670}
+{"L": 1, "parts": [4, 3, 3, 1], "N": 11, "D": 24, "Sigma": 10, "ell": 10, "result": "SAT", "ok": true, "time": 0.01, "conflicts": 592}
+{"L": 1, "parts": [5, 3, 1, 1, 1], "N": 11, "D": 26, "Sigma": 10, "ell": 10, "result": "SAT", "ok": true, "time": 0.006, "conflicts": 238}
+{"L": 1, "parts": [4, 4, 1, 1, 1], "N": 11, "D": 24, "Sigma": 10, "ell": 10, "result": "SAT", "ok": true, "time": 0.006, "conflicts": 386}
+{"L": 1, "parts": [5, 2, 2, 1, 1], "N": 11, "D": 24, "Sigma": 10, "ell": 10, "result": "SAT", "ok": true, "time": 0.002, "conflicts": 91}
+{"L": 1, "parts": [4, 3, 2, 1, 1], "N": 11, "D": 20, "Sigma": 10, "ell": 10, "result": "SAT", "ok": true, "time": 0.011, "conflicts": 333}
+{"L": 1, "parts": [3, 3, 3, 1, 1], "N": 11, "D": 18, "Sigma": 10, "ell": 10, "result": "SAT", "ok": true, "time": 0.018, "conflicts": 1006}
+{"L": 1, "parts": [4, 2, 2, 2, 1], "N": 11, "D": 18, "Sigma": 10, "ell": 10, "result": "SAT", "ok": true, "time": 0.009, "conflicts": 578}
+{"L": 1, "parts": [5, 2, 1, 1, 1, 1], "N": 11, "D": 22, "Sigma": 10, "ell": 10, "result": "SAT", "ok": true, "time": 0.005, "conflicts": 175}
+{"L": 1, "parts": [4, 3, 1, 1, 1, 1], "N": 11, "D": 18, "Sigma": 10, "ell": 10, "result": "SAT", "ok": true, "time": 0.005, "conflicts": 479}
+{"L": 1, "parts": [3, 3, 2, 2, 1], "N": 11, "D": 16, "Sigma": 10, "ell": 10, "result": "SAT", "ok": true, "time": 0.021, "conflicts": 1264}
+{"L": 1, "parts": [4, 2, 2, 1, 1, 1], "N": 11, "D": 16, "Sigma": 10, "ell": 10, "result": "SAT", "ok": true, "time": 0.01, "conflicts": 303}
+{"L": 1, "parts": [3, 3, 2, 1, 1, 1], "N": 11, "D": 14, "Sigma": 10, "ell": 10, "result": "SAT", "ok": true, "time": 0.008, "conflicts": 427}
+{"L": 1, "parts": [3, 2, 2, 2, 1, 1], "N": 11, "D": 12, "Sigma": 10, "ell": 10, "result": "SAT", "ok": true, "time": 0.009, "conflicts": 428}
+{"L": 2, "parts": [6, 3, 2], "N": 11, "D": 27, "Sigma": 9, "ell": 9, "result": "SAT", "ok": true, "time": 0.007, "conflicts": 83}
+{"L": 2, "parts": [5, 4, 2], "N": 11, "D": 23, "Sigma": 9, "ell": 9, "result": "SAT", "ok": true, "time": 0.007, "conflicts": 398}
+{"L": 2, "parts": [5, 2, 2, 2], "N": 11, "D": 15, "Sigma": 9, "ell": 9, "result": "SAT", "ok": true, "time": 0.006, "conflicts": 162}
+{"L": 2, "parts": [4, 3, 2, 2], "N": 11, "D": 11, "Sigma": 9, "ell": 9, "result": "SAT", "ok": true, "time": 0.008, "conflicts": 369}
+{"L": 1, "parts": [2, 2, 2, 2, 2, 1], "N": 11, "D": 10, "Sigma": 10, "ell": 10, "result": "SAT", "ok": true, "time": 0.036, "conflicts": 1736}
+{"L": 2, "parts": [3, 2, 2, 2, 2], "N": 11, "D": 3, "Sigma": 9, "ell": 3, "result": "SAT", "ok": true, "time": 0.007, "conflicts": 494}
+{"L": 2, "parts": [3, 3, 3, 2], "N": 11, "D": 9, "Sigma": 9, "ell": 9, "result": "SAT", "ok": true, "time": 0.011, "conflicts": 373}
+{"L": 3, "parts": [4, 4, 3], "N": 11, "D": 8, "Sigma": 8, "ell": 8, "result": "SAT", "ok": true, "time": 0.005, "conflicts": 196}
+{"L": 3, "parts": [5, 3, 3], "N": 11, "D": 10, "Sigma": 8, "ell": 8, "result": "SAT", "ok": true, "time": 0.005, "conflicts": 153}
+{"L": 4, "parts": [7, 4], "N": 11, "D": 21, "Sigma": 7, "ell": 7, "result": "SAT", "ok": true, "time": 0.002, "conflicts": 38}
+{"L": 5, "parts": [6, 5], "N": 11, "D": 6, "Sigma": 6, "ell": 6, "result": "SAT", "ok": true, "time": 0.002, "conflicts": 79}
+{"L": 1, "parts": [5, 5, 2, 1], "N": 13, "D": 42, "Sigma": 12, "ell": 12, "result": "SAT", "ok": true, "time": 0.011, "conflicts": 0}
+{"L": 1, "parts": [4, 4, 4, 1], "N": 13, "D": 36, "Sigma": 12, "ell": 12, "result": "SAT", "ok": true, "time": 0.007, "conflicts": 0}
+{"L": 1, "parts": [5, 4, 3, 1], "N": 13, "D": 38, "Sigma": 12, "ell": 12, "result": "SAT", "ok": true, "time": 0.018, "conflicts": 1008}
+{"L": 1, "parts": [5, 5, 1, 1, 1], "N": 13, "D": 40, "Sigma": 12, "ell": 12, "result": "SAT", "ok": true, "time": 0.012, "conflicts": 1043}
+{"L": 1, "parts": [5, 4, 2, 1, 1], "N": 13, "D": 34, "Sigma": 12, "ell": 12, "result": "SAT", "ok": true, "time": 0.012, "conflicts": 1027}
+{"L": 1, "parts": [5, 3, 3, 1, 1], "N": 13, "D": 32, "Sigma": 12, "ell": 12, "result": "SAT", "ok": true, "time": 0.013, "conflicts": 0}
+{"L": 1, "parts": [4, 4, 3, 1, 1], "N": 13, "D": 30, "Sigma": 12, "ell": 12, "result": "SAT", "ok": true, "time": 0.016, "conflicts": 0}
+{"L": 1, "parts": [5, 3, 2, 2, 1], "N": 13, "D": 30, "Sigma": 12, "ell": 12, "result": "SAT", "ok": true, "time": 0.008, "conflicts": 0}
+{"L": 1, "parts": [4, 4, 2, 2, 1], "N": 13, "D": 28, "Sigma": 12, "ell": 12, "result": "SAT", "ok": true, "time": 0.009, "conflicts": 0}
+{"L": 1, "parts": [4, 3, 3, 2, 1], "N": 13, "D": 26, "Sigma": 12, "ell": 12, "result": "SAT", "ok": true, "time": 0.019, "conflicts": 1014}
+{"L": 1, "parts": [3, 3, 3, 3, 1], "N": 13, "D": 24, "Sigma": 12, "ell": 12, "result": "SAT", "ok": true, "time": 0.021, "conflicts": 1006}
+{"L": 1, "parts": [5, 3, 2, 1, 1, 1], "N": 13, "D": 28, "Sigma": 12, "ell": 12, "result": "SAT", "ok": true, "time": 0.014, "conflicts": 367}
+{"L": 1, "parts": [5, 4, 1, 1, 1, 1], "N": 13, "D": 32, "Sigma": 12, "ell": 12, "result": "SAT", "ok": true, "time": 0.022, "conflicts": 697}
+{"L": 1, "parts": [4, 4, 2, 1, 1, 1], "N": 13, "D": 26, "Sigma": 12, "ell": 12, "result": "SAT", "ok": true, "time": 0.018, "conflicts": 855}
+{"L": 1, "parts": [4, 3, 3, 1, 1, 1], "N": 13, "D": 24, "Sigma": 12, "ell": 12, "result": "SAT", "ok": true, "time": 0.02, "conflicts": 1008}
+{"L": 1, "parts": [4, 3, 2, 2, 1, 1], "N": 13, "D": 22, "Sigma": 12, "ell": 12, "result": "SAT", "ok": true, "time": 0.012, "conflicts": 341}
+{"L": 1, "parts": [5, 2, 2, 2, 1, 1], "N": 13, "D": 26, "Sigma": 12, "ell": 12, "result": "SAT", "ok": true, "time": 0.021, "conflicts": 885}
+{"L": 1, "parts": [3, 3, 3, 2, 1, 1], "N": 13, "D": 20, "Sigma": 12, "ell": 12, "result": "SAT", "ok": true, "time": 0.013, "conflicts": 290}
+{"L": 1, "parts": [4, 2, 2, 2, 2, 1], "N": 13, "D": 20, "Sigma": 12, "ell": 12, "result": "SAT", "ok": true, "time": 0.013, "conflicts": 531}
+{"L": 2, "parts": [6, 5, 2], "N": 13, "D": 39, "Sigma": 11, "ell": 11, "result": "SAT", "ok": true, "time": 0.016, "conflicts": 1004}
+{"L": 1, "parts": [3, 3, 2, 2, 2, 1], "N": 13, "D": 18, "Sigma": 12, "ell": 12, "result": "SAT", "ok": true, "time": 0.023, "conflicts": 936}
+{"L": 2, "parts": [6, 3, 2, 2], "N": 13, "D": 27, "Sigma": 11, "ell": 11, "result": "SAT", "ok": true, "time": 0.012, "conflicts": 554}
+{"L": 2, "parts": [5, 4, 2, 2], "N": 13, "D": 23, "Sigma": 11, "ell": 11, "result": "SAT", "ok": true, "time": 0.016, "conflicts": 842}
+{"L": 2, "parts": [5, 3, 3, 2], "N": 13, "D": 21, "Sigma": 11, "ell": 11, "result": "SAT", "ok": true, "time": 0.012, "conflicts": 415}
+{"L": 2, "parts": [4, 4, 3, 2], "N": 13, "D": 19, "Sigma": 11, "ell": 11, "result": "SAT", "ok": true, "time": 0.01, "conflicts": 239}
+{"L": 2, "parts": [5, 2, 2, 2, 2], "N": 13, "D": 15, "Sigma": 11, "ell": 11, "result": "SAT", "ok": true, "time": 0.016, "conflicts": 754}
+{"L": 2, "parts": [3, 3, 3, 2, 2], "N": 13, "D": 9, "Sigma": 11, "ell": 9, "result": "SAT", "ok": true, "time": 0.016, "conflicts": 615}
+{"L": 2, "parts": [3, 2, 2, 2, 2, 2], "N": 13, "D": 3, "Sigma": 11, "ell": 3, "result": "SAT", "ok": true, "time": 0.005, "conflicts": 428}
+{"L": 2, "parts": [4, 3, 2, 2, 2], "N": 13, "D": 11, "Sigma": 11, "ell": 11, "result": "SAT", "ok": true, "time": 0.041, "conflicts": 2086}
+{"L": 3, "parts": [7, 3, 3], "N": 13, "D": 28, "Sigma": 10, "ell": 10, "result": "SAT", "ok": true, "time": 0.01, "conflicts": 460}
+{"L": 3, "parts": [5, 5, 3], "N": 13, "D": 20, "Sigma": 10, "ell": 10, "result": "SAT", "ok": true, "time": 0.018, "conflicts": 1190}
+{"L": 3, "parts": [6, 4, 3], "N": 13, "D": 22, "Sigma": 10, "ell": 10, "result": "SAT", "ok": true, "time": 0.02, "conflicts": 883}
+{"L": 4, "parts": [5, 4, 4], "N": 13, "D": 5, "Sigma": 9, "ell": 5, "result": "SAT", "ok": true, "time": 0.006, "conflicts": 330}
+{"L": 5, "parts": [8, 5], "N": 13, "D": 24, "Sigma": 8, "ell": 8, "result": "SAT", "ok": true, "time": 0.004, "conflicts": 0}
+{"L": 3, "parts": [4, 3, 3, 3], "N": 13, "D": 4, "Sigma": 10, "ell": 4, "result": "SAT", "ok": true, "time": 0.014, "conflicts": 888}
+{"L": 6, "parts": [7, 6], "N": 13, "D": 7, "Sigma": 7, "ell": 7, "result": "SAT", "ok": true, "time": 0.004, "conflicts": 216}
+{"L": 1, "parts": [5, 5, 4, 1], "N": 15, "D": 52, "Sigma": 14, "ell": 14, "result": "SAT", "ok": true, "time": 0.02, "conflicts": 1003}
+{"L": 1, "parts": [5, 5, 3, 1, 1], "N": 15, "D": 46, "Sigma": 14, "ell": 14, "result": "SAT", "ok": true, "time": 0.028, "conflicts": 1336}
+{"L": 1, "parts": [5, 4, 4, 1, 1], "N": 15, "D": 44, "Sigma": 14, "ell": 14, "result": "SAT", "ok": true, "time": 0.031, "conflicts": 1037}
+{"L": 1, "parts": [5, 5, 2, 2, 1], "N": 15, "D": 44, "Sigma": 14, "ell": 14, "result": "SAT", "ok": true, "time": 0.018, "conflicts": 1083}
+{"L": 1, "parts": [4, 4, 4, 2, 1], "N": 15, "D": 38, "Sigma": 14, "ell": 14, "result": "SAT", "ok": true, "time": 0.016, "conflicts": 0}
+{"L": 1, "parts": [5, 4, 3, 2, 1], "N": 15, "D": 40, "Sigma": 14, "ell": 14, "result": "SAT", "ok": true, "time": 0.016, "conflicts": 1013}
+{"L": 1, "parts": [5, 3, 3, 3, 1], "N": 15, "D": 38, "Sigma": 14, "ell": 14, "result": "SAT", "ok": true, "time": 0.0, "conflicts": 0}
+{"L": 1, "parts": [4, 4, 3, 3, 1], "N": 15, "D": 36, "Sigma": 14, "ell": 14, "result": "SAT", "ok": true, "time": 0.026, "conflicts": 0}
+{"L": 1, "parts": [5, 5, 2, 1, 1, 1], "N": 15, "D": 42, "Sigma": 14, "ell": 14, "result": "SAT", "ok": true, "time": 0.064, "conflicts": 2056}
+{"L": 1, "parts": [4, 4, 4, 1, 1, 1], "N": 15, "D": 36, "Sigma": 14, "ell": 14, "result": "SAT", "ok": true, "time": 0.016, "conflicts": 511}
+{"L": 1, "parts": [5, 4, 3, 1, 1, 1], "N": 15, "D": 38, "Sigma": 14, "ell": 14, "result": "SAT", "ok": true, "time": 0.069, "conflicts": 2694}
+{"L": 1, "parts": [5, 3, 3, 2, 1, 1], "N": 15, "D": 34, "Sigma": 14, "ell": 14, "result": "SAT", "ok": true, "time": 0.067, "conflicts": 2067}
+{"L": 1, "parts": [4, 4, 3, 2, 1, 1], "N": 15, "D": 32, "Sigma": 14, "ell": 14, "result": "SAT", "ok": true, "time": 0.051, "conflicts": 2569}
+{"L": 1, "parts": [5, 4, 2, 2, 1, 1], "N": 15, "D": 36, "Sigma": 14, "ell": 14, "result": "SAT", "ok": true, "time": 0.131, "conflicts": 2940}
+{"L": 1, "parts": [4, 3, 3, 3, 1, 1], "N": 15, "D": 30, "Sigma": 14, "ell": 14, "result": "SAT", "ok": true, "time": 0.03, "conflicts": 1323}
+{"L": 1, "parts": [5, 3, 2, 2, 2, 1], "N": 15, "D": 32, "Sigma": 14, "ell": 14, "result": "SAT", "ok": true, "time": 0.025, "conflicts": 1068}
+{"L": 1, "parts": [4, 3, 3, 2, 2, 1], "N": 15, "D": 28, "Sigma": 14, "ell": 14, "result": "SAT", "ok": true, "time": 0.026, "conflicts": 1008}
+{"L": 1, "parts": [4, 4, 2, 2, 2, 1], "N": 15, "D": 30, "Sigma": 14, "ell": 14, "result": "SAT", "ok": true, "time": 0.039, "conflicts": 1730}
+{"L": 1, "parts": [3, 3, 3, 3, 2, 1], "N": 15, "D": 26, "Sigma": 14, "ell": 14, "result": "SAT", "ok": true, "time": 0.025, "conflicts": 1015}
+{"L": 2, "parts": [6, 5, 2, 2], "N": 15, "D": 39, "Sigma": 13, "ell": 13, "result": "SAT", "ok": true, "time": 0.022, "conflicts": 433}
+{"L": 2, "parts": [6, 4, 3, 2], "N": 15, "D": 35, "Sigma": 13, "ell": 13, "result": "SAT", "ok": true, "time": 0.024, "conflicts": 1021}
+{"L": 2, "parts": [5, 4, 4, 2], "N": 15, "D": 31, "Sigma": 13, "ell": 13, "result": "SAT", "ok": true, "time": 0.034, "conflicts": 2021}
+{"L": 2, "parts": [6, 3, 2, 2, 2], "N": 15, "D": 27, "Sigma": 13, "ell": 13, "result": "SAT", "ok": true, "time": 0.024, "conflicts": 1124}
+{"L": 2, "parts": [5, 5, 3, 2], "N": 15, "D": 33, "Sigma": 13, "ell": 13, "result": "SAT", "ok": true, "time": 0.1, "conflicts": 2685}
+{"L": 2, "parts": [5, 3, 3, 2, 2], "N": 15, "D": 21, "Sigma": 13, "ell": 13, "result": "SAT", "ok": true, "time": 0.03, "conflicts": 1316}
+{"L": 2, "parts": [5, 4, 2, 2, 2], "N": 15, "D": 23, "Sigma": 13, "ell": 13, "result": "SAT", "ok": true, "time": 0.067, "conflicts": 3490}
+{"L": 2, "parts": [4, 3, 3, 3, 2], "N": 15, "D": 17, "Sigma": 13, "ell": 13, "result": "SAT", "ok": true, "time": 0.036, "conflicts": 1835}
+{"L": 2, "parts": [4, 4, 3, 2, 2], "N": 15, "D": 19, "Sigma": 13, "ell": 13, "result": "SAT", "ok": true, "time": 0.1, "conflicts": 3610}
+{"L": 2, "parts": [4, 3, 2, 2, 2, 2], "N": 15, "D": 11, "Sigma": 13, "ell": 11, "result": "SAT", "ok": true, "time": 0.028, "conflicts": 707}
+{"L": 2, "parts": [3, 3, 3, 2, 2, 2], "N": 15, "D": 9, "Sigma": 13, "ell": 9, "result": "SAT", "ok": true, "time": 0.022, "conflicts": 703}
+{"L": 2, "parts": [5, 2, 2, 2, 2, 2], "N": 15, "D": 15, "Sigma": 13, "ell": 13, "result": "SAT", "ok": true, "time": 0.102, "conflicts": 3116}
+{"L": 3, "parts": [7, 5, 3], "N": 15, "D": 38, "Sigma": 12, "ell": 12, "result": "SAT", "ok": true, "time": 0.015, "conflicts": 709}
+{"L": 3, "parts": [6, 6, 3], "N": 15, "D": 36, "Sigma": 12, "ell": 12, "result": "SAT", "ok": true, "time": 0.012, "conflicts": 698}
+{"L": 3, "parts": [6, 3, 3, 3], "N": 15, "D": 18, "Sigma": 12, "ell": 12, "result": "SAT", "ok": true, "time": 0.046, "conflicts": 2065}
+{"L": 3, "parts": [5, 4, 3, 3], "N": 15, "D": 14, "Sigma": 12, "ell": 12, "result": "SAT", "ok": true, "time": 0.112, "conflicts": 3751}
+{"L": 3, "parts": [4, 4, 4, 3], "N": 15, "D": 12, "Sigma": 12, "ell": 12, "result": "SAT", "ok": true, "time": 0.101, "conflicts": 2797}
+{"L": 4, "parts": [6, 5, 4], "N": 15, "D": 17, "Sigma": 11, "ell": 11, "result": "SAT", "ok": true, "time": 0.01, "conflicts": 829}
+{"L": 6, "parts": [9, 6], "N": 15, "D": 27, "Sigma": 9, "ell": 9, "result": "SAT", "ok": true, "time": 0.016, "conflicts": 447}
+{"L": 7, "parts": [8, 7], "N": 15, "D": 8, "Sigma": 8, "ell": 8, "result": "SAT", "ok": true, "time": 0.0, "conflicts": 0}
+{"L": 4, "parts": [7, 4, 4], "N": 15, "D": 21, "Sigma": 11, "ell": 11, "result": "SAT", "ok": true, "time": 0.088, "conflicts": 2713}
+{"L": 1, "parts": [5, 5, 5, 1, 1], "N": 17, "D": 60, "Sigma": 16, "ell": 16, "result": "SAT", "ok": true, "time": 0.048, "conflicts": 1005}
+{"L": 1, "parts": [5, 5, 4, 2, 1], "N": 17, "D": 54, "Sigma": 16, "ell": 16, "result": "SAT", "ok": true, "time": 0.044, "conflicts": 1009}
+{"L": 1, "parts": [5, 5, 3, 3, 1], "N": 17, "D": 52, "Sigma": 16, "ell": 16, "result": "SAT", "ok": true, "time": 0.128, "conflicts": 2638}
+{"L": 1, "parts": [5, 4, 4, 3, 1], "N": 17, "D": 50, "Sigma": 16, "ell": 16, "result": "SAT", "ok": true, "time": 0.112, "conflicts": 2636}
+{"L": 1, "parts": [4, 4, 4, 4, 1], "N": 17, "D": 48, "Sigma": 16, "ell": 16, "result": "SAT", "ok": true, "time": 0.041, "conflicts": 1019}
+{"L": 1, "parts": [5, 5, 4, 1, 1, 1], "N": 17, "D": 52, "Sigma": 16, "ell": 16, "result": "SAT", "ok": true, "time": 0.048, "conflicts": 1107}
+{"L": 1, "parts": [5, 5, 3, 2, 1, 1], "N": 17, "D": 48, "Sigma": 16, "ell": 16, "result": "SAT", "ok": true, "time": 0.047, "conflicts": 1734}
+{"L": 1, "parts": [5, 4, 4, 2, 1, 1], "N": 17, "D": 46, "Sigma": 16, "ell": 16, "result": "SAT", "ok": true, "time": 0.044, "conflicts": 1004}
+{"L": 1, "parts": [4, 4, 4, 3, 1, 1], "N": 17, "D": 42, "Sigma": 16, "ell": 16, "result": "SAT", "ok": true, "time": 0.038, "conflicts": 1024}
+{"L": 1, "parts": [5, 4, 3, 3, 1, 1], "N": 17, "D": 44, "Sigma": 16, "ell": 16, "result": "SAT", "ok": true, "time": 0.07, "conflicts": 2075}
+{"L": 1, "parts": [5, 4, 3, 2, 2, 1], "N": 17, "D": 42, "Sigma": 16, "ell": 16, "result": "SAT", "ok": true, "time": 0.052, "conflicts": 2290}
+{"L": 1, "parts": [5, 5, 2, 2, 2, 1], "N": 17, "D": 46, "Sigma": 16, "ell": 16, "result": "SAT", "ok": true, "time": 0.077, "conflicts": 2407}
+{"L": 1, "parts": [5, 3, 3, 3, 2, 1], "N": 17, "D": 40, "Sigma": 16, "ell": 16, "result": "SAT", "ok": true, "time": 0.028, "conflicts": 1024}
+{"L": 1, "parts": [4, 4, 3, 3, 2, 1], "N": 17, "D": 38, "Sigma": 16, "ell": 16, "result": "SAT", "ok": true, "time": 0.036, "conflicts": 1094}
+{"L": 1, "parts": [4, 4, 4, 2, 2, 1], "N": 17, "D": 40, "Sigma": 16, "ell": 16, "result": "SAT", "ok": true, "time": 0.108, "conflicts": 3923}
+{"L": 1, "parts": [4, 3, 3, 3, 3, 1], "N": 17, "D": 36, "Sigma": 16, "ell": 16, "result": "SAT", "ok": true, "time": 0.036, "conflicts": 1160}
+{"L": 2, "parts": [6, 6, 3, 2], "N": 17, "D": 51, "Sigma": 15, "ell": 15, "result": "SAT", "ok": true, "time": 0.029, "conflicts": 1155}
+{"L": 2, "parts": [6, 5, 4, 2], "N": 17, "D": 47, "Sigma": 15, "ell": 15, "result": "SAT", "ok": true, "time": 0.036, "conflicts": 1196}
+{"L": 2, "parts": [6, 5, 2, 2, 2], "N": 17, "D": 39, "Sigma": 15, "ell": 15, "result": "SAT", "ok": true, "time": 0.033, "conflicts": 1375}
+{"L": 2, "parts": [5, 5, 5, 2], "N": 17, "D": 45, "Sigma": 15, "ell": 15, "result": "SAT", "ok": true, "time": 0.049, "conflicts": 2125}
+{"L": 2, "parts": [5, 5, 3, 2, 2], "N": 17, "D": 33, "Sigma": 15, "ell": 15, "result": "SAT", "ok": true, "time": 0.053, "conflicts": 1477}
+{"L": 2, "parts": [6, 4, 3, 2, 2], "N": 17, "D": 35, "Sigma": 15, "ell": 15, "result": "SAT", "ok": true, "time": 0.073, "conflicts": 2220}
+{"L": 2, "parts": [5, 4, 4, 2, 2], "N": 17, "D": 31, "Sigma": 15, "ell": 15, "result": "SAT", "ok": true, "time": 0.045, "conflicts": 1024}
+{"L": 2, "parts": [6, 3, 3, 3, 2], "N": 17, "D": 33, "Sigma": 15, "ell": 15, "result": "SAT", "ok": true, "time": 0.161, "conflicts": 3894}
+{"L": 2, "parts": [4, 4, 4, 3, 2], "N": 17, "D": 27, "Sigma": 15, "ell": 15, "result": "SAT", "ok": true, "time": 0.038, "conflicts": 1321}
+{"L": 2, "parts": [5, 4, 3, 3, 2], "N": 17, "D": 29, "Sigma": 15, "ell": 15, "result": "SAT", "ok": true, "time": 0.185, "conflicts": 3591}
+{"L": 2, "parts": [6, 3, 2, 2, 2, 2], "N": 17, "D": 27, "Sigma": 15, "ell": 15, "result": "SAT", "ok": true, "time": 0.039, "conflicts": 1271}
+{"L": 2, "parts": [5, 3, 3, 2, 2, 2], "N": 17, "D": 21, "Sigma": 15, "ell": 15, "result": "SAT", "ok": true, "time": 0.028, "conflicts": 1000}
+{"L": 2, "parts": [4, 4, 3, 2, 2, 2], "N": 17, "D": 19, "Sigma": 15, "ell": 15, "result": "SAT", "ok": true, "time": 0.129, "conflicts": 4000}
+{"L": 2, "parts": [5, 4, 2, 2, 2, 2], "N": 17, "D": 23, "Sigma": 15, "ell": 15, "result": "SAT", "ok": true, "time": 0.201, "conflicts": 6649}
+{"L": 2, "parts": [3, 3, 3, 3, 3, 2], "N": 17, "D": 15, "Sigma": 15, "ell": 15, "result": "SAT", "ok": true, "time": 0.141, "conflicts": 2757}
+{"L": 3, "parts": [7, 7, 3], "N": 17, "D": 56, "Sigma": 14, "ell": 14, "result": "SAT", "ok": true, "time": 0.047, "conflicts": 2047}
+{"L": 3, "parts": [7, 4, 3, 3], "N": 17, "D": 32, "Sigma": 14, "ell": 14, "result": "SAT", "ok": true, "time": 0.044, "conflicts": 1071}
+{"L": 2, "parts": [4, 3, 3, 3, 2, 2], "N": 17, "D": 17, "Sigma": 15, "ell": 15, "result": "SAT", "ok": true, "time": 0.256, "conflicts": 10348}
+{"L": 3, "parts": [6, 5, 3, 3], "N": 17, "D": 28, "Sigma": 14, "ell": 14, "result": "SAT", "ok": true, "time": 0.044, "conflicts": 1610}
+{"L": 3, "parts": [5, 5, 4, 3], "N": 17, "D": 24, "Sigma": 14, "ell": 14, "result": "SAT", "ok": true, "time": 0.036, "conflicts": 521}
+{"L": 3, "parts": [6, 4, 4, 3], "N": 17, "D": 26, "Sigma": 14, "ell": 14, "result": "SAT", "ok": true, "time": 0.105, "conflicts": 5671}
+{"L": 3, "parts": [4, 4, 3, 3, 3], "N": 17, "D": 8, "Sigma": 14, "ell": 8, "result": "SAT", "ok": true, "time": 0.032, "conflicts": 750}
+{"L": 3, "parts": [5, 3, 3, 3, 3], "N": 17, "D": 10, "Sigma": 14, "ell": 10, "result": "SAT", "ok": true, "time": 0.078, "conflicts": 2677}
+{"L": 4, "parts": [8, 5, 4], "N": 17, "D": 37, "Sigma": 13, "ell": 13, "result": "SAT", "ok": true, "time": 0.024, "conflicts": 1068}
+{"L": 4, "parts": [7, 6, 4], "N": 17, "D": 33, "Sigma": 13, "ell": 13, "result": "SAT", "ok": true, "time": 0.016, "conflicts": 336}
+{"L": 4, "parts": [5, 4, 4, 4], "N": 17, "D": 5, "Sigma": 13, "ell": 5, "result": "SAT", "ok": true, "time": 0.018, "conflicts": 712}
+{"L": 5, "parts": [6, 6, 5], "N": 17, "D": 12, "Sigma": 12, "ell": 12, "result": "SAT", "ok": true, "time": 0.122, "conflicts": 4246}
+{"L": 5, "parts": [7, 5, 5], "N": 17, "D": 14, "Sigma": 12, "ell": 12, "result": "SAT", "ok": true, "time": 0.146, "conflicts": 4307}
+{"L": 7, "parts": [10, 7], "N": 17, "D": 30, "Sigma": 10, "ell": 10, "result": "SAT", "ok": true, "time": 0.017, "conflicts": 1073}
+{"L": 8, "parts": [9, 8], "N": 17, "D": 9, "Sigma": 9, "ell": 9, "result": "SAT", "ok": true, "time": 0.016, "conflicts": 1086}
+{"L": 1, "parts": [5, 5, 5, 3, 1], "N": 19, "D": 66, "Sigma": 18, "ell": 18, "result": "SAT", "ok": true, "time": 0.032, "conflicts": 1020}
+{"L": 1, "parts": [5, 5, 4, 4, 1], "N": 19, "D": 64, "Sigma": 18, "ell": 18, "result": "SAT", "ok": true, "time": 0.042, "conflicts": 1045}
+{"L": 1, "parts": [5, 5, 5, 2, 1, 1], "N": 19, "D": 62, "Sigma": 18, "ell": 18, "result": "SAT", "ok": true, "time": 0.04, "conflicts": 1018}
+{"L": 1, "parts": [5, 4, 4, 4, 1, 1], "N": 19, "D": 56, "Sigma": 18, "ell": 18, "result": "SAT", "ok": true, "time": 0.047, "conflicts": 1018}
+{"L": 1, "parts": [5, 5, 4, 3, 1, 1], "N": 19, "D": 58, "Sigma": 18, "ell": 18, "result": "SAT", "ok": true, "time": 0.08, "conflicts": 2058}
+{"L": 1, "parts": [5, 5, 4, 2, 2, 1], "N": 19, "D": 56, "Sigma": 18, "ell": 18, "result": "SAT", "ok": true, "time": 0.03, "conflicts": 1064}
+{"L": 1, "parts": [5, 5, 3, 3, 2, 1], "N": 19, "D": 54, "Sigma": 18, "ell": 18, "result": "SAT", "ok": true, "time": 0.032, "conflicts": 1035}
+{"L": 1, "parts": [5, 4, 4, 3, 2, 1], "N": 19, "D": 52, "Sigma": 18, "ell": 18, "result": "SAT", "ok": true, "time": 0.058, "conflicts": 1025}
+{"L": 1, "parts": [5, 4, 3, 3, 3, 1], "N": 19, "D": 50, "Sigma": 18, "ell": 18, "result": "SAT", "ok": true, "time": 0.051, "conflicts": 1052}
+{"L": 1, "parts": [4, 4, 4, 4, 2, 1], "N": 19, "D": 50, "Sigma": 18, "ell": 18, "result": "SAT", "ok": true, "time": 0.112, "conflicts": 2193}
+{"L": 1, "parts": [4, 4, 4, 3, 3, 1], "N": 19, "D": 48, "Sigma": 18, "ell": 18, "result": "SAT", "ok": true, "time": 0.063, "conflicts": 2073}
+{"L": 2, "parts": [6, 6, 5, 2], "N": 19, "D": 63, "Sigma": 17, "ell": 17, "result": "SAT", "ok": true, "time": 0.313, "conflicts": 9810}
+{"L": 2, "parts": [6, 6, 3, 2, 2], "N": 19, "D": 51, "Sigma": 17, "ell": 17, "result": "SAT", "ok": true, "time": 0.272, "conflicts": 5420}
+{"L": 2, "parts": [5, 5, 5, 2, 2], "N": 19, "D": 45, "Sigma": 17, "ell": 17, "result": "SAT", "ok": true, "time": 0.041, "conflicts": 1091}
+{"L": 2, "parts": [6, 5, 4, 2, 2], "N": 19, "D": 47, "Sigma": 17, "ell": 17, "result": "SAT", "ok": true, "time": 0.085, "conflicts": 2336}
+{"L": 2, "parts": [6, 5, 3, 3, 2], "N": 19, "D": 45, "Sigma": 17, "ell": 17, "result": "SAT", "ok": true, "time": 0.062, "conflicts": 2190}
+{"L": 2, "parts": [5, 5, 4, 3, 2], "N": 19, "D": 41, "Sigma": 17, "ell": 17, "result": "SAT", "ok": true, "time": 0.197, "conflicts": 5957}
+{"L": 2, "parts": [6, 4, 4, 3, 2], "N": 19, "D": 43, "Sigma": 17, "ell": 17, "result": "SAT", "ok": true, "time": 0.257, "conflicts": 6862}
+{"L": 2, "parts": [5, 4, 4, 4, 2], "N": 19, "D": 39, "Sigma": 17, "ell": 17, "result": "SAT", "ok": true, "time": 0.04, "conflicts": 1188}
+{"L": 2, "parts": [6, 4, 3, 2, 2, 2], "N": 19, "D": 35, "Sigma": 17, "ell": 17, "result": "SAT", "ok": true, "time": 0.197, "conflicts": 5818}
+{"L": 2, "parts": [6, 5, 2, 2, 2, 2], "N": 19, "D": 39, "Sigma": 17, "ell": 17, "result": "SAT", "ok": true, "time": 0.302, "conflicts": 9175}
+{"L": 2, "parts": [5, 5, 3, 2, 2, 2], "N": 19, "D": 33, "Sigma": 17, "ell": 17, "result": "SAT", "ok": true, "time": 0.095, "conflicts": 2141}
+{"L": 2, "parts": [6, 3, 3, 3, 2, 2], "N": 19, "D": 33, "Sigma": 17, "ell": 17, "result": "SAT", "ok": true, "time": 0.142, "conflicts": 2559}
+{"L": 2, "parts": [5, 4, 4, 2, 2, 2], "N": 19, "D": 31, "Sigma": 17, "ell": 17, "result": "SAT", "ok": true, "time": 0.523, "conflicts": 15910}
+{"L": 2, "parts": [5, 4, 3, 3, 2, 2], "N": 19, "D": 29, "Sigma": 17, "ell": 17, "result": "SAT", "ok": true, "time": 0.449, "conflicts": 11967}
+{"L": 2, "parts": [5, 3, 3, 3, 3, 2], "N": 19, "D": 27, "Sigma": 17, "ell": 17, "result": "SAT", "ok": true, "time": 0.149, "conflicts": 4003}
+{"L": 2, "parts": [4, 4, 3, 3, 3, 2], "N": 19, "D": 25, "Sigma": 17, "ell": 17, "result": "SAT", "ok": true, "time": 0.364, "conflicts": 11336}
+{"L": 2, "parts": [4, 4, 4, 3, 2, 2], "N": 19, "D": 27, "Sigma": 17, "ell": 17, "result": "SAT", "ok": true, "time": 0.623, "conflicts": 26871}
+{"L": 3, "parts": [7, 6, 3, 3], "N": 19, "D": 46, "Sigma": 16, "ell": 16, "result": "SAT", "ok": true, "time": 0.056, "conflicts": 1919}
+{"L": 3, "parts": [7, 5, 4, 3], "N": 19, "D": 42, "Sigma": 16, "ell": 16, "result": "SAT", "ok": true, "time": 0.12, "conflicts": 2602}
+{"L": 3, "parts": [6, 6, 4, 3], "N": 19, "D": 40, "Sigma": 16, "ell": 16, "result": "SAT", "ok": true, "time": 0.116, "conflicts": 2893}
+{"L": 3, "parts": [7, 3, 3, 3, 3], "N": 19, "D": 28, "Sigma": 16, "ell": 16, "result": "SAT", "ok": true, "time": 0.059, "conflicts": 2341}
+{"L": 3, "parts": [6, 5, 5, 3], "N": 19, "D": 38, "Sigma": 16, "ell": 16, "result": "SAT", "ok": true, "time": 0.192, "conflicts": 5044}
+{"L": 3, "parts": [6, 4, 3, 3, 3], "N": 19, "D": 22, "Sigma": 16, "ell": 16, "result": "SAT", "ok": true, "time": 0.161, "conflicts": 6899}
+{"L": 3, "parts": [5, 5, 3, 3, 3], "N": 19, "D": 20, "Sigma": 16, "ell": 16, "result": "SAT", "ok": true, "time": 0.216, "conflicts": 5892}
+{"L": 3, "parts": [5, 4, 4, 3, 3], "N": 19, "D": 18, "Sigma": 16, "ell": 16, "result": "SAT", "ok": true, "time": 0.395, "conflicts": 12081}
+{"L": 3, "parts": [4, 3, 3, 3, 3, 3], "N": 19, "D": 4, "Sigma": 16, "ell": 4, "result": "SAT", "ok": true, "time": 0.05, "conflicts": 3061}
+{"L": 4, "parts": [8, 7, 4], "N": 19, "D": 53, "Sigma": 15, "ell": 15, "result": "SAT", "ok": true, "time": 0.048, "conflicts": 1151}
+{"L": 4, "parts": [7, 4, 4, 4], "N": 19, "D": 21, "Sigma": 15, "ell": 15, "result": "SAT", "ok": true, "time": 0.111, "conflicts": 2941}
+{"L": 4, "parts": [6, 5, 4, 4], "N": 19, "D": 17, "Sigma": 15, "ell": 15, "result": "SAT", "ok": true, "time": 0.095, "conflicts": 2699}
+{"L": 3, "parts": [4, 4, 4, 4, 3], "N": 19, "D": 16, "Sigma": 16, "ell": 16, "result": "SAT", "ok": true, "time": 0.559, "conflicts": 14318}
+{"L": 5, "parts": [9, 5, 5], "N": 19, "D": 36, "Sigma": 14, "ell": 14, "result": "SAT", "ok": true, "time": 0.027, "conflicts": 1113}
+{"L": 5, "parts": [8, 6, 5], "N": 19, "D": 30, "Sigma": 14, "ell": 14, "result": "SAT", "ok": true, "time": 0.051, "conflicts": 2246}
+{"L": 5, "parts": [7, 7, 5], "N": 19, "D": 28, "Sigma": 14, "ell": 14, "result": "SAT", "ok": true, "time": 0.059, "conflicts": 2177}
+{"L": 6, "parts": [7, 6, 6], "N": 19, "D": 7, "Sigma": 13, "ell": 7, "result": "SAT", "ok": true, "time": 0.012, "conflicts": 713}
+{"L": 8, "parts": [11, 8], "N": 19, "D": 33, "Sigma": 11, "ell": 11, "result": "SAT", "ok": true, "time": 0.045, "conflicts": 2155}
+{"L": 1, "parts": [5, 5, 5, 5, 1], "N": 21, "D": 80, "Sigma": 20, "ell": 20, "result": "SAT", "ok": true, "time": 0.094, "conflicts": 2051}
+{"L": 1, "parts": [5, 5, 5, 4, 1, 1], "N": 21, "D": 72, "Sigma": 20, "ell": 20, "result": "SAT", "ok": true, "time": 0.46, "conflicts": 10628}
+{"L": 4, "parts": [5, 5, 5, 4], "N": 19, "D": 15, "Sigma": 15, "ell": 15, "result": "SAT", "ok": true, "time": 0.791, "conflicts": 30986}
+{"L": 1, "parts": [5, 5, 4, 4, 2, 1], "N": 21, "D": 66, "Sigma": 20, "ell": 20, "result": "SAT", "ok": true, "time": 0.064, "conflicts": 1156}
+{"L": 1, "parts": [5, 5, 5, 3, 2, 1], "N": 21, "D": 68, "Sigma": 20, "ell": 20, "result": "SAT", "ok": true, "time": 0.111, "conflicts": 2175}
+{"L": 1, "parts": [5, 5, 4, 3, 3, 1], "N": 21, "D": 64, "Sigma": 20, "ell": 20, "result": "SAT", "ok": true, "time": 0.048, "conflicts": 1156}
+{"L": 1, "parts": [4, 4, 4, 4, 4, 1], "N": 21, "D": 60, "Sigma": 20, "ell": 20, "result": "SAT", "ok": true, "time": 0.073, "conflicts": 1663}
+{"L": 1, "parts": [5, 4, 4, 4, 3, 1], "N": 21, "D": 62, "Sigma": 20, "ell": 20, "result": "SAT", "ok": true, "time": 0.099, "conflicts": 1400}
+{"L": 2, "parts": [6, 6, 4, 3, 2], "N": 21, "D": 59, "Sigma": 19, "ell": 19, "result": "SAT", "ok": true, "time": 0.074, "conflicts": 2091}
+{"L": 2, "parts": [6, 6, 5, 2, 2], "N": 21, "D": 63, "Sigma": 19, "ell": 19, "result": "SAT", "ok": true, "time": 0.11, "conflicts": 2173}
+{"L": 2, "parts": [6, 5, 5, 3, 2], "N": 21, "D": 57, "Sigma": 19, "ell": 19, "result": "SAT", "ok": true, "time": 0.069, "conflicts": 1421}
+{"L": 2, "parts": [5, 5, 5, 4, 2], "N": 21, "D": 53, "Sigma": 19, "ell": 19, "result": "SAT", "ok": true, "time": 0.095, "conflicts": 2340}
+{"L": 2, "parts": [6, 5, 4, 4, 2], "N": 21, "D": 55, "Sigma": 19, "ell": 19, "result": "SAT", "ok": true, "time": 0.633, "conflicts": 20595}
+{"L": 2, "parts": [6, 6, 3, 2, 2, 2], "N": 21, "D": 51, "Sigma": 19, "ell": 19, "result": "SAT", "ok": true, "time": 0.617, "conflicts": 19020}
+{"L": 2, "parts": [5, 5, 5, 2, 2, 2], "N": 21, "D": 45, "Sigma": 19, "ell": 19, "result": "SAT", "ok": true, "time": 0.166, "conflicts": 2128}
+{"L": 2, "parts": [6, 5, 4, 2, 2, 2], "N": 21, "D": 47, "Sigma": 19, "ell": 19, "result": "SAT", "ok": true, "time": 0.459, "conflicts": 11407}
+{"L": 2, "parts": [6, 5, 3, 3, 2, 2], "N": 21, "D": 45, "Sigma": 19, "ell": 19, "result": "SAT", "ok": true, "time": 0.501, "conflicts": 13477}
+{"L": 2, "parts": [6, 4, 4, 3, 2, 2], "N": 21, "D": 43, "Sigma": 19, "ell": 19, "result": "SAT", "ok": true, "time": 0.38, "conflicts": 11310}
+{"L": 2, "parts": [5, 4, 4, 4, 2, 2], "N": 21, "D": 39, "Sigma": 19, "ell": 19, "result": "SAT", "ok": true, "time": 0.576, "conflicts": 13406}
+{"L": 2, "parts": [5, 5, 4, 3, 2, 2], "N": 21, "D": 41, "Sigma": 19, "ell": 19, "result": "SAT", "ok": true, "time": 0.803, "conflicts": 23646}
+{"L": 2, "parts": [5, 5, 3, 3, 3, 2], "N": 21, "D": 39, "Sigma": 19, "ell": 19, "result": "SAT", "ok": true, "time": 0.772, "conflicts": 25954}
+{"L": 2, "parts": [6, 4, 3, 3, 3, 2], "N": 21, "D": 41, "Sigma": 19, "ell": 19, "result": "SAT", "ok": true, "time": 1.164, "conflicts": 33493}
+{"L": 2, "parts": [5, 4, 4, 3, 3, 2], "N": 21, "D": 37, "Sigma": 19, "ell": 19, "result": "SAT", "ok": true, "time": 0.98, "conflicts": 25533}
+{"L": 3, "parts": [7, 7, 4, 3], "N": 21, "D": 60, "Sigma": 18, "ell": 18, "result": "SAT", "ok": true, "time": 0.224, "conflicts": 4031}
+{"L": 2, "parts": [4, 4, 4, 4, 3, 2], "N": 21, "D": 35, "Sigma": 19, "ell": 19, "result": "SAT", "ok": true, "time": 1.257, "conflicts": 35161}
+{"L": 3, "parts": [6, 6, 6, 3], "N": 21, "D": 54, "Sigma": 18, "ell": 18, "result": "SAT", "ok": true, "time": 0.045, "conflicts": 1010}
+{"L": 3, "parts": [7, 6, 5, 3], "N": 21, "D": 56, "Sigma": 18, "ell": 18, "result": "SAT", "ok": true, "time": 0.53, "conflicts": 15983}
+{"L": 3, "parts": [7, 5, 3, 3, 3], "N": 21, "D": 38, "Sigma": 18, "ell": 18, "result": "SAT", "ok": true, "time": 0.294, "conflicts": 9579}
+{"L": 3, "parts": [6, 6, 3, 3, 3], "N": 21, "D": 36, "Sigma": 18, "ell": 18, "result": "SAT", "ok": true, "time": 0.253, "conflicts": 5691}
+{"L": 3, "parts": [7, 4, 4, 3, 3], "N": 21, "D": 36, "Sigma": 18, "ell": 18, "result": "SAT", "ok": true, "time": 0.352, "conflicts": 5922}
+{"L": 3, "parts": [5, 5, 5, 3, 3], "N": 21, "D": 30, "Sigma": 18, "ell": 18, "result": "SAT", "ok": true, "time": 0.473, "conflicts": 13786}
+{"L": 3, "parts": [6, 5, 4, 3, 3], "N": 21, "D": 32, "Sigma": 18, "ell": 18, "result": "SAT", "ok": true, "time": 0.792, "conflicts": 28920}
+{"L": 3, "parts": [6, 4, 4, 4, 3], "N": 21, "D": 30, "Sigma": 18, "ell": 18, "result": "SAT", "ok": true, "time": 0.478, "conflicts": 13614}
+{"L": 3, "parts": [5, 5, 4, 4, 3], "N": 21, "D": 28, "Sigma": 18, "ell": 18, "result": "SAT", "ok": true, "time": 1.235, "conflicts": 29527}
+{"L": 3, "parts": [6, 3, 3, 3, 3, 3], "N": 21, "D": 18, "Sigma": 18, "ell": 18, "result": "SAT", "ok": true, "time": 1.287, "conflicts": 34654}
+{"L": 3, "parts": [4, 4, 4, 3, 3, 3], "N": 21, "D": 12, "Sigma": 18, "ell": 12, "result": "SAT", "ok": true, "time": 0.152, "conflicts": 3323}
+{"L": 3, "parts": [5, 4, 3, 3, 3, 3], "N": 21, "D": 14, "Sigma": 18, "ell": 14, "result": "SAT", "ok": true, "time": 0.531, "conflicts": 15529}
+{"L": 4, "parts": [8, 5, 4, 4], "N": 21, "D": 37, "Sigma": 17, "ell": 17, "result": "SAT", "ok": true, "time": 0.224, "conflicts": 5829}
+{"L": 4, "parts": [7, 6, 4, 4], "N": 21, "D": 33, "Sigma": 17, "ell": 17, "result": "SAT", "ok": true, "time": 0.223, "conflicts": 4279}
+{"L": 4, "parts": [7, 5, 5, 4], "N": 21, "D": 31, "Sigma": 17, "ell": 17, "result": "SAT", "ok": true, "time": 0.183, "conflicts": 2767}
+{"L": 4, "parts": [5, 4, 4, 4, 4], "N": 21, "D": 5, "Sigma": 17, "ell": 5, "result": "SAT", "ok": true, "time": 0.081, "conflicts": 3021}
+{"L": 4, "parts": [6, 6, 5, 4], "N": 21, "D": 29, "Sigma": 17, "ell": 17, "result": "SAT", "ok": true, "time": 0.374, "conflicts": 11878}
+{"L": 5, "parts": [8, 8, 5], "N": 21, "D": 48, "Sigma": 16, "ell": 16, "result": "SAT", "ok": true, "time": 0.049, "conflicts": 1314}
+{"L": 5, "parts": [6, 5, 5, 5], "N": 21, "D": 6, "Sigma": 16, "ell": 6, "result": "SAT", "ok": true, "time": 0.024, "conflicts": 725}
+{"L": 6, "parts": [9, 6, 6], "N": 21, "D": 27, "Sigma": 15, "ell": 15, "result": "SAT", "ok": true, "time": 0.058, "conflicts": 2534}
+{"L": 5, "parts": [9, 7, 5], "N": 21, "D": 50, "Sigma": 16, "ell": 16, "result": "SAT", "ok": true, "time": 0.36, "conflicts": 13678}
+{"L": 1, "parts": [5, 5, 5, 5, 2, 1], "N": 23, "D": 82, "Sigma": 22, "ell": 22, "result": "SAT", "ok": true, "time": 0.059, "conflicts": 1096}
+{"L": 6, "parts": [8, 7, 6], "N": 21, "D": 23, "Sigma": 15, "ell": 15, "result": "SAT", "ok": true, "time": 0.174, "conflicts": 6708}
+{"L": 1, "parts": [5, 5, 4, 4, 4, 1], "N": 23, "D": 76, "Sigma": 22, "ell": 22, "result": "SAT", "ok": true, "time": 0.101, "conflicts": 1120}
+{"L": 2, "parts": [6, 6, 6, 3, 2], "N": 23, "D": 75, "Sigma": 21, "ell": 21, "result": "SAT", "ok": true, "time": 0.057, "conflicts": 1083}
+{"L": 2, "parts": [6, 6, 5, 4, 2], "N": 23, "D": 71, "Sigma": 21, "ell": 21, "result": "SAT", "ok": true, "time": 0.091, "conflicts": 1744}
+{"L": 2, "parts": [6, 5, 5, 5, 2], "N": 23, "D": 69, "Sigma": 21, "ell": 21, "result": "SAT", "ok": true, "time": 1.09, "conflicts": 25624}
+{"L": 1, "parts": [5, 5, 5, 4, 3, 1], "N": 23, "D": 78, "Sigma": 22, "ell": 22, "result": "SAT", "ok": true, "time": 1.44, "conflicts": 37635}
+{"L": 2, "parts": [6, 6, 4, 3, 2, 2], "N": 23, "D": 59, "Sigma": 21, "ell": 21, "result": "SAT", "ok": true, "time": 1.071, "conflicts": 37892}
+{"L": 2, "parts": [6, 6, 5, 2, 2, 2], "N": 23, "D": 63, "Sigma": 21, "ell": 21, "result": "SAT", "ok": true, "time": 1.526, "conflicts": 39851}
+{"L": 2, "parts": [6, 5, 4, 4, 2, 2], "N": 23, "D": 55, "Sigma": 21, "ell": 21, "result": "SAT", "ok": true, "time": 0.08, "conflicts": 1543}
+{"L": 2, "parts": [6, 5, 5, 3, 2, 2], "N": 23, "D": 57, "Sigma": 21, "ell": 21, "result": "SAT", "ok": true, "time": 1.351, "conflicts": 30175}
+{"L": 2, "parts": [5, 5, 5, 4, 2, 2], "N": 23, "D": 53, "Sigma": 21, "ell": 21, "result": "SAT", "ok": true, "time": 1.157, "conflicts": 38927}
+{"L": 2, "parts": [6, 6, 3, 3, 3, 2], "N": 23, "D": 57, "Sigma": 21, "ell": 21, "result": "SAT", "ok": true, "time": 0.451, "conflicts": 13575}
+{"L": 2, "parts": [6, 5, 4, 3, 3, 2], "N": 23, "D": 53, "Sigma": 21, "ell": 21, "result": "SAT", "ok": true, "time": 1.132, "conflicts": 33546}
+{"L": 2, "parts": [5, 5, 5, 3, 3, 2], "N": 23, "D": 51, "Sigma": 21, "ell": 21, "result": "SAT", "ok": true, "time": 1.774, "conflicts": 36625}
+{"L": 2, "parts": [6, 4, 4, 4, 3, 2], "N": 23, "D": 51, "Sigma": 21, "ell": 21, "result": "SAT", "ok": true, "time": 2.167, "conflicts": 55252}
+{"L": 2, "parts": [5, 5, 4, 4, 3, 2], "N": 23, "D": 49, "Sigma": 21, "ell": 21, "result": "SAT", "ok": true, "time": 1.342, "conflicts": 37553}
+{"L": 2, "parts": [5, 4, 4, 4, 4, 2], "N": 23, "D": 47, "Sigma": 21, "ell": 21, "result": "SAT", "ok": true, "time": 0.11, "conflicts": 1437}
+{"L": 3, "parts": [7, 7, 3, 3, 3], "N": 23, "D": 56, "Sigma": 20, "ell": 20, "result": "SAT", "ok": true, "time": 0.156, "conflicts": 2405}
+{"L": 3, "parts": [7, 7, 6, 3], "N": 23, "D": 74, "Sigma": 20, "ell": 20, "result": "SAT", "ok": true, "time": 0.693, "conflicts": 18963}
+{"L": 3, "parts": [7, 5, 5, 3, 3], "N": 23, "D": 48, "Sigma": 20, "ell": 20, "result": "SAT", "ok": true, "time": 0.111, "conflicts": 2115}
+{"L": 3, "parts": [6, 6, 5, 3, 3], "N": 23, "D": 46, "Sigma": 20, "ell": 20, "result": "SAT", "ok": true, "time": 0.079, "conflicts": 1381}
+{"L": 3, "parts": [7, 6, 4, 3, 3], "N": 23, "D": 50, "Sigma": 20, "ell": 20, "result": "SAT", "ok": true, "time": 1.354, "conflicts": 40261}
+{"L": 3, "parts": [6, 6, 4, 4, 3], "N": 23, "D": 44, "Sigma": 20, "ell": 20, "result": "SAT", "ok": true, "time": 0.307, "conflicts": 9179}
+{"L": 3, "parts": [6, 5, 5, 4, 3], "N": 23, "D": 42, "Sigma": 20, "ell": 20, "result": "SAT", "ok": true, "time": 0.25, "conflicts": 2661}
+{"L": 3, "parts": [7, 5, 4, 4, 3], "N": 23, "D": 46, "Sigma": 20, "ell": 20, "result": "SAT", "ok": true, "time": 1.363, "conflicts": 40314}
+{"L": 3, "parts": [5, 5, 5, 5, 3], "N": 23, "D": 40, "Sigma": 20, "ell": 20, "result": "SAT", "ok": true, "time": 0.936, "conflicts": 23008}
+{"L": 3, "parts": [7, 4, 3, 3, 3, 3], "N": 23, "D": 32, "Sigma": 20, "ell": 20, "result": "SAT", "ok": true, "time": 1.504, "conflicts": 38647}
+{"L": 3, "parts": [6, 5, 3, 3, 3, 3], "N": 23, "D": 28, "Sigma": 20, "ell": 20, "result": "SAT", "ok": true, "time": 1.69, "conflicts": 37391}
+{"L": 3, "parts": [6, 4, 4, 3, 3, 3], "N": 23, "D": 26, "Sigma": 20, "ell": 20, "result": "SAT", "ok": true, "time": 1.534, "conflicts": 38910}
+{"L": 3, "parts": [5, 5, 4, 3, 3, 3], "N": 23, "D": 24, "Sigma": 20, "ell": 20, "result": "SAT", "ok": true, "time": 1.62, "conflicts": 40756}
+{"L": 3, "parts": [5, 4, 4, 4, 3, 3], "N": 23, "D": 22, "Sigma": 20, "ell": 20, "result": "SAT", "ok": true, "time": 2.041, "conflicts": 44847}
+{"L": 4, "parts": [8, 7, 4, 4], "N": 23, "D": 53, "Sigma": 19, "ell": 19, "result": "SAT", "ok": true, "time": 0.997, "conflicts": 28695}
+{"L": 4, "parts": [8, 6, 5, 4], "N": 23, "D": 49, "Sigma": 19, "ell": 19, "result": "SAT", "ok": true, "time": 0.696, "conflicts": 20243}
+{"L": 4, "parts": [7, 7, 5, 4], "N": 23, "D": 47, "Sigma": 19, "ell": 19, "result": "SAT", "ok": true, "time": 0.401, "conflicts": 13333}
+{"L": 4, "parts": [7, 6, 6, 4], "N": 23, "D": 45, "Sigma": 19, "ell": 19, "result": "SAT", "ok": true, "time": 1.111, "conflicts": 37692}
+{"L": 4, "parts": [7, 4, 4, 4, 4], "N": 23, "D": 21, "Sigma": 19, "ell": 19, "result": "SAT", "ok": true, "time": 1.084, "conflicts": 35456}
+{"L": 3, "parts": [4, 4, 4, 4, 4, 3], "N": 23, "D": 20, "Sigma": 20, "ell": 20, "result": "SAT", "ok": true, "time": 5.225, "conflicts": 141342}
+{"L": 4, "parts": [5, 5, 5, 4, 4], "N": 23, "D": 15, "Sigma": 19, "ell": 15, "result": "SAT", "ok": true, "time": 0.168, "conflicts": 2065}
+{"L": 5, "parts": [9, 9, 5], "N": 23, "D": 72, "Sigma": 18, "ell": 18, "result": "SAT", "ok": true, "time": 0.105, "conflicts": 2156}
+{"L": 4, "parts": [6, 5, 4, 4, 4], "N": 23, "D": 17, "Sigma": 19, "ell": 17, "result": "SAT", "ok": true, "time": 0.751, "conflicts": 18993}
+{"L": 5, "parts": [8, 5, 5, 5], "N": 23, "D": 24, "Sigma": 18, "ell": 18, "result": "SAT", "ok": true, "time": 0.778, "conflicts": 22677}
+{"L": 5, "parts": [7, 6, 5, 5], "N": 23, "D": 20, "Sigma": 18, "ell": 18, "result": "SAT", "ok": true, "time": 1.187, "conflicts": 35299}
+{"L": 6, "parts": [10, 7, 6], "N": 23, "D": 47, "Sigma": 17, "ell": 17, "result": "SAT", "ok": true, "time": 0.292, "conflicts": 5272}
+{"L": 5, "parts": [6, 6, 6, 5], "N": 23, "D": 18, "Sigma": 18, "ell": 18, "result": "SAT", "ok": true, "time": 1.417, "conflicts": 39372}
+{"L": 6, "parts": [9, 8, 6], "N": 23, "D": 43, "Sigma": 17, "ell": 17, "result": "SAT", "ok": true, "time": 0.464, "conflicts": 15239}
+{"L": 7, "parts": [9, 7, 7], "N": 23, "D": 18, "Sigma": 16, "ell": 16, "result": "SAT", "ok": true, "time": 0.491, "conflicts": 14418}
+{"L": 7, "parts": [8, 8, 7], "N": 23, "D": 16, "Sigma": 16, "ell": 16, "result": "SAT", "ok": true, "time": 1.007, "conflicts": 33547}
+{"L": 1, "parts": [5, 5, 5, 5, 4, 1], "N": 25, "D": 92, "Sigma": 24, "ell": 24, "result": "SAT", "ok": true, "time": 1.955, "conflicts": 49999}
+{"L": 2, "parts": [6, 6, 6, 3, 2, 2], "N": 25, "D": 75, "Sigma": 23, "ell": 23, "result": "SAT", "ok": true, "time": 0.584, "conflicts": 18625}
+{"L": 2, "parts": [6, 6, 5, 4, 2, 2], "N": 25, "D": 71, "Sigma": 23, "ell": 23, "result": "SAT", "ok": true, "time": 0.143, "conflicts": 2074}
+{"L": 2, "parts": [6, 5, 5, 5, 2, 2], "N": 25, "D": 69, "Sigma": 23, "ell": 23, "result": "SAT", "ok": true, "time": 0.11, "conflicts": 1291}
+{"L": 2, "parts": [6, 6, 6, 5, 2], "N": 25, "D": 87, "Sigma": 23, "ell": 23, "result": "SAT", "ok": true, "time": 2.959, "conflicts": 79062}
+{"L": 2, "parts": [6, 6, 5, 3, 3, 2], "N": 25, "D": 69, "Sigma": 23, "ell": 23, "result": "SAT", "ok": true, "time": 1.706, "conflicts": 40025}
+{"L": 2, "parts": [6, 6, 4, 4, 3, 2], "N": 25, "D": 67, "Sigma": 23, "ell": 23, "result": "SAT", "ok": true, "time": 1.522, "conflicts": 48268}
+{"L": 2, "parts": [5, 5, 5, 5, 3, 2], "N": 25, "D": 63, "Sigma": 23, "ell": 23, "result": "SAT", "ok": true, "time": 0.267, "conflicts": 2806}
+{"L": 2, "parts": [6, 5, 5, 4, 3, 2], "N": 25, "D": 65, "Sigma": 23, "ell": 23, "result": "SAT", "ok": true, "time": 1.757, "conflicts": 37742}
+{"L": 2, "parts": [5, 5, 5, 4, 4, 2], "N": 25, "D": 61, "Sigma": 23, "ell": 23, "result": "SAT", "ok": true, "time": 1.65, "conflicts": 39888}
+{"L": 2, "parts": [6, 5, 4, 4, 4, 2], "N": 25, "D": 63, "Sigma": 23, "ell": 23, "result": "SAT", "ok": true, "time": 2.527, "conflicts": 67152}
+{"L": 3, "parts": [7, 6, 6, 3, 3], "N": 25, "D": 64, "Sigma": 22, "ell": 22, "result": "SAT", "ok": true, "time": 0.079, "conflicts": 1082}
+{"L": 3, "parts": [7, 7, 4, 4, 3], "N": 25, "D": 64, "Sigma": 22, "ell": 22, "result": "SAT", "ok": true, "time": 0.686, "conflicts": 13360}
+{"L": 3, "parts": [7, 6, 5, 4, 3], "N": 25, "D": 60, "Sigma": 22, "ell": 22, "result": "SAT", "ok": true, "time": 0.101, "conflicts": 1452}
+{"L": 3, "parts": [6, 6, 6, 4, 3], "N": 25, "D": 58, "Sigma": 22, "ell": 22, "result": "SAT", "ok": true, "time": 0.136, "conflicts": 2289}
+{"L": 3, "parts": [7, 5, 5, 5, 3], "N": 25, "D": 58, "Sigma": 22, "ell": 22, "result": "SAT", "ok": true, "time": 0.103, "conflicts": 2523}
+{"L": 3, "parts": [6, 6, 5, 5, 3], "N": 25, "D": 56, "Sigma": 22, "ell": 22, "result": "SAT", "ok": true, "time": 0.239, "conflicts": 2569}
+{"L": 3, "parts": [7, 7, 5, 3, 3], "N": 25, "D": 66, "Sigma": 22, "ell": 22, "result": "SAT", "ok": true, "time": 1.912, "conflicts": 62813}
+{"L": 3, "parts": [7, 6, 3, 3, 3, 3], "N": 25, "D": 46, "Sigma": 22, "ell": 22, "result": "SAT", "ok": true, "time": 2.274, "conflicts": 46755}
+{"L": 3, "parts": [7, 5, 4, 3, 3, 3], "N": 25, "D": 42, "Sigma": 22, "ell": 22, "result": "SAT", "ok": true, "time": 1.98, "conflicts": 46490}
+{"L": 3, "parts": [6, 5, 5, 3, 3, 3], "N": 25, "D": 38, "Sigma": 22, "ell": 22, "result": "SAT", "ok": true, "time": 1.943, "conflicts": 45571}
+{"L": 3, "parts": [6, 6, 4, 3, 3, 3], "N": 25, "D": 40, "Sigma": 22, "ell": 22, "result": "SAT", "ok": true, "time": 2.43, "conflicts": 50437}
+{"L": 3, "parts": [7, 4, 4, 4, 3, 3], "N": 25, "D": 40, "Sigma": 22, "ell": 22, "result": "SAT", "ok": true, "time": 2.57, "conflicts": 56255}
+{"L": 3, "parts": [6, 5, 4, 4, 3, 3], "N": 25, "D": 36, "Sigma": 22, "ell": 22, "result": "SAT", "ok": true, "time": 2.365, "conflicts": 53682}
+{"L": 3, "parts": [5, 5, 5, 4, 3, 3], "N": 25, "D": 34, "Sigma": 22, "ell": 22, "result": "SAT", "ok": true, "time": 2.097, "conflicts": 55260}
+{"L": 3, "parts": [6, 4, 4, 4, 4, 3], "N": 25, "D": 34, "Sigma": 22, "ell": 22, "result": "SAT", "ok": true, "time": 2.15, "conflicts": 46375}
+{"L": 4, "parts": [8, 8, 5, 4], "N": 25, "D": 69, "Sigma": 21, "ell": 21, "result": "SAT", "ok": true, "time": 1.471, "conflicts": 33792}
+{"L": 3, "parts": [5, 5, 4, 4, 4, 3], "N": 25, "D": 32, "Sigma": 22, "ell": 22, "result": "SAT", "ok": true, "time": 1.818, "conflicts": 44772}
+{"L": 4, "parts": [7, 7, 7, 4], "N": 25, "D": 63, "Sigma": 21, "ell": 21, "result": "SAT", "ok": true, "time": 0.072, "conflicts": 1248}
+{"L": 4, "parts": [8, 7, 6, 4], "N": 25, "D": 65, "Sigma": 21, "ell": 21, "result": "SAT", "ok": true, "time": 1.727, "conflicts": 45944}
+{"L": 4, "parts": [8, 5, 4, 4, 4], "N": 25, "D": 37, "Sigma": 21, "ell": 21, "result": "SAT", "ok": true, "time": 1.556, "conflicts": 44038}
+{"L": 4, "parts": [7, 6, 4, 4, 4], "N": 25, "D": 33, "Sigma": 21, "ell": 21, "result": "SAT", "ok": true, "time": 1.368, "conflicts": 39117}
+{"L": 4, "parts": [7, 5, 5, 4, 4], "N": 25, "D": 31, "Sigma": 21, "ell": 21, "result": "SAT", "ok": true, "time": 1.659, "conflicts": 47217}
+{"L": 4, "parts": [6, 6, 5, 4, 4], "N": 25, "D": 29, "Sigma": 21, "ell": 21, "result": "SAT", "ok": true, "time": 1.874, "conflicts": 47028}
+{"L": 4, "parts": [5, 4, 4, 4, 4, 4], "N": 25, "D": 5, "Sigma": 21, "ell": 5, "result": "SAT", "ok": true, "time": 0.097, "conflicts": 3586}
+{"L": 4, "parts": [6, 5, 5, 5, 4], "N": 25, "D": 27, "Sigma": 21, "ell": 21, "result": "SAT", "ok": true, "time": 2.689, "conflicts": 81588}
+{"L": 5, "parts": [9, 6, 5, 5], "N": 25, "D": 42, "Sigma": 20, "ell": 20, "result": "SAT", "ok": true, "time": 1.409, "conflicts": 37551}
+{"L": 5, "parts": [8, 6, 6, 5], "N": 25, "D": 36, "Sigma": 20, "ell": 20, "result": "SAT", "ok": true, "time": 0.493, "conflicts": 14290}
+{"L": 5, "parts": [8, 7, 5, 5], "N": 25, "D": 38, "Sigma": 20, "ell": 20, "result": "SAT", "ok": true, "time": 1.238, "conflicts": 37918}
+{"L": 6, "parts": [10, 9, 6], "N": 25, "D": 67, "Sigma": 19, "ell": 19, "result": "SAT", "ok": true, "time": 1.032, "conflicts": 36687}
+{"L": 5, "parts": [7, 7, 6, 5], "N": 25, "D": 34, "Sigma": 20, "ell": 20, "result": "SAT", "ok": true, "time": 1.457, "conflicts": 34737}
+{"L": 6, "parts": [7, 6, 6, 6], "N": 25, "D": 7, "Sigma": 19, "ell": 7, "result": "SAT", "ok": true, "time": 0.116, "conflicts": 3314}
+{"L": 7, "parts": [10, 8, 7], "N": 25, "D": 38, "Sigma": 18, "ell": 18, "result": "SAT", "ok": true, "time": 0.396, "conflicts": 14107}
+{"L": 7, "parts": [11, 7, 7], "N": 25, "D": 44, "Sigma": 18, "ell": 18, "result": "SAT", "ok": true, "time": 0.671, "conflicts": 17017}
+{"L": 8, "parts": [9, 8, 8], "N": 25, "D": 9, "Sigma": 17, "ell": 9, "result": "SAT", "ok": true, "time": 0.099, "conflicts": 3507}
+{"L": 7, "parts": [9, 9, 7], "N": 25, "D": 36, "Sigma": 18, "ell": 18, "result": "SAT", "ok": true, "time": 0.566, "conflicts": 16305}
+{"L": 2, "parts": [6, 6, 6, 5, 2, 2], "N": 27, "D": 87, "Sigma": 25, "ell": 25, "result": "SAT", "ok": true, "time": 2.046, "conflicts": 47753}
+{"L": 2, "parts": [6, 6, 6, 4, 3, 2], "N": 27, "D": 83, "Sigma": 25, "ell": 25, "result": "SAT", "ok": true, "time": 2.54, "conflicts": 57598}
+{"L": 2, "parts": [6, 6, 5, 5, 3, 2], "N": 27, "D": 81, "Sigma": 25, "ell": 25, "result": "SAT", "ok": true, "time": 2.032, "conflicts": 41858}
+{"L": 2, "parts": [6, 6, 5, 4, 4, 2], "N": 27, "D": 79, "Sigma": 25, "ell": 25, "result": "SAT", "ok": true, "time": 1.812, "conflicts": 41684}
+{"L": 2, "parts": [6, 5, 5, 5, 4, 2], "N": 27, "D": 77, "Sigma": 25, "ell": 25, "result": "SAT", "ok": true, "time": 2.868, "conflicts": 63530}
+{"L": 3, "parts": [7, 7, 7, 3, 3], "N": 27, "D": 84, "Sigma": 24, "ell": 24, "result": "SAT", "ok": true, "time": 0.097, "conflicts": 1148}
+{"L": 3, "parts": [7, 7, 6, 4, 3], "N": 27, "D": 78, "Sigma": 24, "ell": 24, "result": "SAT", "ok": true, "time": 0.205, "conflicts": 2119}
+{"L": 2, "parts": [5, 5, 5, 5, 5, 2], "N": 27, "D": 75, "Sigma": 25, "ell": 25, "result": "SAT", "ok": true, "time": 3.01, "conflicts": 67576}
+{"L": 3, "parts": [7, 6, 6, 5, 3], "N": 27, "D": 74, "Sigma": 24, "ell": 24, "result": "SAT", "ok": true, "time": 0.748, "conflicts": 13665}
+{"L": 3, "parts": [6, 6, 6, 6, 3], "N": 27, "D": 72, "Sigma": 24, "ell": 24, "result": "SAT", "ok": true, "time": 0.161, "conflicts": 2364}
+{"L": 3, "parts": [7, 7, 5, 5, 3], "N": 27, "D": 76, "Sigma": 24, "ell": 24, "result": "SAT", "ok": true, "time": 3.598, "conflicts": 82814}
+{"L": 3, "parts": [7, 7, 4, 3, 3, 3], "N": 27, "D": 60, "Sigma": 24, "ell": 24, "result": "SAT", "ok": true, "time": 2.789, "conflicts": 77016}
+{"L": 3, "parts": [7, 6, 5, 3, 3, 3], "N": 27, "D": 56, "Sigma": 24, "ell": 24, "result": "SAT", "ok": true, "time": 1.852, "conflicts": 43901}
+{"L": 3, "parts": [6, 6, 6, 3, 3, 3], "N": 27, "D": 54, "Sigma": 24, "ell": 24, "result": "SAT", "ok": true, "time": 2.266, "conflicts": 55623}
+{"L": 3, "parts": [7, 6, 4, 4, 3, 3], "N": 27, "D": 54, "Sigma": 24, "ell": 24, "result": "SAT", "ok": true, "time": 2.91, "conflicts": 74747}
+{"L": 3, "parts": [7, 5, 5, 4, 3, 3], "N": 27, "D": 52, "Sigma": 24, "ell": 24, "result": "SAT", "ok": true, "time": 2.033, "conflicts": 54745}
+{"L": 3, "parts": [6, 6, 5, 4, 3, 3], "N": 27, "D": 50, "Sigma": 24, "ell": 24, "result": "SAT", "ok": true, "time": 1.92, "conflicts": 50155}
+{"L": 3, "parts": [6, 5, 5, 5, 3, 3], "N": 27, "D": 48, "Sigma": 24, "ell": 24, "result": "SAT", "ok": true, "time": 2.132, "conflicts": 54227}
+{"L": 3, "parts": [6, 6, 4, 4, 4, 3], "N": 27, "D": 48, "Sigma": 24, "ell": 24, "result": "SAT", "ok": true, "time": 2.005, "conflicts": 46101}
+{"L": 3, "parts": [7, 5, 4, 4, 4, 3], "N": 27, "D": 50, "Sigma": 24, "ell": 24, "result": "SAT", "ok": true, "time": 3.913, "conflicts": 90214}
+{"L": 3, "parts": [6, 5, 5, 4, 4, 3], "N": 27, "D": 46, "Sigma": 24, "ell": 24, "result": "SAT", "ok": true, "time": 2.86, "conflicts": 67187}
+{"L": 3, "parts": [5, 5, 5, 5, 4, 3], "N": 27, "D": 44, "Sigma": 24, "ell": 24, "result": "SAT", "ok": true, "time": 2.289, "conflicts": 58596}
+{"L": 4, "parts": [8, 8, 7, 4], "N": 27, "D": 85, "Sigma": 23, "ell": 23, "result": "SAT", "ok": true, "time": 2.518, "conflicts": 72083}
+{"L": 4, "parts": [8, 7, 4, 4, 4], "N": 27, "D": 53, "Sigma": 23, "ell": 23, "result": "SAT", "ok": true, "time": 1.812, "conflicts": 43128}
+{"L": 4, "parts": [8, 6, 5, 4, 4], "N": 27, "D": 49, "Sigma": 23, "ell": 23, "result": "SAT", "ok": true, "time": 1.928, "conflicts": 60577}
+{"L": 4, "parts": [7, 7, 5, 4, 4], "N": 27, "D": 47, "Sigma": 23, "ell": 23, "result": "SAT", "ok": true, "time": 1.927, "conflicts": 54287}
+{"L": 4, "parts": [7, 6, 6, 4, 4], "N": 27, "D": 45, "Sigma": 23, "ell": 23, "result": "SAT", "ok": true, "time": 2.086, "conflicts": 56085}
+{"L": 4, "parts": [8, 5, 5, 5, 4], "N": 27, "D": 47, "Sigma": 23, "ell": 23, "result": "SAT", "ok": true, "time": 2.103, "conflicts": 52506}
+{"L": 4, "parts": [7, 6, 5, 5, 4], "N": 27, "D": 43, "Sigma": 23, "ell": 23, "result": "SAT", "ok": true, "time": 2.216, "conflicts": 50046}
+{"L": 4, "parts": [6, 6, 6, 5, 4], "N": 27, "D": 41, "Sigma": 23, "ell": 23, "result": "SAT", "ok": true, "time": 1.976, "conflicts": 60954}
+{"L": 4, "parts": [6, 5, 4, 4, 4, 4], "N": 27, "D": 17, "Sigma": 23, "ell": 17, "result": "SAT", "ok": true, "time": 0.51, "conflicts": 6359}
+{"L": 4, "parts": [5, 5, 5, 4, 4, 4], "N": 27, "D": 15, "Sigma": 23, "ell": 15, "result": "SAT", "ok": true, "time": 0.35, "conflicts": 3895}
+{"L": 5, "parts": [9, 8, 5, 5], "N": 27, "D": 60, "Sigma": 22, "ell": 22, "result": "SAT", "ok": true, "time": 1.953, "conflicts": 56862}
+{"L": 5, "parts": [9, 7, 6, 5], "N": 27, "D": 56, "Sigma": 22, "ell": 22, "result": "SAT", "ok": true, "time": 1.698, "conflicts": 58378}
+{"L": 5, "parts": [8, 8, 6, 5], "N": 27, "D": 54, "Sigma": 22, "ell": 22, "result": "SAT", "ok": true, "time": 3.113, "conflicts": 78558}
+{"L": 5, "parts": [8, 7, 7, 5], "N": 27, "D": 52, "Sigma": 22, "ell": 22, "result": "SAT", "ok": true, "time": 3.053, "conflicts": 80721}
+{"L": 5, "parts": [7, 5, 5, 5, 5], "N": 27, "D": 14, "Sigma": 22, "ell": 14, "result": "SAT", "ok": true, "time": 0.253, "conflicts": 4023}
+{"L": 5, "parts": [6, 6, 5, 5, 5], "N": 27, "D": 12, "Sigma": 22, "ell": 12, "result": "SAT", "ok": true, "time": 0.263, "conflicts": 4001}
+{"L": 6, "parts": [9, 6, 6, 6], "N": 27, "D": 27, "Sigma": 21, "ell": 21, "result": "SAT", "ok": true, "time": 2.015, "conflicts": 56057}
+{"L": 4, "parts": [7, 4, 4, 4, 4, 4], "N": 27, "D": 21, "Sigma": 23, "ell": 21, "result": "SAT", "ok": true, "time": 15.417, "conflicts": 202674}
+{"L": 6, "parts": [8, 7, 6, 6], "N": 27, "D": 23, "Sigma": 21, "ell": 21, "result": "SAT", "ok": true, "time": 2.45, "conflicts": 60538}
+{"L": 7, "parts": [11, 9, 7], "N": 27, "D": 62, "Sigma": 20, "ell": 20, "result": "SAT", "ok": true, "time": 0.349, "conflicts": 7318}
+{"L": 7, "parts": [10, 10, 7], "N": 27, "D": 60, "Sigma": 20, "ell": 20, "result": "SAT", "ok": true, "time": 1.166, "conflicts": 34759}
+{"L": 8, "parts": [11, 8, 8], "N": 27, "D": 33, "Sigma": 19, "ell": 19, "result": "SAT", "ok": true, "time": 1.694, "conflicts": 50128}
+{"L": 6, "parts": [7, 7, 7, 6], "N": 27, "D": 21, "Sigma": 21, "ell": 21, "result": "SAT", "ok": true, "time": 4.558, "conflicts": 141078}
+{"L": 8, "parts": [10, 9, 8], "N": 27, "D": 29, "Sigma": 19, "ell": 19, "result": "SAT", "ok": true, "time": 1.253, "conflicts": 40400}
+{"L": 2, "parts": [6, 6, 6, 6, 3, 2], "N": 29, "D": 99, "Sigma": 27, "ell": 27, "result": "SAT", "ok": true, "time": 2.434, "conflicts": 54382}
+{"L": 2, "parts": [6, 6, 6, 5, 4, 2], "N": 29, "D": 95, "Sigma": 27, "ell": 27, "result": "SAT", "ok": true, "time": 2.72, "conflicts": 60393}
+{"L": 2, "parts": [6, 6, 5, 5, 5, 2], "N": 29, "D": 93, "Sigma": 27, "ell": 27, "result": "SAT", "ok": true, "time": 2.058, "conflicts": 37731}
+{"L": 3, "parts": [7, 7, 7, 5, 3], "N": 29, "D": 94, "Sigma": 26, "ell": 26, "result": "SAT", "ok": true, "time": 3.451, "conflicts": 80410}
+{"L": 3, "parts": [7, 7, 6, 6, 3], "N": 29, "D": 92, "Sigma": 26, "ell": 26, "result": "SAT", "ok": true, "time": 2.287, "conflicts": 60701}
+{"L": 3, "parts": [7, 7, 5, 4, 3, 3], "N": 29, "D": 70, "Sigma": 26, "ell": 26, "result": "SAT", "ok": true, "time": 2.518, "conflicts": 60161}
+{"L": 3, "parts": [7, 7, 6, 3, 3, 3], "N": 29, "D": 74, "Sigma": 26, "ell": 26, "result": "SAT", "ok": true, "time": 5.131, "conflicts": 105189}
+{"L": 3, "parts": [7, 6, 5, 5, 3, 3], "N": 29, "D": 66, "Sigma": 26, "ell": 26, "result": "SAT", "ok": true, "time": 0.189, "conflicts": 2267}
+{"L": 3, "parts": [7, 6, 6, 4, 3, 3], "N": 29, "D": 68, "Sigma": 26, "ell": 26, "result": "SAT", "ok": true, "time": 3.243, "conflicts": 56647}
+{"L": 3, "parts": [7, 7, 4, 4, 4, 3], "N": 29, "D": 68, "Sigma": 26, "ell": 26, "result": "SAT", "ok": true, "time": 3.841, "conflicts": 76210}
+{"L": 3, "parts": [6, 6, 6, 5, 3, 3], "N": 29, "D": 64, "Sigma": 26, "ell": 26, "result": "SAT", "ok": true, "time": 8.7, "conflicts": 205606}
+{"L": 3, "parts": [7, 6, 5, 4, 4, 3], "N": 29, "D": 64, "Sigma": 26, "ell": 26, "result": "SAT", "ok": true, "time": 4.264, "conflicts": 85202}
+{"L": 3, "parts": [7, 5, 5, 5, 4, 3], "N": 29, "D": 62, "Sigma": 26, "ell": 26, "result": "SAT", "ok": true, "time": 2.718, "conflicts": 50387}
+{"L": 3, "parts": [6, 6, 5, 5, 4, 3], "N": 29, "D": 60, "Sigma": 26, "ell": 26, "result": "SAT", "ok": true, "time": 3.185, "conflicts": 57532}
+{"L": 3, "parts": [6, 6, 6, 4, 4, 3], "N": 29, "D": 62, "Sigma": 26, "ell": 26, "result": "SAT", "ok": true, "time": 6.394, "conflicts": 111948}
+{"L": 4, "parts": [8, 8, 5, 4, 4], "N": 29, "D": 69, "Sigma": 25, "ell": 25, "result": "SAT", "ok": true, "time": 4.102, "conflicts": 75717}
+{"L": 3, "parts": [6, 5, 5, 5, 5, 3], "N": 29, "D": 58, "Sigma": 26, "ell": 26, "result": "SAT", "ok": true, "time": 6.001, "conflicts": 114964}
+{"L": 4, "parts": [7, 7, 7, 4, 4], "N": 29, "D": 63, "Sigma": 25, "ell": 25, "result": "SAT", "ok": true, "time": 0.206, "conflicts": 1810}
+{"L": 4, "parts": [8, 7, 6, 4, 4], "N": 29, "D": 65, "Sigma": 25, "ell": 25, "result": "SAT", "ok": true, "time": 2.378, "conflicts": 39098}
+{"L": 4, "parts": [8, 7, 5, 5, 4], "N": 29, "D": 63, "Sigma": 25, "ell": 25, "result": "SAT", "ok": true, "time": 2.809, "conflicts": 69192}
+{"L": 4, "parts": [8, 6, 6, 5, 4], "N": 29, "D": 61, "Sigma": 25, "ell": 25, "result": "SAT", "ok": true, "time": 4.591, "conflicts": 97717}
+{"L": 4, "parts": [7, 6, 6, 6, 4], "N": 29, "D": 57, "Sigma": 25, "ell": 25, "result": "SAT", "ok": true, "time": 5.938, "conflicts": 109713}
+{"L": 4, "parts": [7, 7, 6, 5, 4], "N": 29, "D": 59, "Sigma": 25, "ell": 25, "result": "SAT", "ok": true, "time": 8.48, "conflicts": 201102}
+{"L": 4, "parts": [8, 5, 4, 4, 4, 4], "N": 29, "D": 37, "Sigma": 25, "ell": 25, "result": "SAT", "ok": true, "time": 6.627, "conflicts": 144098}
+{"L": 4, "parts": [7, 6, 4, 4, 4, 4], "N": 29, "D": 33, "Sigma": 25, "ell": 25, "result": "SAT", "ok": true, "time": 7.749, "conflicts": 187131}
+{"L": 4, "parts": [7, 5, 5, 4, 4, 4], "N": 29, "D": 31, "Sigma": 25, "ell": 25, "result": "SAT", "ok": true, "time": 9.313, "conflicts": 147005}
+{"L": 4, "parts": [6, 6, 5, 4, 4, 4], "N": 29, "D": 29, "Sigma": 25, "ell": 25, "result": "SAT", "ok": true, "time": 8.437, "conflicts": 154184}
+{"L": 4, "parts": [6, 5, 5, 5, 4, 4], "N": 29, "D": 27, "Sigma": 25, "ell": 25, "result": "SAT", "ok": true, "time": 11.982, "conflicts": 168287}
+{"L": 5, "parts": [9, 9, 6, 5], "N": 29, "D": 78, "Sigma": 24, "ell": 24, "result": "SAT", "ok": true, "time": 2.746, "conflicts": 46070}
+{"L": 5, "parts": [9, 8, 7, 5], "N": 29, "D": 74, "Sigma": 24, "ell": 24, "result": "SAT", "ok": true, "time": 3.704, "conflicts": 76503}
+{"L": 5, "parts": [8, 8, 8, 5], "N": 29, "D": 72, "Sigma": 24, "ell": 24, "result": "SAT", "ok": true, "time": 0.474, "conflicts": 2881}
+{"L": 4, "parts": [5, 5, 5, 5, 5, 4], "N": 29, "D": 25, "Sigma": 25, "ell": 25, "result": "SAT", "ok": true, "time": 23.426, "conflicts": 595071}
+{"L": 5, "parts": [9, 5, 5, 5, 5], "N": 29, "D": 36, "Sigma": 24, "ell": 24, "result": "SAT", "ok": true, "time": 9.734, "conflicts": 203014}
+{"L": 5, "parts": [7, 7, 5, 5, 5], "N": 29, "D": 28, "Sigma": 24, "ell": 24, "result": "SAT", "ok": true, "time": 2.895, "conflicts": 60177}
+{"L": 5, "parts": [8, 6, 5, 5, 5], "N": 29, "D": 30, "Sigma": 24, "ell": 24, "result": "SAT", "ok": true, "time": 7.841, "conflicts": 147508}
+{"L": 5, "parts": [7, 6, 6, 5, 5], "N": 29, "D": 26, "Sigma": 24, "ell": 24, "result": "SAT", "ok": true, "time": 8.495, "conflicts": 227025}
+{"L": 6, "parts": [10, 7, 6, 6], "N": 29, "D": 47, "Sigma": 23, "ell": 23, "result": "SAT", "ok": true, "time": 3.262, "conflicts": 79878}
+{"L": 6, "parts": [9, 8, 6, 6], "N": 29, "D": 43, "Sigma": 23, "ell": 23, "result": "SAT", "ok": true, "time": 2.311, "conflicts": 50219}
+{"L": 6, "parts": [9, 7, 7, 6], "N": 29, "D": 41, "Sigma": 23, "ell": 23, "result": "SAT", "ok": true, "time": 5.29, "conflicts": 98411}
+{"L": 5, "parts": [6, 6, 6, 6, 5], "N": 29, "D": 24, "Sigma": 24, "ell": 24, "result": "SAT", "ok": true, "time": 22.845, "conflicts": 234824}
+{"L": 7, "parts": [11, 11, 7], "N": 29, "D": 88, "Sigma": 22, "ell": 22, "result": "SAT", "ok": true, "time": 2.165, "conflicts": 47611}
+{"L": 6, "parts": [8, 8, 7, 6], "N": 29, "D": 39, "Sigma": 23, "ell": 23, "result": "SAT", "ok": true, "time": 5.773, "conflicts": 136108}
+{"L": 7, "parts": [8, 7, 7, 7], "N": 29, "D": 8, "Sigma": 22, "ell": 8, "result": "SAT", "ok": true, "time": 0.443, "conflicts": 9900}
+{"L": 8, "parts": [12, 9, 8], "N": 29, "D": 57, "Sigma": 21, "ell": 21, "result": "SAT", "ok": true, "time": 2.104, "conflicts": 39561}
+{"L": 8, "parts": [11, 10, 8], "N": 29, "D": 53, "Sigma": 21, "ell": 21, "result": "SAT", "ok": true, "time": 1.882, "conflicts": 40156}
+{"L": 3, "parts": [7, 7, 7, 7, 3], "N": 31, "D": 112, "Sigma": 28, "ell": 28, "result": "SAT", "ok": true, "time": 0.2, "conflicts": 1083}
+{"L": 3, "parts": [7, 7, 7, 4, 3, 3], "N": 31, "D": 88, "Sigma": 28, "ell": 28, "result": "SAT", "ok": true, "time": 11.79, "conflicts": 219851}
+{"L": 3, "parts": [7, 7, 6, 5, 3, 3], "N": 31, "D": 84, "Sigma": 28, "ell": 28, "result": "SAT", "ok": true, "time": 0.305, "conflicts": 2061}
+{"L": 3, "parts": [7, 6, 6, 6, 3, 3], "N": 31, "D": 82, "Sigma": 28, "ell": 28, "result": "SAT", "ok": true, "time": 0.29, "conflicts": 1911}
+{"L": 2, "parts": [6, 6, 6, 6, 5, 2], "N": 31, "D": 111, "Sigma": 29, "ell": 29, "result": "SAT", "ok": true, "time": 15.326, "conflicts": 253412}
+{"L": 3, "parts": [7, 7, 6, 4, 4, 3], "N": 31, "D": 82, "Sigma": 28, "ell": 28, "result": "SAT", "ok": true, "time": 10.37, "conflicts": 214784}
+{"L": 3, "parts": [7, 7, 5, 5, 4, 3], "N": 31, "D": 80, "Sigma": 28, "ell": 28, "result": "SAT", "ok": true, "time": 12.672, "conflicts": 198084}
+{"L": 3, "parts": [7, 6, 6, 5, 4, 3], "N": 31, "D": 78, "Sigma": 28, "ell": 28, "result": "SAT", "ok": true, "time": 11.873, "conflicts": 217787}
+{"L": 3, "parts": [6, 6, 6, 6, 4, 3], "N": 31, "D": 76, "Sigma": 28, "ell": 28, "result": "SAT", "ok": true, "time": 9.842, "conflicts": 198427}
+{"L": 3, "parts": [7, 6, 5, 5, 5, 3], "N": 31, "D": 76, "Sigma": 28, "ell": 28, "result": "SAT", "ok": true, "time": 3.293, "conflicts": 51615}
+{"L": 3, "parts": [6, 6, 6, 5, 5, 3], "N": 31, "D": 74, "Sigma": 28, "ell": 28, "result": "SAT", "ok": true, "time": 3.215, "conflicts": 56537}
+{"L": 4, "parts": [8, 8, 7, 4, 4], "N": 31, "D": 85, "Sigma": 27, "ell": 27, "result": "SAT", "ok": true, "time": 8.832, "conflicts": 168207}
+{"L": 4, "parts": [8, 7, 7, 5, 4], "N": 31, "D": 79, "Sigma": 27, "ell": 27, "result": "SAT", "ok": true, "time": 0.651, "conflicts": 2753}
+{"L": 4, "parts": [8, 7, 6, 6, 4], "N": 31, "D": 77, "Sigma": 27, "ell": 27, "result": "SAT", "ok": true, "time": 3.523, "conflicts": 59038}
+{"L": 4, "parts": [8, 8, 6, 5, 4], "N": 31, "D": 81, "Sigma": 27, "ell": 27, "result": "SAT", "ok": true, "time": 10.624, "conflicts": 206386}
+{"L": 4, "parts": [7, 7, 7, 6, 4], "N": 31, "D": 75, "Sigma": 27, "ell": 27, "result": "SAT", "ok": true, "time": 6.29, "conflicts": 97540}
+{"L": 4, "parts": [8, 6, 5, 4, 4, 4], "N": 31, "D": 49, "Sigma": 27, "ell": 27, "result": "SAT", "ok": true, "time": 6.478, "conflicts": 136059}
+{"L": 4, "parts": [7, 7, 5, 4, 4, 4], "N": 31, "D": 47, "Sigma": 27, "ell": 27, "result": "SAT", "ok": true, "time": 10.613, "conflicts": 225686}
+{"L": 4, "parts": [7, 6, 6, 4, 4, 4], "N": 31, "D": 45, "Sigma": 27, "ell": 27, "result": "SAT", "ok": true, "time": 9.127, "conflicts": 193124}
+{"L": 4, "parts": [8, 7, 4, 4, 4, 4], "N": 31, "D": 53, "Sigma": 27, "ell": 27, "result": "SAT", "ok": true, "time": 35.503, "conflicts": 660075}
+{"L": 4, "parts": [8, 5, 5, 5, 4, 4], "N": 31, "D": 47, "Sigma": 27, "ell": 27, "result": "SAT", "ok": true, "time": 8.757, "conflicts": 153383}
+{"L": 4, "parts": [7, 6, 5, 5, 4, 4], "N": 31, "D": 43, "Sigma": 27, "ell": 27, "result": "SAT", "ok": true, "time": 12.107, "conflicts": 213744}
+{"L": 4, "parts": [6, 6, 6, 5, 4, 4], "N": 31, "D": 41, "Sigma": 27, "ell": 27, "result": "SAT", "ok": true, "time": 13.907, "conflicts": 206484}
+{"L": 4, "parts": [7, 5, 5, 5, 5, 4], "N": 31, "D": 41, "Sigma": 27, "ell": 27, "result": "SAT", "ok": true, "time": 9.377, "conflicts": 215700}
+{"L": 5, "parts": [9, 9, 8, 5], "N": 31, "D": 96, "Sigma": 26, "ell": 26, "result": "SAT", "ok": true, "time": 5.434, "conflicts": 81869}
+{"L": 4, "parts": [6, 6, 5, 5, 5, 4], "N": 31, "D": 39, "Sigma": 27, "ell": 27, "result": "SAT", "ok": true, "time": 9.34, "conflicts": 152942}
+{"L": 5, "parts": [9, 7, 5, 5, 5], "N": 31, "D": 50, "Sigma": 26, "ell": 26, "result": "SAT", "ok": true, "time": 3.592, "conflicts": 58720}
+{"L": 5, "parts": [9, 6, 6, 5, 5], "N": 31, "D": 48, "Sigma": 26, "ell": 26, "result": "SAT", "ok": true, "time": 9.495, "conflicts": 170269}
+{"L": 5, "parts": [8, 8, 5, 5, 5], "N": 31, "D": 48, "Sigma": 26, "ell": 26, "result": "SAT", "ok": true, "time": 13.015, "conflicts": 215862}
+{"L": 5, "parts": [8, 7, 6, 5, 5], "N": 31, "D": 44, "Sigma": 26, "ell": 26, "result": "SAT", "ok": true, "time": 12.887, "conflicts": 218473}
+{"L": 5, "parts": [7, 7, 7, 5, 5], "N": 31, "D": 42, "Sigma": 26, "ell": 26, "result": "SAT", "ok": true, "time": 12.867, "conflicts": 220381}
+{"L": 5, "parts": [8, 6, 6, 6, 5], "N": 31, "D": 42, "Sigma": 26, "ell": 26, "result": "SAT", "ok": true, "time": 11.868, "conflicts": 220244}
+{"L": 5, "parts": [6, 5, 5, 5, 5, 5], "N": 31, "D": 6, "Sigma": 26, "ell": 6, "result": "SAT", "ok": true, "time": 0.216, "conflicts": 3838}
+{"L": 5, "parts": [7, 7, 6, 6, 5], "N": 31, "D": 40, "Sigma": 26, "ell": 26, "result": "SAT", "ok": true, "time": 10.894, "conflicts": 168302}
+{"L": 6, "parts": [10, 9, 6, 6], "N": 31, "D": 67, "Sigma": 25, "ell": 25, "result": "SAT", "ok": true, "time": 3.192, "conflicts": 62855}
+{"L": 6, "parts": [10, 8, 7, 6], "N": 31, "D": 63, "Sigma": 25, "ell": 25, "result": "SAT", "ok": true, "time": 3.025, "conflicts": 60581}
+{"L": 6, "parts": [9, 8, 8, 6], "N": 31, "D": 59, "Sigma": 25, "ell": 25, "result": "SAT", "ok": true, "time": 3.594, "conflicts": 59557}
+{"L": 6, "parts": [7, 6, 6, 6, 6], "N": 31, "D": 7, "Sigma": 25, "ell": 7, "result": "SAT", "ok": true, "time": 0.342, "conflicts": 6321}
+{"L": 6, "parts": [9, 9, 7, 6], "N": 31, "D": 61, "Sigma": 25, "ell": 25, "result": "SAT", "ok": true, "time": 7.288, "conflicts": 147338}
+{"L": 7, "parts": [10, 7, 7, 7], "N": 31, "D": 30, "Sigma": 24, "ell": 24, "result": "SAT", "ok": true, "time": 10.729, "conflicts": 213655}
+{"L": 7, "parts": [9, 8, 7, 7], "N": 31, "D": 26, "Sigma": 24, "ell": 24, "result": "SAT", "ok": true, "time": 9.411, "conflicts": 154485}
+{"L": 8, "parts": [12, 11, 8], "N": 31, "D": 81, "Sigma": 23, "ell": 23, "result": "SAT", "ok": true, "time": 4.198, "conflicts": 68832}
+{"L": 3, "parts": [7, 7, 7, 6, 3, 3], "N": 33, "D": 102, "Sigma": 30, "ell": 30, "result": "SAT", "ok": true, "time": 4.283, "conflicts": 61604}
+{"L": 3, "parts": [7, 7, 7, 5, 4, 3], "N": 33, "D": 98, "Sigma": 30, "ell": 30, "result": "SAT", "ok": true, "time": 15.013, "conflicts": 223621}
+{"L": 3, "parts": [7, 7, 6, 6, 4, 3], "N": 33, "D": 96, "Sigma": 30, "ell": 30, "result": "SAT", "ok": true, "time": 11.687, "conflicts": 209872}
+{"L": 7, "parts": [8, 8, 8, 7], "N": 31, "D": 24, "Sigma": 24, "ell": 24, "result": "SAT", "ok": true, "time": 39.878, "conflicts": 907109}
+{"L": 3, "parts": [7, 7, 6, 5, 5, 3], "N": 33, "D": 94, "Sigma": 30, "ell": 30, "result": "SAT", "ok": true, "time": 14.265, "conflicts": 232155}
+{"L": 3, "parts": [7, 6, 6, 6, 5, 3], "N": 33, "D": 92, "Sigma": 30, "ell": 30, "result": "SAT", "ok": true, "time": 14.777, "conflicts": 227399}
+{"L": 4, "parts": [8, 8, 8, 5, 4], "N": 33, "D": 101, "Sigma": 29, "ell": 29, "result": "SAT", "ok": true, "time": 12.604, "conflicts": 215366}
+{"L": 4, "parts": [8, 8, 7, 6, 4], "N": 33, "D": 97, "Sigma": 29, "ell": 29, "result": "SAT", "ok": true, "time": 4.081, "conflicts": 60646}
+{"L": 4, "parts": [8, 7, 7, 7, 4], "N": 33, "D": 95, "Sigma": 29, "ell": 29, "result": "SAT", "ok": true, "time": 13.457, "conflicts": 220717}
+{"L": 3, "parts": [6, 6, 6, 6, 6, 3], "N": 33, "D": 90, "Sigma": 30, "ell": 30, "result": "SAT", "ok": true, "time": 37.281, "conflicts": 624616}
+{"L": 4, "parts": [8, 8, 5, 4, 4, 4], "N": 33, "D": 69, "Sigma": 29, "ell": 29, "result": "SAT", "ok": true, "time": 14.716, "conflicts": 225979}
+{"L": 4, "parts": [8, 7, 6, 4, 4, 4], "N": 33, "D": 65, "Sigma": 29, "ell": 29, "result": "SAT", "ok": true, "time": 37.576, "conflicts": 657384}
+{"L": 4, "parts": [7, 7, 7, 4, 4, 4], "N": 33, "D": 63, "Sigma": 29, "ell": 29, "result": "SAT", "ok": true, "time": 37.497, "conflicts": 600333}
+{"L": 4, "parts": [8, 7, 5, 5, 4, 4], "N": 33, "D": 63, "Sigma": 29, "ell": 29, "result": "SAT", "ok": true, "time": 17.083, "conflicts": 250594}
+{"L": 4, "parts": [8, 6, 6, 5, 4, 4], "N": 33, "D": 61, "Sigma": 29, "ell": 29, "result": "SAT", "ok": true, "time": 14.594, "conflicts": 219981}
+{"L": 4, "parts": [7, 7, 6, 5, 4, 4], "N": 33, "D": 59, "Sigma": 29, "ell": 29, "result": "SAT", "ok": true, "time": 21.514, "conflicts": 424510}
+{"L": 4, "parts": [8, 6, 5, 5, 5, 4], "N": 33, "D": 59, "Sigma": 29, "ell": 29, "result": "SAT", "ok": true, "time": 12.913, "conflicts": 239583}
+{"L": 4, "parts": [7, 6, 6, 6, 4, 4], "N": 33, "D": 57, "Sigma": 29, "ell": 29, "result": "SAT", "ok": true, "time": 30.66, "conflicts": 639368}
+{"L": 4, "parts": [7, 6, 6, 5, 5, 4], "N": 33, "D": 55, "Sigma": 29, "ell": 29, "result": "SAT", "ok": true, "time": 12.165, "conflicts": 234436}
+{"L": 4, "parts": [6, 6, 6, 6, 5, 4], "N": 33, "D": 53, "Sigma": 29, "ell": 29, "result": "SAT", "ok": true, "time": 9.041, "conflicts": 145944}
+{"L": 4, "parts": [7, 7, 5, 5, 5, 4], "N": 33, "D": 57, "Sigma": 29, "ell": 29, "result": "SAT", "ok": true, "time": 28.721, "conflicts": 641290}
+{"L": 5, "parts": [9, 9, 5, 5, 5], "N": 33, "D": 72, "Sigma": 28, "ell": 28, "result": "SAT", "ok": true, "time": 3.513, "conflicts": 59358}
+{"L": 5, "parts": [9, 8, 6, 5, 5], "N": 33, "D": 66, "Sigma": 28, "ell": 28, "result": "SAT", "ok": true, "time": 11.749, "conflicts": 209685}
+{"L": 5, "parts": [8, 8, 7, 5, 5], "N": 33, "D": 62, "Sigma": 28, "ell": 28, "result": "SAT", "ok": true, "time": 11.801, "conflicts": 219890}

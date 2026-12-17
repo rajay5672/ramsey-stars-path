@@ -1,0 +1,9 @@
+command: python -X utf8 methods_count.py
+folder: verification/
+python: 3.12.10
+started: 2026-12-16 10:27:43 UTC
+----- output -----
+{'a=0': 5, 'A4 case1': 37, 'A4 case2': 95, 'A3 case3-A': 99, 'A3 greedy': 20}
+----- end -----
+exit code: 0
+wall time: 0 s

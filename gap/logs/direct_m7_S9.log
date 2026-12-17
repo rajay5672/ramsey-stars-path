@@ -1,0 +1,3 @@
+{"ns": [2, 2, 2, 2, 2, 2, 2, 2, 2], "m": 7, "N": 12, "result": "SAT", "time": 5.5, "check": "ok (longest path-colour path has 6 vertices)"}
+{"ns": [10], "m": 7, "N": 13, "result": "SAT", "time": 16.2, "check": "ok (longest path-colour path has 5 vertices)"}
+{"ns": [2, 2, 2, 2, 2, 2, 2, 2, 2], "m": 7, "N": 13, "result": "NOT FINISHED (stopped by hand after about 55 min; predicted UNSAT, parity-type instance)"}
