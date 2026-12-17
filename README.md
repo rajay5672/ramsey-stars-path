@@ -125,3 +125,8 @@ describes the use of AI in detail.
 
 R. Iyengar, *Multicolour Ramsey numbers of stars versus a path*, draft, December 2026,
 https://github.com/rajay5672/ramsey-stars-path.
+
+## License
+
+- Code (Python and shell scripts, Lean files and the Lean project files): [MIT](LICENSE).
+- Paper, PDFs, text, data and logs: [CC BY 4.0](LICENSE-CC-BY-4.0.txt).
